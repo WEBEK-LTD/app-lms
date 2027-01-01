@@ -2,33 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
-import type { IconName } from "@/components/icon-names";
 import { formatDate } from "@/components/ui";
-import { KitCallout, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, KitThumb, kit } from "@/components/studio-page";
-import { requireClient } from "@/lib/auth/session";
+import { KitCallout, KitDisclosure, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, KitThumb, kit } from "@/components/studio-page";
+import { contextCan, requireClient } from "@/lib/auth/session";
 import { priceView } from "@/lib/billing/display";
 import { isLifetimeEnd } from "@/lib/billing/periods";
 import { formatAmount } from "@/lib/billing/prices";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { sumFor } from "@/lib/i18n/sums";
+import { richText } from "@/i18n/rich";
+import { licensePath } from "@/lib/studio/section";
 import { effectivePlans } from "@/lib/entitlements";
 import { encryptionKey } from "@/lib/env";
 import { supportContact } from "@/lib/agencies/current";
-import { appLabel } from "@/lib/app/label";
+import { appLabel, usesPlugin } from "@/lib/app/label";
+import { latestRelease } from "@/lib/license/service";
 import { licenseState } from "@/lib/license/status";
 import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { yallappPlanAccount } from "@/lib/settings/platform";
 import { paymentWhat } from "@/lib/billing/receipt";
-import { accountYalla, includedByLicense, type YallaSource } from "@/lib/yalla/access";
+import { accountYalla, licenseProducts, type YallaSource } from "@/lib/yalla/access";
 import { yallaCatalog } from "@/lib/yalla/catalog";
 import { maskYallaCode, releaseAllowance, sitesOfCode } from "@/lib/yalla/codes";
 import { yallaOffer } from "@/lib/yalla/offer";
 import { yallaItemOffer } from "@/lib/yalla/prices";
-import { isYallaItem, productsOfItem, YALLA_PRODUCTS, type YallaBilling, type YallaCodeStatus, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
+import { SHELF, type ShelfProduct } from "@/lib/yalla/shelf";
+import { COMES_WITH, comesWith, holdingOf, isYallaItem, isYallaProduct, productsOfItem, YALLA_PRODUCTS, type YallaBilling, type YallaCodeStatus, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
 import { releaseYallaSiteAction, setYallaRenewalAction } from "@/app/actions/yalla";
 import { YallaBuyForm } from "./buy-form";
 import { YallaCodeReveal } from "./code-reveal";
+import { cardButton, ProductCard } from "./product-card";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,22 +40,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("yalla.title") };
 }
 
-const ITEM_ICON: Record<YallaItem, IconName> = { yalla_lms: "school", yalla_theme: "palette", yalla_exams: "quiz", bundle: "inventory_2" };
-const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", bundle: "yalla.bundleName" } as const;
-const ITEM_TEXT = { yalla_lms: "yalla.lmsText", yalla_theme: "yalla.themeText", yalla_exams: "yalla.examsText", bundle: "yalla.bundleText" } as const;
+const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", yalla_editor: "yalla.editorName", yalla_store: "yalla.storeName", bundle: "yalla.bundleName" } as const;
 const PERIOD = { year: "yalla.perYear", month: "yalla.perMonth", once: "yalla.once" } as const satisfies Record<YallaBilling, string>;
 const BUY_TEXT = { year: "yalla.buyText", month: "yalla.buyTextMonth", once: "yalla.buyTextOnce" } as const satisfies Record<YallaBilling, string>;
 const SOURCE = { plan: "yalla.sourcePlan", addon: "yalla.sourceAddon", purchase: "yalla.sourcePurchase" } as const satisfies Record<YallaSource, string>;
 
 /**
- * 238 Dashboard › Yalla LMS & theme, 251 "Downloads and codes": our
- * WordPress plugins and theme, with or without a plan (an account without
- * an app or a plan opens it too). Each product with this account's price
- * (included in its plan, its plan's discount, or the list price) and its
- * period; the downloads of what the account has (a link signed for 5
- * minutes, for this account and file); its codes: its own (shown in full to
- * its owner only) with its sites and "Release site", and its apps' codes,
- * read from their licences; its receipts.
+ * 238, 251, 321 Dashboard › Plugins & themes: every WordPress plugin and
+ * theme of ours, a card each (lib/yalla/shelf.ts), plugins and themes in
+ * their own groups, with or without a plan (an account without an app or a
+ * plan opens it too). What the account has: its code (shown in full to its
+ * owner only) and its download (a link signed for 5 minutes, for this
+ * account and file); what it doesn't: its price for this account and Buy.
+ * The plugin that connects a website to its app is among them, for an app
+ * on WordPress. Then the codes with their sites and "Release site", and the
+ * receipts.
  */
 export default async function YallaPage({ searchParams }: PageProps<"/dashboard/yalla">) {
   const context = await requireClient("billing");
@@ -62,13 +65,14 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const query = await searchParams;
   const store = await getStore();
   const now = new Date();
-  const [account, catalog, gateway, view, payments, plans] = await Promise.all([
+  const [account, catalog, gateway, view, payments, plans, releases] = await Promise.all([
     accountYalla(store, client, now),
     yallaCatalog(store),
     yallappPlanAccount(store, encryptionKey(), context.user),
     priceView(store, client),
     store.listPlanPayments({ clientId: client.id, status: "paid", limit: 50 }),
     effectivePlans(store),
+    store.listReleases(),
   ]);
   const offer = yallaOffer(account, catalog.prices, view.display, view.egpPerUsd, { items: catalog.items, billing: catalog.billing, bundle: catalog.bundle });
   const money = (cents: number | null) => (cents === null ? "—" : formatAmount(cents, offer.currency));
@@ -76,9 +80,13 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const productNames = (products: readonly YallaProduct[]) => products.map((p) => t(ITEM_NAME[p])).join(" · ");
   const forGood = (p: YallaProduct) => Boolean(account.owned[p] && isLifetimeEnd(account.owned[p]!.activeUntil));
   // The products this page is about: those on sale, and any the account has or had.
-  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || account.included[p] || account.entitlements.some((e) => e.product === p));
-  const includedAll = shownProducts.every((p) => account.included[p]);
-  const sellable = offer.items.filter((i) => !productsOf(i.item).some((p) => account.included[p]));
+  // 321 One that comes with what the account has, once it has a release.
+  const companion = (p: YallaProduct) => Boolean(COMES_WITH[p] && catalog.latest[p] && (holdingOf(account.included, p) || holdingOf(account.owned, p) || comesWith(p, account.held)));
+  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || companion(p) || account.included[p] || account.held.includes(p) || account.entitlements.some((e) => e.product === p));
+  const includedAll = shownProducts.every((p) => holdingOf(account.included, p));
+  // 320 What the plan includes and its free trial holds isn't sold either: it opens with the plan's first payment.
+  const waits = (item: YallaItem) => productsOf(item).some((p) => account.held.includes(p) || comesWith(p, account.held));
+  const sellable = offer.items.filter((i) => !waits(i.item) && !productsOf(i.item).some((p) => holdingOf(account.included, p)) && !(i.item !== "bundle" && COMES_WITH[i.item] && i.owned && !account.owned[i.item]));
   const ownsAny = YALLA_PRODUCTS.some((p) => account.owned[p] || account.entitlements.some((e) => e.product === p));
   // 92.6b A client under an active agency buys Yalla LMS from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
@@ -102,73 +110,164 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   // 251 The apps' codes (their licence keys by another name), read from the licences: what each has, where it works.
   const appCodes = await Promise.all(
     licenses.map(async (license) => {
-      const [own, activation] = await Promise.all([includedByLicense(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
+      const [{ included: own, held: closed }, activation] = await Promise.all([licenseProducts(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
       const app = context.apps.find((a) => a.id === license.appId) ?? null;
       const products = YALLA_PRODUCTS.filter((p) => own[p] || account.owned[p]);
       const sources = [...new Set(products.map((p): YallaSource => own[p]?.source ?? "purchase"))];
-      return { license, app, activation, products, sources, state: licenseState(client, license, now) };
+      return { license, app, activation, products, sources, closed: closed.length > 0 && !products.length, state: licenseState(client, license, now) };
     }),
   );
 
-  const priceLine = (i: (typeof offer.items)[number]) => (
-    <span className="mt-1.5 flex flex-wrap items-center gap-2">
+  const priceOf = (i: (typeof offer.items)[number]) => (
+    <span className="flex flex-wrap items-center gap-2 text-(--sp-ink)">
       {i.discountPercent > 0 && i.listCents !== i.finalCents ? (
         <s className="text-[13px] text-(--sp-muted)">
           <bdi dir="ltr">{money(i.listCents)}</bdi>
         </s>
       ) : null}
-      <span className="rounded-lg bg-(--sp-soft) px-2 py-0.5 text-[12.5px] font-semibold text-(--sp-ink)">{t(PERIOD[i.billing], { price: `⁦${money(i.finalCents)}⁩` })}</span>
+      <b className="text-[17px]">{t(PERIOD[i.billing], { price: `⁦${money(i.finalCents)}⁩` })}</b>
       {i.discountPercent > 0 ? <KitStatus tone="info">{t("yalla.discount", { percent: text.num(i.discountPercent) })}</KitStatus> : null}
     </span>
   );
+  const label = (words: string) => <span className="text-xs font-semibold text-(--sp-muted)">{words}</span>;
 
-  const productRow = (p: YallaProduct) => {
-    const included = account.included[p];
-    const ent = account.entitlements.find((e) => e.product === p) ?? null;
-    if (!included && !ent) return null;
-    const running = Boolean(included) || Boolean(ent && ent.activeUntil > now);
-    const lifetime = Boolean(ent && isLifetimeEnd(ent.activeUntil));
-    const meta = included
-      ? t("yalla.included")
-      : lifetime
-        ? t("yalla.ownedForGood")
-        : ent!.activeUntil <= now
-          ? t("yalla.ended", { date: formatDate(ent!.activeUntil, lang) })
-          : ent!.renew
-            ? t("yalla.owned", { date: formatDate(ent!.activeUntil, lang) })
-            : t("yalla.renewOff", { date: formatDate(ent!.activeUntil, lang) });
-    const renewable = !included && ent !== null && !lifetime && catalog.items.includes(p);
+  // 321 The plugin that connects a website to its app: for the current app when it runs on WordPress, else for the account's first that does.
+  const connected = [context.license, ...licenses].find((l) => l && usesPlugin(context.apps.find((a) => a.id === l.appId))) ?? null;
+  const connectorState = connected ? licenseState(client, connected, now) : null;
+
+  const connectorCard = (shelf: ShelfProduct) => {
+    if (!connected) return null;
+    const release = latestRelease(releases);
+    const open = context.state === "active" && contextCan(context, "settings");
     return (
-      <KitRow
+      <ProductCard
+        key={shelf.product}
+        shelf={shelf}
+        text={text}
+        release={release}
+        state={connectorState === "active" ? { tone: "success", words: t("yalla.withPlan") } : { tone: "neutral", words: t("yalla.planOff") }}
+        panel={
+          <>
+            {label(t("yalla.licenceKey"))}
+            <YallaCodeReveal masked={maskYallaCode(connected.keyLast4).replace("YLMS", "YALL")} canReveal={owner} license={connected.id} as="key" product={shelf.product} />
+          </>
+        }
+        action={
+          release && open ? (
+            // A file download from an API route, not a page.
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
+            <a href="/api/dashboard/plugin" className={cardButton.main} rel="nofollow">
+              <Icon name="download" size={20} />
+              {t("yalla.downloadNow")}
+            </a>
+          ) : release ? (
+            <span className="text-[13px] text-(--sp-muted)">{t("license.needsActive")}</span>
+          ) : null
+        }
+      />
+    );
+  };
+
+  const productCard = (shelf: ShelfProduct) => {
+    if (!isYallaProduct(shelf.product)) return connectorCard(shelf);
+    const p = shelf.product;
+    if (!shownProducts.includes(p)) return null;
+    const included = holdingOf(account.included, p);
+    const own = account.entitlements.find((e) => e.product === p) ?? null;
+    // 321 It comes with what the account has: no price, no Buy and no renewal of its own then.
+    const withOthers = !included && !account.owned[p] ? holdingOf(account.owned, p) : undefined;
+    const ent = withOthers ? null : own;
+    const has = Boolean(included || account.owned[p] || withOthers);
+    // 320 The plan has it, and its free trial holds it: it opens with the first payment.
+    const waiting = !has && waits(p);
+    const lifetime = Boolean(ent && isLifetimeEnd(ent.activeUntil));
+    const release = catalog.latest[p] ?? null;
+    const item = offer.items.find((i) => i.item === p) ?? null;
+    const state = included
+      ? { tone: "success" as const, words: t("yalla.withPlan") }
+      : withOthers
+        ? { tone: "success" as const, words: t("yalla.withOthers") }
+      : waiting
+        ? { tone: "info" as const, words: t("trial.opensLater") }
+        : !ent
+          ? { tone: "neutral" as const, words: t("yalla.notYours") }
+          : lifetime
+            ? { tone: "success" as const, words: t("yalla.ownedForGood") }
+            : ent.activeUntil <= now
+              ? { tone: "neutral" as const, words: t("yalla.ended", { date: formatDate(ent.activeUntil, lang) }) }
+              : ent.renew
+                ? { tone: "success" as const, words: t("yalla.owned", { date: formatDate(ent.activeUntil, lang) }) }
+                : { tone: "warn" as const, words: t("yalla.renewOff", { date: formatDate(ent.activeUntil, lang) }) };
+    const renewable = !included && !waiting && ent !== null && !lifetime && catalog.items.includes(p);
+    return (
+      <ProductCard
         key={p}
-        data-yalla-owned={p}
-        media={<KitThumb icon={ITEM_ICON[p]} />}
-        title={t(ITEM_NAME[p])}
-        meta={meta}
-        aside={<KitStatus tone={running ? "success" : "neutral"}>{running ? t("addons.active") : t("addons.inactive")}</KitStatus>}
-        actions={
-          renewable ? (
+        data-yalla-item={p}
+        data-yalla-owned={included || ent || withOthers ? p : undefined}
+        shelf={shelf}
+        text={text}
+        release={release}
+        state={state}
+        panel={
+          has ? (
+            included ? (
+              <>
+                {label(t("yalla.activationCode"))}
+                <YallaCodeReveal masked={maskYallaCode(included.license.keyLast4)} canReveal={owner} license={included.license.id} product={p} />
+              </>
+            ) : code ? (
+              <>
+                {label(t("yalla.activationCode"))}
+                <YallaCodeReveal masked={maskYallaCode(code.codeLast4)} canReveal={owner && code.status === "active"} product={p} />
+              </>
+            ) : null
+          ) : item && !viaAgency && !waiting ? (
+            <>
+              {label(t("yalla.price"))}
+              {priceOf(item)}
+            </>
+          ) : null
+        }
+        action={
+          has ? (
+            release ? (
+              <a href={`/api/dashboard/yalla/link?product=${p}`} data-yalla-download={p} className={cardButton.main} rel="nofollow">
+                <Icon name="download" size={20} />
+                {t("yalla.downloadNow")}
+              </a>
+            ) : null
+          ) : item && !waiting ? (
+            <Link href={buyHref(p)} className={cardButton.buy}>
+              <Icon name="shopping_cart" size={20} />
+              {ent ? t("yalla.renew") : t("yalla.buy")}
+            </Link>
+          ) : null
+        }
+        more={
+          renewable && has ? (
             <span className="flex flex-wrap gap-2">
               <Link href={buyHref(p)} className={kit.row}>
                 <Icon name="history" size={16} />
                 {t("yalla.renew")}
               </Link>
-              {ent.activeUntil > now ? (
-                <form action={setYallaRenewalAction}>
-                  <input type="hidden" name="product" value={p} />
-                  <input type="hidden" name="renew" value={ent.renew ? "0" : "1"} />
-                  <button type="submit" className={kit.row}>
-                    {ent.renew ? t("yalla.cancel") : t("yalla.resume")}
-                  </button>
-                </form>
-              ) : null}
+              <form action={setYallaRenewalAction}>
+                <input type="hidden" name="product" value={p} />
+                <input type="hidden" name="renew" value={ent.renew ? "0" : "1"} />
+                <button type="submit" className={kit.row}>
+                  {ent.renew ? t("yalla.cancel") : t("yalla.resume")}
+                </button>
+              </form>
             </span>
           ) : null
         }
       />
     );
   };
-  const rows = shownProducts.map(productRow).filter(Boolean);
+  const cardsOf = (kind: ShelfProduct["kind"]) => SHELF.filter((s) => s.kind === kind).map(productCard).filter(Boolean);
+  const plugins = cardsOf("plugin");
+  const themes = cardsOf("theme");
+  // Several products at one price: only while none of them is the account's already.
+  const together = sellable.find((i) => i.item === "bundle" && !productsOf("bundle").some((p) => account.owned[p])) ?? null;
 
   const codeFacts = (facts: [string, ReactNode][]) => (
     <dl className="m-0 grid gap-x-6 gap-y-2 [grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))]">
@@ -190,7 +289,6 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const codeStatus = (status: YallaCodeStatus) => (
     <KitStatus tone={status === "active" ? "success" : "danger"}>{status === "active" ? t("yalla.statusActive") : status === "suspended" ? t("yalla.statusSuspended") : t("yalla.statusRevoked")}</KitStatus>
   );
-  const shownOffers = offer.items.filter((i) => i.item !== "bundle" || sellable.some((s) => s.item === "bundle"));
 
   return (
     <KitPage>
@@ -235,6 +333,14 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           {query.download === "expired" ? t("yalla.downloadExpired") : query.download === "limit" ? t("yalla.downloadLimit") : t("yalla.downloadFailed")}
         </KitCallout>
       ) : null}
+      {/* 320 The plan includes them, and its free trial holds them. */}
+      {account.held.length ? (
+        <div data-trial-hold="yalla">
+          <KitCallout icon="lock" role="status">
+            {richText(t("trial.yalla", { products: productNames(account.held) }), { plan: (chunk) => <Link href={licensePath(context.app, "#subscription")}>{chunk}</Link> })}
+          </KitCallout>
+        </div>
+      ) : null}
       {!account.activePlan && !includedAll && !ownsAny && !viaAgency ? <KitCallout icon="info">{t("yalla.planless")}</KitCallout> : null}
       {viaAgency && !includedAll ? (
         <KitCallout
@@ -276,104 +382,52 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
         </KitSection>
       ) : null}
 
-      {includedAll ? (
-        <KitCallout tone="success" icon="verified" title={t("yalla.includedAllTitle")}>
-          {t("yalla.includedAllText")}
-        </KitCallout>
-      ) : shownOffers.length ? (
-        <KitSection titleId="h-offers" title={t("yalla.offers")} description={t("yalla.offersText")} flush>
-          <KitList>
-            {shownOffers.map((i) => {
-              const products = productsOf(i.item);
-              const ownedAll = products.every((p) => account.owned[p]);
-              const lifetime = products.every(forGood);
-              return (
-                <KitRow
-                  key={i.item}
-                  data-yalla-item={i.item}
-                  media={<KitThumb icon={ITEM_ICON[i.item]} />}
-                  title={t(ITEM_NAME[i.item])}
-                  meta={
-                    <>
-                      <span className="block">{i.item === "bundle" ? t("yalla.bundleOf", { items: productNames(products) }) : t(ITEM_TEXT[i.item])}</span>
-                      {i.included || lifetime || viaAgency ? null : priceLine(i)}
-                    </>
-                  }
-                  aside={
-                    i.included ? (
-                      <KitStatus tone="success" icon="verified">
-                        {t("yalla.included")}
-                      </KitStatus>
-                    ) : lifetime ? (
-                      <KitStatus tone="success">{t("yalla.ownedForGood")}</KitStatus>
-                    ) : null
-                  }
-                  actions={
-                    i.included || lifetime ? null : (
-                      <Link href={buyHref(i.item)} className={kit.row}>
-                        {ownedAll ? t("yalla.renew") : t("yalla.buy")}
-                      </Link>
-                    )
-                  }
-                />
-              );
-            })}
-          </KitList>
-        </KitSection>
+      {plugins.length ? (
+        <section aria-labelledby="h-plugins" className="flex flex-col gap-3">
+          <h2 id="h-plugins" className="m-0 px-1 text-lg font-extrabold text-(--sp-ink)">
+            {t("yalla.plugins")}
+          </h2>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))]">{plugins}</div>
+        </section>
       ) : null}
 
-      {rows.length ? (
-        <KitSection titleId="h-yours" title={t("yalla.yours")} flush>
-          <KitList>{rows}</KitList>
-        </KitSection>
+      {themes.length ? (
+        <section aria-labelledby="h-themes" className="flex flex-col gap-3">
+          <h2 id="h-themes" className="m-0 px-1 text-lg font-extrabold text-(--sp-ink)">
+            {t("yalla.themes")}
+          </h2>
+          <div className="flex flex-col gap-4">{themes}</div>
+        </section>
       ) : null}
 
-      <KitSection titleId="h-downloads" title={t("yalla.downloadsTitle")} description={t("yalla.downloadsText")} flush>
-        {held.length ? (
-          <KitList>
-            {held.map((p) => {
-              const release = catalog.latest[p];
-              return (
-                <KitRow
-                  key={p}
-                  data-yalla-download={p}
-                  media={<KitThumb icon={ITEM_ICON[p]} />}
-                  title={t(ITEM_NAME[p])}
-                  meta={
-                    release ? (
-                      <>
-                        <span className="block">{t("yalla.releasedOn", { version: release.version, date: formatDate(release.createdAt, lang) })}</span>
-                        {release.changelog.trim() ? (
-                          <details className="mt-1">
-                            <summary className="cursor-pointer font-semibold">{t("yalla.changelog")}</summary>
-                            <p dir="ltr" className="m-0 mt-1 text-[13px] whitespace-pre-wrap">
-                              {release.changelog.slice(0, 2000)}
-                            </p>
-                          </details>
-                        ) : null}
-                      </>
-                    ) : (
-                      t("yalla.noRelease")
-                    )
-                  }
-                  actions={
-                    release ? (
-                      <a href={`/api/dashboard/yalla/link?product=${p}`} className={kit.row} rel="nofollow">
-                        <Icon name="download" size={16} />
-                        {t("yalla.download", { version: release.version })}
-                      </a>
-                    ) : null
-                  }
-                />
-              );
-            })}
-          </KitList>
-        ) : (
-          <p className="m-0 px-5 pb-5 text-sm text-(--sp-muted)">{t("yalla.noDownloads")}</p>
-        )}
-      </KitSection>
+      {together ? (
+        <div data-yalla-item="bundle" className={`${kit.card} flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4`}>
+          <KitThumb icon="inventory_2" />
+          <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-1">
+            <h2 className="m-0 text-[15px] font-bold text-(--sp-ink)">{t("yalla.bundleName")}</h2>
+            <span className="text-[13px] text-(--sp-muted)">{t("yalla.bundleOf", { items: productNames(productsOf("bundle")) })}</span>
+          </div>
+          {viaAgency ? null : priceOf(together)}
+          <Link href={buyHref("bundle")} className={kit.row}>
+            {t("yalla.buy")}
+          </Link>
+        </div>
+      ) : null}
 
-      <KitSection titleId="h-code" title={t("yalla.codeTitle")} description={t("yalla.codeText")}>
+      {code || appCodes.length || yallaPayments.length ? (
+        <div className={`${kit.card} overflow-hidden`}>
+          {code || appCodes.length ? (
+            <KitDisclosure
+              defaultOpen={query.payment === "paid" || typeof query.release === "string"}
+              media={<KitThumb icon="key" />}
+              summary={
+                <>
+                  <span className="text-[14.5px] font-bold">{t("yalla.codeTitle")}</span>
+                  <span className="text-[13px] text-(--sp-muted)">{t("yalla.codeSummary")}</span>
+                </>
+              }
+            >
+              <div data-yalla-codes="" className="flex flex-col gap-5">
         {code ? (
           <div data-yalla-own-code="" className="flex flex-col gap-4">
             <h3 className="m-0 text-[14.5px] font-bold text-(--sp-ink)">{t("yalla.ownCode")}</h3>
@@ -428,13 +482,14 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
             </div>
           </div>
         ) : null}
-        {appCodes.map(({ license, app, activation, products, sources, state }) => {
+        {appCodes.map(({ license, app, activation, products, sources, closed, state }) => {
           // A plan given before the account's first app: its licence's code, for the app to come.
           const name = app ? appLabel(app) : (plans[license.plan]?.name ?? license.plan);
           return (
             <div key={license.id} data-yalla-app-code-row={license.id} className="flex flex-col gap-3 border-t border-(--sp-line) pt-4 first:border-t-0 first:pt-0">
               <h3 className="m-0 text-[14.5px] font-bold text-(--sp-ink)">{app ? t("yalla.appCodeOf", { app: name }) : t("yalla.planCodeOf", { plan: name })}</h3>
-              <YallaCodeReveal masked={maskYallaCode(license.keyLast4)} canReveal={owner} license={license.id} />
+              <YallaCodeReveal masked={maskYallaCode(license.keyLast4)} canReveal={owner && !closed} license={license.id} />
+              {closed ? <span className="text-[13px] text-(--sp-muted)">{t("trial.opensLater")}</span> : null}
               {codeFacts([
                 [t("yalla.products"), products.length ? productNames(products) : t("yalla.noProducts")],
                 [t("yalla.until"), isLifetimeEnd(license.expiresAt) ? t("yalla.forGood") : formatDate(license.expiresAt, lang)],
@@ -455,11 +510,21 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
             </div>
           );
         })}
-        {!code && !appCodes.length ? <p className="m-0 text-sm text-(--sp-muted)">{t("yalla.noCode")}</p> : null}
-      </KitSection>
-
-      {yallaPayments.length ? (
-        <KitSection titleId="h-receipts" title={t("yalla.receipts")} flush>
+              </div>
+            </KitDisclosure>
+          ) : null}
+          {yallaPayments.length ? (
+            <div className="border-t border-(--sp-line) first:border-t-0">
+              <KitDisclosure
+                defaultOpen={query.payment === "paid"}
+                media={<KitThumb icon="receipt_long" />}
+                summary={
+                  <>
+                    <span className="text-[14.5px] font-bold">{t("yalla.receipts")}</span>
+                    <span className="text-[13px] text-(--sp-muted)">{t("yalla.receiptsSummary")}</span>
+                  </>
+                }
+              >
           <KitList>
             {yallaPayments.map((p) => (
               <KitRow
@@ -471,7 +536,10 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
               />
             ))}
           </KitList>
-        </KitSection>
+              </KitDisclosure>
+            </div>
+          ) : null}
+        </div>
       ) : null}
     </KitPage>
   );

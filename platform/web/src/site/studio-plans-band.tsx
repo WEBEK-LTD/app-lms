@@ -5,9 +5,11 @@ import type { IconName } from "@/components/icon-names";
 import { CurrencyNote } from "@/components/plan-cards";
 import type { Contact } from "@/lib/contact";
 import type { PlanInfo, PriceView } from "@/lib/plans";
+import type { SiteTrial } from "@/lib/site-trial";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { StudioPlanCards, type PlanMark } from "./pricing-cards";
+import { TrialNote } from "./trial";
 import "./pricing.css";
 
 /**
@@ -32,6 +34,8 @@ export function StudioPlansBand({
   link,
   notes,
   mark,
+  label,
+  trial = null,
 }: {
   lang: Lang;
   plans: PlanInfo[];
@@ -47,6 +51,10 @@ export function StudioPlansBand({
   notes?: ReactNode;
   /** 299.10 The plan a story's app needs, marked. */
   mark?: PlanMark;
+  /** 323 What the list of plans is called, as the page says it now. */
+  label?: string;
+  /** 320 The free trial of an account's first plan, while there is one (lib/site-trial.ts). */
+  trial?: SiteTrial | null;
 }) {
   const s = messagesFor(lang).studio;
   const titleId = `${id}-title`;
@@ -64,9 +72,10 @@ export function StudioPlansBand({
           </Link>
         </div>
         {notes ? <div className="pr-band-notes">{notes}</div> : null}
-        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} mark={mark} />
+        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} mark={mark} label={label} trial={trial} />
         {plans.length ? (
           <div className="pr-notes" data-currency-note="">
+            <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="pr-trial-note" />
             <CurrencyNote lang={lang} />
           </div>
         ) : null}

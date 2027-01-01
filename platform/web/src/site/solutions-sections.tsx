@@ -8,7 +8,8 @@ import { getSiteContent } from "@/lib/content/get";
 import { capitalise } from "@/lib/seo-bot/text";
 import { screenFor, screensFor, STUDIO_SOLUTIONS } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor, studioOnlyText } from "@/lib/marketing-lang";
-import { fillItem } from "@/lib/site-editor/templates";
+import { fillApp, fillItem } from "@/lib/site-editor/templates";
+import { siteTexts } from "@/lib/studio-only";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
@@ -16,6 +17,7 @@ import { storyOfSolution } from "@/site/story/links";
 import { STORIES } from "@/site/story/stories";
 import { storyPath } from "@/site/story/types";
 import { StudioLooks, studioDemoOfSlug } from "@/site/studio-looks";
+import { shownDemoSlug } from "./demo-of-kind";
 import { PageTitleBand, titleWords, type PageSection, type PageSectionProps } from "./marketing-frame";
 
 /**
@@ -35,9 +37,10 @@ export function SolutionsTitle({ w, v }: PageSectionProps) {
 }
 
 /** The app editor's kinds, a section each. */
-export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
+export async function SolutionsKinds({ lang, w, v }: PageSectionProps) {
   const alt = screenAltFor(lang);
-  return solutionsFor(lang).map((s, index) => (
+  const { say } = await siteTexts(lang);
+  return say(solutionsFor(lang)).map((s, index) => (
     <Section key={s.id} tinted={index % 2 === 1}>
       <div className="flex flex-wrap items-center gap-10">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
@@ -106,12 +109,13 @@ export function SolutionsEvery({ lang, w }: PageSectionProps) {
 
 /** What a solution's page shows of it, read once per render. */
 export const solutionData = cache(async (lang: Lang, id: string) => {
-  const s = solutionFor(lang, id);
-  if (!s) return null;
-  const text = await getSiteContent(s.contentKey, lang);
+  const found = solutionFor(lang, id);
+  if (!found) return null;
+  const [text, { open, say }] = await Promise.all([getSiteContent(found.contentKey, lang), siteTexts(lang)]);
+  const s = say(found);
   // SEO: Studio's kinds are tried in Studio's demo apps and made in Yallapp Studio.
   const studio = STUDIO_SOLUTIONS.some((o) => o.id === s.id);
-  return { s, text, studio };
+  return { s, text, studio, open };
 });
 
 /** The section's solution, or none (the page itself says "not found"). */
@@ -341,18 +345,20 @@ export async function SolutionSources(props: PageSectionProps) {
 export async function SolutionDemo(props: PageSectionProps) {
   const data = await solutionOf(props);
   if (!data?.s.hasDemo) return null;
-  const { s, studio } = data;
+  const { s, studio, open } = data;
   const { lang, v } = props;
   const lp = (path: string) => localePath(lang, path);
+  // 323 The demo page's part for this kind: Studio's own demo of it where there is one, while the regular editor isn't offered.
+  const slug = open ? s.demoSlug : shownDemoSlug(s.demoSlug);
   return (
     <Section>
       <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-peach-soft p-6 sm:p-8">
         <div className="flex max-w-[620px] flex-col gap-2">
-          <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{fillItem(v("title"), { app: s.app })}</h2>
+          <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{fillApp(lang, v("title"), s.app)}</h2>
           <p className="m-0 text-[16px] leading-relaxed text-ink-4">{fillItem(v("text"), { demoApp: s.demoApp })}</p>
         </div>
         <Link
-          href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${s.demoSlug}`}
+          href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${slug}`}
           className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           <Icon name="smartphone" size={20} />
@@ -417,7 +423,8 @@ export async function SolutionOthers(props: PageSectionProps) {
   const data = await solutionOf(props);
   if (!data) return null;
   const { lang, w } = props;
-  const others = solutionsFor(lang).filter((o) => o.id !== data.s.id);
+  const { say } = await siteTexts(lang);
+  const others = say(solutionsFor(lang)).filter((o) => o.id !== data.s.id);
   return (
     <Section tinted>
       <SectionTitle title={w("title")} />
@@ -462,8 +469,7 @@ export const SOLUTIONS_SECTION_COMPONENTS: Record<string, PageSection> = {
 };
 
 export async function solutionsWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const text = await getSiteContent("solutions", lang);
-  const m = messagesFor(lang);
+  const [text, { m }] = await Promise.all([getSiteContent("solutions", lang), siteTexts(lang)]);
   return {
     solutionsTitle: titleWords(text),
     solutionsKinds: { contentFrom: m.solutions.contentFrom, more: m.common.moreAbout },
@@ -474,9 +480,9 @@ export async function solutionsWords(lang: Lang): Promise<Record<string, Record<
 
 /** A solution's page's shared texts, the solution's own words in braces (filled in on each page). */
 export async function solutionWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const m = messagesFor(lang);
+  const { m, say } = await siteTexts(lang);
   const t = m.solutions;
-  const story = storyCopyFor(lang).ui;
+  const story = say(storyCopyFor(lang).ui);
   return {
     solutionStory: { label: story.storyOfThis, button: story.readStory },
     // The English one says the kind's name; the others the kind of app (`great`).

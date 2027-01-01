@@ -15,6 +15,7 @@ import { hasUnpublishedChanges, loadLayout } from "@/lib/pages/layout";
 import { draftPreviewSupported } from "@/lib/preview/config";
 import { lowestPlanWith } from "@/lib/plans";
 import { withMainLanguage } from "@/lib/app/start-language";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { LanguagesEditor } from "./editor";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,7 +32,7 @@ export const dynamic = "force-dynamic";
  * published with it.
  */
 export default async function LanguagesPage({ searchParams }: PageProps<"/dashboard/languages">) {
-  const { app, license } = await requireClient("settings");
+  const { app, apps, client, license } = await requireClient("settings");
   const { t, lang: dashLang } = await dashboardText();
   const languageName = (code: string) => appLanguageName(code, dashLang);
   if (!app) {
@@ -78,6 +79,7 @@ export default async function LanguagesPage({ searchParams }: PageProps<"/dashbo
         savedAt={record.draftUpdatedAt.toISOString()}
         previewHref={`/dashboard/preview?${hosted ? "pages=draft&" : ""}lang=${encodeURIComponent(lang)}`}
         previewDraft={hosted}
+        studioOnly={!(await mayUseRegularEditor(store, client, apps))}
         stats={{ inApp: languages.available.length, translated: summaries.filter((s) => s.done >= s.total).length, toTranslate }}
         plan={{
           name: plan?.name ?? "",

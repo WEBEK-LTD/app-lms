@@ -2,7 +2,8 @@ import { templateForms } from "../i18n/builtin/template-forms";
 import { builtInText, SERVED_ONLY_LANGUAGES } from "../i18n/builtin";
 import { senseOf } from "../i18n/builtin/senses";
 import { isLanguageCode } from "../i18n/locales";
-import type { LayoutContent, Translations } from "./types";
+import { withMainOptions } from "./translate";
+import type { FormField, LayoutContent, Translations } from "./types";
 
 /**
  * 304 Yallapp's French, and 307 its languages after it
@@ -76,6 +77,23 @@ function filled(value: Record<string, unknown>, main: string, langs: readonly st
   return out;
 }
 
+/** 318.5 A form's choice with its options' words in `langs`, as `filled` does a text's: beside their others, or as the options for the main language. */
+function filledOptions(field: FormField, main: string, langs: readonly string[]): FormField {
+  const all = field.option_translations;
+  if (!all || !field.options) return field;
+  const added = langs.flatMap((lang) => {
+    const words = field.options!.flatMap((option) => {
+      if (all[lang]?.[option]?.trim()) return [];
+      const said = main === lang ? servedWord(option, lang) : servedTextOf(option, main, lang, all.en?.[option]);
+      return said !== null && said !== option ? [[option, said] as const] : [];
+    });
+    return words.length ? [[lang, { ...all[lang], ...Object.fromEntries(words) }] as const] : [];
+  });
+  if (!added.length) return field;
+  const out = { ...field, option_translations: { ...all, ...Object.fromEntries(added) } };
+  return added.some(([lang]) => lang === main) ? withMainOptions(out, "en", main) : out;
+}
+
 /** `value` (a page's tree) with its words in `langs` at any depth; the same object when nothing was added. */
 function walked<T>(value: T, main: string, langs: readonly string[]): T {
   if (Array.isArray(value)) {
@@ -90,10 +108,11 @@ function walked<T>(value: T, main: string, langs: readonly string[]): T {
   if (!isRecord(value)) return value;
   let out: Record<string, unknown> = value;
   for (const [key, child] of Object.entries(value)) {
-    if (key === "translations" || child === null || typeof child !== "object") continue;
+    if (key === "translations" || key === "option_translations" || child === null || typeof child !== "object") continue;
     const next = walked(child, main, langs);
     if (next !== child) out = { ...out, [key]: next };
   }
+  if (out.option_translations) out = { ...filledOptions(out as unknown as FormField, main, langs) };
   return filled(out, main, langs) as T;
 }
 

@@ -6553,6 +6553,13 @@ Found on 30 December while Yallapp Business got the dashboard's pages (315), eac
 | [x] | 317.8 A payment, an order or any other write the database undid because two servers waited for each other (a deadlock) is run again, up to five times; a donation confirmed by six servers at once failed 15 times in 400 before, none after | `phase284-db-connect.test.ts`, `donations-mysql.test.ts` |
 | [x] | 317.9 The account and the app the dashboard works on change on a click only: the agency's panel open in one tab read "Your own apps" ahead, and the client's dashboard open in another went back to the agency's own account; a build's link in the notifications changed the app the same way | `phase317-prefetch.test.ts`, `agencies.spec.ts` (failed without it) |
 | [x] | 317.10 "Build pipeline (asks for builds) hasn't run" told the team of a fault when GitHub's hourly schedule had only slept (6 to 8 hours between two runs on 29 and 30 December): the platform starts the pipeline itself after 3 quiet hours, so the alert comes only when its runs never reach the platform | `phase140-pipeline.test.ts` |
+| [x] | 317.11 /start's filters: a screen turned or resized while the shelves' motion played left an unhandled error in the page ("Transition was aborted"); the choice itself was never lost | `choose-app.spec.ts` |
+| [x] | 317.12 "Can't go to App Review yet" was emailed at Apple's first "try again later", though the next try sent the version: it's asked again quietly for three hours first, whoever was told hears when it has gone, and the subject is one line | `publish-for-all.test.ts` |
+| [x] | 317.13 Every subscriber gets their contract by itself (the owner, 30 December): paid on the platform or given by hand (cash, WhatsApp), since whenever, a day after Yallapp's details are saved for the first time (migration 0221). Admin › Contracts asks for the details first, lists everyone who will get one with "Not needed" (a free or a test account) and "Send to everyone now"; the activation form asks too; an account marked so that pays for the first time gets its contract after all; not an agency's client nor the demo account; a new contract's client is chosen from a list | `phase254-auto-contracts.test.ts`, `phase254-mysql.test.ts`, `owner-contract.test.ts`, `phase254-auto-contracts.spec.ts` |
+| [x] | 317.14 The site's hosting kept one answer for every query: the live activity's cards reached English and Turkish visitors in Arabic (whoever came first chose the language for a minute), and the dashboard's font search gave one search's fonts for every search, for an hour (both seen on the live site, 30 December). Such an address now names the parts of its query (`varyByQuery`), the store badge too; the Academy certificate's PDF is kept by the browser only | `public-answers.test.ts` |
+| [x] | 317.15 The car showroom's photo (`porsche-rain.jpg`) no longer shows a real car's number: the plate is empty, the rest of the photo is as it was | looked at |
+| [x] | 317.16 The deploy's migration opens its connection up to eight times: two deploys of 30 December stopped on Netlify after 85 and 87 seconds, about when the migration connects, while the same commit migrates and builds on GitHub and here. That guess was wrong: the deploy with it (#707, 31 December) stopped after 82 seconds, sooner than one failed round of connects takes. It stays, since the site's own first connects are known to hang now and then (284) | `phase317-migrate-connect.test.ts` |
+| [x] | 317.17 A migration whose table another connection holds waits 6 seconds, lets the site's own reads through and tries again, up to eight times; after the third, the site's own connections asleep for 2 minutes or more are closed (a server function stopped in the middle of a transaction leaves its connection behind, holding what it held). A production deploy notes where its migration ended (`/robots.txt?migration=done|failed&at=…&code=…&closed=…`, in Netlify's request log), since a failed build's own log can only be read in Netlify's dashboard. Known: a build of the same code without the migration passes on Netlify, so the migration stopped the three deploys; not known yet: why. They have one migration, `0221_contract_choice` | `phase317-migrate-run.test.ts`, and the migration on MariaDB with its table held for 14 seconds, then for good; the next deploy |
 
 ## Phase 318: Yallapp Business 1.0.10, sent for review
 
@@ -6563,8 +6570,9 @@ The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للم�
 |---|---|---|
 | [x] | 318.1 The version 1.0.10 and its texts for both stores: the app's content from the phone, the settings inside the app, the sideways screens, and the watch on the App Store alone (Wear OS isn't turned on in Play Console) | `test_business_store.py` |
 | [x] | 318.2 The Apple Watch's pictures in three languages; App Review's notes say what is new in 1.0.10 | `test_business_store.py` |
-| [ ] | 318.3 TestFlight, with the watch app inside, then App Review; released by hand once Apple approves it | the runs |
-| [ ] | 318.4 Google Play: internal testing (from `main`), then production | the runs |
+| [x] | 318.3 TestFlight, with the watch app inside, then App Review (build 291, sent 30 December); released by hand once Apple approves it | runs 52802739931, 52807702779 |
+| [x] | 318.4 Google Play: internal testing (build 311, from `main`), then production, for review (30 December) | runs 52810971900, 52814014783 |
+| [x] | 318.5 Five faults seen in the templates' previews. The chips not chosen in the trade-in block (Nova's look C) had near-white words on white by day: the theme's page colour showed under a clear chip. The clothes looks' painted words had no font behind the look's own, so Arabic was empty boxes until it was downloaded, and for good without it: all seven looks name them now, and draw the words again once the font is there. Madar's best seller had a light strip of its own under the app's dark glass, across the middle of the photo: clear, at its foot. A card on a product page whose elements have nothing to show (no specifications, no reviews) is gone, with its heading and its space. A Studio form speaks the app's languages, its choices too (`option_labels`); the shop still gets the choice in its own, and the Translations page has them all | `phase318-template-faults.test.ts`, `phase318-form-languages.test.ts`, `phase318_look_letters_test.dart`, `phase211_tech_test.dart`, `phase228_product_page_test.dart`, `phase99_blocks_test.dart`, `PageBlocks994Test.php` |
 
 ## Phase 319: Yallapp Business for Wear OS, sent on its own
 
@@ -6577,3 +6585,100 @@ release; it goes to Google Play from there, and the phone app isn't touched.
 | [x] | 319.1 The release workflow's `wear_run`: the bundle of a release from main to the watch's internal testing, then that build to production. In that file because Google's sign-in trusts no other (a workflow of its own was refused) | `test_send_for_review.py` |
 | [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
 | [x] | 319.3 1.0.10 (build 311) on the watch's testing track with its pictures, then sent to production for Google's review, 30 December | runs 52857593982, 52857829604 |
+
+## Phase 321: Plugins & themes, one page
+
+The owner (31 December): every plugin and theme, with what belongs to each,
+on one full page of its own, apart from the WordPress licence, so nothing is
+mixed up and a person sees what there is, downloads it and installs it.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 321.1 Dashboard › Plugins & themes, at the address "Downloads and codes" had (`/dashboard/yalla`, so every link, email and the plugins' own links keep working): a card for each product (`lib/yalla/shelf.ts`, one row for a new one), plugins and themes in their own groups; its state, what it does, its version, date and size, its code (its owner only) or its price, one big Download or Buy, three steps to install it and what's new. The codes with their sites and the receipts fold under them. Who may download, the signed links and the agencies' rules are as they were | `phase321-plugins-themes.test.ts`, `phase251-security.test.ts`, `phase92-client-pages.test.ts`, e2e `phase321-plugins-themes.spec.ts`, `phase251-licences.spec.ts`, `yalla-sell.spec.ts` |
+| [x] | 321.2 The plugin that connects the website moved there from the plan's page, with Yalla LMS's code; the plan's page has one line that leads there | the same |
+| [x] | 321.3 Names: "License & plugin" is "License & plan"; Add-ons, the same word as plugins in Arabic and Turkish, are «زوّد باقتك» and "Paket ekleri" there; the guides say where the plugin is downloaded now | `phase321-plugins-themes.test.ts`, `phase75.test.ts` |
+| [x] | 321.4 With the free trial (320): a product the plan has and its trial holds says "opens with your plan's first payment" on its card, with no price, no Buy and no Download | `phase320-plan-page.test.ts` |
+| [x] | 321.5 Yalla Seasons (`yalla_seasons`), the occasions' decorations: it comes with any other product of ours the account has (its licence, its updates at `/plugin/yalla-seasons/info`, its download and its card), for as long as that one runs and on the same sites; sold on its own too once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then) | `phase321-plugins-themes.test.ts`, `phase251-licences.test.ts` |
+| [x] | 321.6 Yalla Editor (`yalla_editor`), the theme's page builder as a plugin for any theme: it comes with the Yalla theme (which has it inside), the same way as 321.5 (`COMES_WITH` in `lib/yalla/types.ts` says what comes with what), and is sold on its own once it has a release and a price of the team's | `phase321-plugins-themes.test.ts` |
+| [x] | 321.7 Yalla Store (`yalla_store`), a whole shop for any theme, on its own tables: its licence, its updates at `/plugin/yalla-store/info`, its download and its card. Sold once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then); Yalla Seasons comes with it too | `phase321-plugins-themes.test.ts` |
+| [ ] | 321.8 More products: the themes | — |
+
+## Phase 320: a free trial on an account's first plan payment
+
+The owner (30 December): 7 days free, at the first payment only; Stripe is the
+one gateway for now.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 320.1 The team's setting: 7 days unless it sets others (0 to 27, so that a coupon's lowered price is still there at the first charge), and whether the stores are open during them | `phase320-trial.test.ts`, `phase320-admin.test.ts` |
+| [x] | 320.2 The money: the first plan of an account, any plan and any period that renews, takes the card on Stripe's page and charges nothing that day; Stripe charges the whole period when the days are over, and it counts from there. Once per account, two tabs at once included: the second one's subscription is stopped before it charges, and the team hears if it couldn't be. Never after a plan paid, given by hand or recorded from a transfer. Cancelling, bringing it back, a declined first charge, changing the plan during the trial, a lost webhook and a server that stopped half way are each covered. Emails in three languages: the trial started, and two days before the charge (migration 0222) | `phase320-trial.test.ts`, `yallapp-subscriptions-mysql.test.ts` |
+| [x] | 320.3 What waits for the first charge: sending to the stores (Google Play, TestFlight, Galaxy Store, AppGallery, GetApps), the requests to publish, the files to publish and the licence codes a plan includes, each asked on the server through `trialHolds`; the Android APK is the one file there is, the couriers' app's too. A client who paid is where they were, builds, keys and publishing | `phase320-trial-holds.test.ts` |
+| [x] | 320.4 The plans say it before one is chosen ("7 days free, then $20 every month. Cancel before 6 Jan 2027 and pay nothing."), and the plan page during it: the days left, the first charge and its day, Cancel, and Start the plan now with the amount asked first. Yallapp Business reads the same from the API (`trial`) | `phase320-plan-page.test.ts`, `yallapp-renewals.spec.ts` |
+| [x] | 320.5 The website says it, in three languages: under the plans, in the questions, the plans guide, the Terms and the refund page (the 3 refund days count from the first charge): the card first, nothing paid that day, the APK alone until the first charge, and the app that stops unless the plan is paid. PayPal is named for Yallapp's own plans only while it's on | `site-trial.test.ts`, `site-paypal.test.ts`, `yallapp-trial-website.spec.ts` |
+| [x] | 320.6 Admin › Plans › Free trial, with an audit entry; the website shows a change at once. A client's page and Payments say "Trial" | `phase320-admin.test.ts` |
+| [x] | 320.7 A trial is no sale, receipt, invoice, paying client, milestone, card on the website or contract: its first charge is, as the plan's first payment. Analytics › Sales has the trials of its own: started, charged since, stopped before | `phase320-counting.test.ts`, `yallapp-subscriptions-mysql.test.ts` |
+| [x] | 320.8 The end is the end (the owner, 30 December: who hasn't paid has the APK only, and it stops after the 7 days until they pay). No three days of a renewing plan after a trial: cancelled, the app stops at the trial's end; the first charge declined, it stops then, and an email of its own asks the client to pay; nothing heard from Stripe, 12 hours at most, with the hourly check asking meanwhile. Paid later, the plan runs its whole period from that day. A WordPress site is told at that minute too. The plan page, the emails and the admin say so. Other renewals keep their three days. A plan in its trial can't be moved to another account or app, where nothing would know it for a trial | `phase320-trial.test.ts`, `phase320-plan-page.test.ts`, `phase320-trial-holds.test.ts` |
+| [x] | 320.9 What the app shows then: its free trial has ended, with "Choose a plan", in the app's 13 languages; only an Android app installed from its file says so, and only when nothing was ever paid for it. The button opens the plan page, through signing in when needed, and the app asks again on the way back. The WordPress plugin passes it on (0.4.64, not released) | `trial_ended_test.dart`, `phase320-trial-over.test.ts`, `phase320-open-after-sign-in.test.ts`, `GatekeeperTest.php` |
+| [ ] | 320.10 One real trial on Yallapp's own Stripe account before it's announced: started, and started early or charged at its end | on the live site |
+
+## Phase 322: found in search, and by the assistants
+
+The owner (31 December): "راجع الSeo واخطاءه احنا مش ظاهرين في معظم الكلمات
+البحثيه / وعايزك كل اسبوع ٣ مرات تبص ع Seo وتحسنه وترفع تحسينه تلقائي وتقارن
+بينا وبين المنافسين". Search improvements go live without another word from
+him; prices, licences, legal texts, design and outside sites still wait for it.
+The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 322.1 The review: 35 searches in three languages (we were in none of them), who is there and with what kind of page, what our pages say against what people type, and a week of the crawlers' visits | `docs/SEO_KEYWORDS.md` |
+| [x] | 322.2 The blog, /blog in three languages: articles that answer what people search before they look for a product, each with its short answer first, its questions, its structured data and the pages of ours it leads to; in the sitemap, the menu, the footer and /llms.txt | `phase322-blog.test.ts`, `public.spec.ts` |
+| [x] | 322.3 The main pages' titles, headings and descriptions in the words people search for, in three languages; the slogans stay under them | `phase322-search-words.test.ts` |
+| [x] | 322.4 Crawlers stay off the market's and the questions' filters, which took about 40 of Google's 100 most read addresses in a week; a template's title says what it is a template of, and shows whole | `website-seo.test.ts`, `phase322-search-words.test.ts` |
+| [x] | 322.5 The guides and the solutions lead to the articles about them | `public.spec.ts` |
+| [ ] | 322.6 Three times a week (Monday, Wednesday, Saturday): the live check, the searches against the other platforms, the assistants' visits, an improvement published by itself, and a short report | a scheduled task |
+| [ ] | 322.7 Google Search Console connected in Admin › SEO › Settings (the owner; with 269.7): the only source of our real places on Google | on the live site |
+| [x] | 322.8 Pages of ours that said two different things, found while writing the articles: an iPhone courier's app (the customers' app has no courier's screens since 112.3), and a discount code on a connected platform (Shopify's checkout opens with it; on the others the customer enters it there) | read against `connectors/shopify.ts`, `connectors/common.ts` |
+| [x] | 322.9 The blog's first page describes itself and its articles to search engines, as each article does (the live check of 31 December: the three pages without it) | `phase322-blog.test.ts` |
+
+## Phase 323: new customers see Yallapp Studio only
+
+The owner (31 December): "we'll take the regular editor away from new people for now, and its prices too; only Studio
+shows, with its prices". One switch in Admin › Plans, closed until the team opens it; nothing is deleted. New is an
+account with no regular app and no regular plan, and every visitor. A customer who has one keeps the editor, the plan,
+its price and its renewals and can add another app; so do agencies and their clients.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 323.1 The rule in one place (`lib/regular-editor.ts`), and the server's own refusals: a regular app or plan asked for by an address, a form or a coupon is refused before anything is charged or saved | `phase323-account-rule.test.ts` |
+| [x] | 323.2 The switch: Admin › Plans › Regular apps, Open or Closed, with its audit entry; the plans' pages stay for the customers who keep them | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.3 A new account: Studio's templates on /start, its plans on the plan's page, a menu without the regular apps; "Start from my website" and the builder's bot make Studio projects of every kind | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.4 A Studio plan paid before the first project is that project's, and a regular one waits for the first regular app | `phase323-account-rule.test.ts`, `phase323-mysql.test.ts` on MariaDB |
+| [x] | 323.5 The website in three languages: prices, home, menus, footer, comparisons, demos, stories, questions, guides, offers, sitemap and /llms.txt; /compare/regular-vs-studio leads to /yallapp-studio. Each closed wording stands beside the open one (`content/studio-only.ts`), and a test fails when a text changes on one side only | `phase323-studio-only-pages.test.ts`, `phase323-studio-only-texts.test.ts`, `phase323-studio-only.spec.ts` |
+| [ ] | 323.6 Live: the pages as a visitor sees them (checked 31 December in three languages: home, pricing, Studio, features, questions, comparisons, guides, blog; Studio's four plans only, the old comparison leads to Studio, no page with an error), and a new account (tried in the browser tests, not yet on the live site) | the new account |
+| [x] | 323.7 Admin › Plans refused every save of Studio App Real Estate while it's offered ("Give the plan its own name before offering it."): the name it came with is its own | `phase293-own-lines.test.ts` |
+
+## Phase 324: our plugins and theme published from the code
+
+The owner (31 December), about Yalla LMS 1.4.19 and the Yalla theme 1.6.0: "you upload them to the site and let's be
+done; I won't sit and download each time". A release no longer goes through anyone's phone: a workflow on GitHub builds
+the zip from main and hands it to the platform. Releasing still waits for the owner's word each time.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 324.1 The platform takes a release from our own workflow and from nothing else: a token GitHub signs for that file on main, run by hand on its own machines, for this address only. No password kept anywhere. The zip goes through the checks of the admin's form and leaves the same line in the audit log | `phase324-release-workflow.test.ts` |
+| [x] | 324.2 Actions › Publish plugins: builds what is named, reads its version, what it needs and its change notes from its own files, sends it in parts and publishes it, or leaves it a draft; a version there already is left alone | `build/tests/test_plugin_release.py` |
+| [x] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it on 31 December. Sent a second time, the site answered that both were there already, published, with the same files. Not looked at: the Plugins & themes page from inside a client's account | on the live site |
+
+## Phase 325: the dollar first on our pages, wherever the visitor is
+
+The owner (31 December): "why is the Egyptian pound the main one on the payment pages? The dollar is the main one", then
+"it's fine for the client to pay in their own currency, but on the website the dollar comes first". A phone set to Egypt
+opened our prices in pounds: 291.2 guessed the first currency from the browser's region.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 325.1 Every page with our prices, the dashboard's plan page included, opens in dollars wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once. Stripe's page stays as it was: the client can pay in their own currency there | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
+| [ ] | 325.2 On the live site: the prices from a phone set to Egypt | on the live site |
+
+Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.

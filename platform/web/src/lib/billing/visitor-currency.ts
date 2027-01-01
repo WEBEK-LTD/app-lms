@@ -1,29 +1,28 @@
 import { centsStep, isCurrencyCode, PREFERRED_CURRENCIES, roundToCurrency } from "../money/currencies";
-import { browserRegion, currencyForRegion } from "../money/regions";
 
 /**
  * 291.2 The currency a visitor sees Yallapp's prices in. Pages render the
- * dollar price (one cached copy for everyone, Egypt included); in the
- * browser the visitor chooses any currency (first guessed from the
- * browser's region, then remembered) and each price is shown as "about €27":
- * the dollars at the day's rate (lib/money/rates.ts, read from
+ * dollar price (one cached copy for everyone, Egypt included), and 325 stay
+ * in dollars until the visitor chooses another currency (the owner, 31
+ * December: "the dollar is the base"; before, the first one was guessed from
+ * the browser's region). A choice is remembered, and each price is then shown
+ * as "about €27": the dollars at the day's rate (lib/money/rates.ts, read from
  * /api/rates/<code>). The charge stays in dollars, and Stripe shows the
  * amount in the visitor's currency at checkout. 291.10 Pounds are no
  * exception: the team's own price for paying in pounds isn't shown here. No
  * server code: client components (components/visitor-currency.tsx) read it.
  */
 
-/** Where the browser keeps the visitor's choice. */
-export const VISITOR_CURRENCY_KEY = "yallapp_currency";
+/** Where the browser keeps the visitor's choice (325 a new name: everyone starts on dollars once). */
+export const VISITOR_CURRENCY_KEY = "yallapp_shown_currency";
 
 /** The currency the pages are rendered in, and the one everything is charged in. */
 export const BASE_CURRENCY = "USD";
 
-/** The first choice: the remembered one when it's a currency, else the browser region's, else dollars. */
-export function firstCurrency(saved: string | null | undefined, languages: readonly string[] | null | undefined): string {
+/** 325 What a page opens in: the currency the visitor chose before, else dollars, wherever they are. */
+export function firstCurrency(saved: string | null | undefined): string {
   const code = saved?.trim().toUpperCase();
-  if (code && isCurrencyCode(code)) return code;
-  return currencyForRegion(browserRegion(languages));
+  return code && isCurrencyCode(code) ? code : BASE_CURRENCY;
 }
 
 /** The currencies to choose from: dollars first, then the ones most visitors use, then every other, A–Z. */

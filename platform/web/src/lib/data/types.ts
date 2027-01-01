@@ -113,6 +113,8 @@ export interface Client {
   teamNote?: string | null;
   /** 92 The agency the client came through, whose people work on its account; null or missing: Yallapp's own client. */
   agencyId?: string | null;
+  /** 317.13 "not_needed": the team said this account has no contract to sign (a free or a test account); null or missing: as everyone (lib/contracts/auto.ts). */
+  contractChoice?: "not_needed" | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -259,6 +261,8 @@ export interface AppReviewState {
   emailed?: AppReviewReason | null;
   /** Since when it waits (processing gives up after a while). */
   since: string;
+  /** 317.12 Since when Apple answers "try again later", while it does. */
+  refusedSince?: string | null;
 }
 
 /**
@@ -1191,8 +1195,8 @@ export interface BuildFailure {
 
 /** 237 The WordPress plugins Yallapp releases: the Yallapp plugin and Yalla LMS. */
 /** What a release zip is: the Yallapp plugin, Yalla LMS, or 238 the Yalla theme. */
-export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams";
-export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams"];
+export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store";
+export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store"];
 
 export interface PluginRelease {
   id: string;
@@ -3193,6 +3197,13 @@ export interface PlanPayment {
    * yet, or an agency's top-up (its balance's line is the mark).
    */
   givenAt?: Date | null;
+  /**
+   * 320 The account's free trial: the days its first plan starts with, paid
+   * by nothing (`amountCents` 0), before Stripe charges the plan's first
+   * period (that charge is a renewal of its subscription, `renewalOf`). Null
+   * or missing: any other payment.
+   */
+  trialDays?: number | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
@@ -7238,6 +7249,31 @@ export interface PlatformSettingValues {
 export interface PlatformSettingValues {
   /** 252 Yallapp's name, registration, address and email on its contracts (Admin › Contracts); unset until the team saves them. */
   contractParty: ContractPartySetting;
+  /** 317.13 Since when contracts go by themselves (ISO): the first time Yallapp's details were there to use (lib/contracts/auto.ts `contractsStart`). */
+  contractsStart: { at: string };
+}
+
+/** 320 The free trial an account's first plan payment starts with (lib/billing/trial.ts). */
+export interface PlanTrialSetting {
+  /** Free days before the first charge; 0: no trial. */
+  days: number;
+  /** Whether sending to the stores, the apps' files and the licence codes are open during the trial; without it, from the first charge. */
+  publishing: boolean;
+}
+
+export interface PlatformSettingValues {
+  /** 320 The free trial (Admin › Plans); unset: 7 days, with the stores from the first charge. */
+  planTrial: PlanTrialSetting;
+}
+
+/** 323 The regular editor for new customers (lib/regular-editor.ts). */
+export interface RegularEditorSetting {
+  open: boolean;
+}
+
+export interface PlatformSettingValues {
+  /** 323 Whether new customers may use the regular editor and its plans (Admin › Plans); unset: closed. */
+  regularEditor: RegularEditorSetting;
 }
 
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */

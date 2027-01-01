@@ -25,6 +25,7 @@ import { allowedSources } from "@/lib/pages/plan";
 import { categorySourcesFor, itemSourcesFor, pageScreenOptionsFor, screenOptionsFor } from "@/lib/pages/sources";
 import { hasFeature, planOffered, STUDIO_PLANS, type Plan, type PlanInfo } from "@/lib/plans";
 import { planFor } from "@/lib/marketing-lang";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { isStudioProject } from "@/lib/studio/section";
 import { studioDemoOf } from "@/lib/studio/demo-templates";
 import { projectDemoOf } from "@/lib/studio/designs";
@@ -60,7 +61,7 @@ function motionPlans(plans: Record<Plan, PlanInfo>, lang: Lang): string[] {
 
 /** 103R.4 Yallapp Studio's editor: the app's pages, designed element by element, in the layout's draft. */
 export default async function StudioEditorPage({ searchParams }: PageProps<"/studio/editor">) {
-  const { app, license } = await requireClient("settings");
+  const { app, license, client, apps } = await requireClient("settings");
   // 257 An app built from a custom app (Admin › Custom apps), Studio project or not: that app's own editor.
   if (app) {
     const custom = await customAppOf(await getStore(), app);
@@ -108,6 +109,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       }}
       app={{ id: app.id, name: app.appName ?? t("setup.yourApp"), brand: app.primaryColor, logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null }}
       sources={sources}
+      studioOnly={!(await mayUseRegularEditor(store, client, apps))}
       categorySources={categorySourcesFor(app).filter((s) => sources.includes(s))}
       screens={screenOptionsFor(app)}
       pageScreens={pageScreenOptionsFor(app)}

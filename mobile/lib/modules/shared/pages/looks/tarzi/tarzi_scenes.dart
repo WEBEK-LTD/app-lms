@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'cut_photo.dart';
@@ -317,7 +318,7 @@ class _Guides extends CustomPainter {
   final CutPhoto? photo;
   final Cloth cloth;
   final String? size;
-  final String face;
+  final LookFace face;
   final bool rtl;
 
   @override
@@ -399,7 +400,8 @@ class _Guides extends CustomPainter {
       text: TextSpan(
         text: name,
         style: TextStyle(
-          fontFamily: face,
+          fontFamily: face.family,
+          fontFamilyFallback: face.fallback,
           fontSize: 15,
           height: 1.3,
           fontWeight: FontWeight.w700,
@@ -425,6 +427,7 @@ class _Guides extends CustomPainter {
   bool shouldRepaint(_Guides old) =>
       old.photo != photo ||
       old.size != size ||
+      old.face != face ||
       old.rtl != rtl ||
       old.cloth.dark != cloth.dark;
 }
@@ -670,7 +673,8 @@ class _Sheet extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: a.textFace,
+                      fontFamily: a.textFace.family,
+                      fontFamilyFallback: a.textFace.fallback,
                       fontSize: 15.5,
                       height: 1.4,
                       fontWeight: FontWeight.w700,
@@ -685,7 +689,8 @@ class _Sheet extends StatelessWidget {
                       child: Text(
                         price,
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 14.5,
                           height: 1.5,
                           fontWeight: FontWeight.w700,
@@ -697,7 +702,8 @@ class _Sheet extends StatelessWidget {
                     Text(
                       was,
                       style: TextStyle(
-                        fontFamily: a.textFace,
+                        fontFamily: a.textFace.family,
+                        fontFamilyFallback: a.textFace.fallback,
                         fontSize: 13,
                         height: 1.5,
                         color: cloth.muted,
@@ -838,7 +844,8 @@ class _EnvelopesState extends State<_Envelopes> with _Photos {
     maxLines: size < 30 ? 2 : 1,
     overflow: TextOverflow.ellipsis,
     style: TextStyle(
-      fontFamily: widget.a.face,
+      fontFamily: widget.a.face.family,
+      fontFamilyFallback: widget.a.face.fallback,
       fontSize: size,
       height: 1.4,
       fontWeight: FontWeight.w700,

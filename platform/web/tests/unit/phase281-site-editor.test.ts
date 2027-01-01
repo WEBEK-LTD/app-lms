@@ -320,10 +320,11 @@ describe("281 the home page", () => {
   // The home page's HTML with nothing published, as it was before Phase 281 (the same mocks and day).
   // A later change to the home page's own content changes these on purpose: print the new ones then.
   // 292 Taken again on 24 December 2026: the company under the footer and (292.12) the team's place in its structured data.
+  // 320 And on 30 December 2026: only React's ids, after the free trial's place under the plans.
   const BEFORE: Record<string, string> = {
-    en: "7627a884998db9959238aa1db7157023720a823108e1692aa370b6cd78eeb4a4",
-    ar: "fcd21b9e7a74b40e16b5ce207241fb97668b4b24208a23d0618d5c34c47559f0",
-    tr: "fc63d79ca6d2e2968ab865f012be85f76a5e9214f2034fcc45a2be7cae177221",
+    en: "4681fe3fead1b69c1cb3193633dffe942b801c48b5d1f6965b7c0f490b29e0a6",
+    ar: "21f0a11b46d5b8480ceae128e5573708d51b235a0090a2698fc1988521f1175d",
+    tr: "007704e91f5e6e5a83bb52b629dfee5b6b41cb6f71122eaed0fb45c361ceec24",
   };
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-16T09:00:00Z") });

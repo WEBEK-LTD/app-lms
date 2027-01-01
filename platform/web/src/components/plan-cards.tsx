@@ -185,6 +185,7 @@ export function PlanCards({
   headingLevel = 2,
   lang = DEFAULT_LANG,
   period = null,
+  trialOf,
 }: {
   plans: PlanInfo[];
   view: PriceView;
@@ -192,6 +193,8 @@ export function PlanCards({
   lang?: Lang;
   /** 133 The billing period the visitor chose: each plan shows it when it has it (else its own main price). */
   period?: PeriodKey | null;
+  /** 320 A plan's free trial (src/site/trial.tsx `cardTrial`): the line under its price and its button's words; null when it starts with none. */
+  trialOf?: (plan: PlanInfo) => { line: ReactNode; start: string } | null;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const m = messagesFor(lang).plans;
@@ -207,6 +210,7 @@ export function PlanCards({
         // 133 The team's highlighted plan, with its own badge or "Most popular".
         const featured = plan.featured === true;
         const { stores } = planStores(plan);
+        const trial = trialOf?.(plan) ?? null;
         return (
           <li
             key={plan.id}
@@ -233,6 +237,7 @@ export function PlanCards({
               </span>
             </div>
             <PlanPrice plan={plan} view={view} lang={lang} period={period} />
+            {trial?.line}
             <ul aria-label={formatMessage(lang, m.limits, { plan: plan.name })} className="m-0 flex list-none flex-col gap-2 rounded-xl bg-sand p-3.5 text-sm font-semibold text-ink-2">
               {planLimitLinesFor(lang, plan).map((line) => (
                 <li key={line.icon} className="flex items-center gap-2.5">
@@ -267,7 +272,7 @@ export function PlanCards({
                 featured ? "bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border border-midnight text-midnight hover:bg-midnight hover:text-white"
               }`}
             >
-              {formatMessage(lang, m.startWith, { plan: plan.name })}
+              {trial?.start ?? formatMessage(lang, m.startWith, { plan: plan.name })}
             </AccountLink>
           </li>
         );

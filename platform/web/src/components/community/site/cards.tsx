@@ -39,7 +39,7 @@ export function QuestionPost({ q, w }: { q: QuestionSummary; w: CmWords }) {
           <span className="pill p-or">{w.question}</span>
           {q.author.rank === "expert" || q.author.rank === "pro" ? <span className="pill lvl-x">{w[`rank_${q.author.rank}`]}</span> : null}
           {q.tags.slice(0, 3).map((t) => (
-            <Link key={t.slug} href={cmLinks.questions({ tag: t.slug })} className="pill p-gy">{t.name}</Link>
+            <Link key={t.slug} href={cmLinks.questions({ tag: t.slug })} rel="nofollow" className="pill p-gy">{t.name}</Link>
           ))}
         </div>
         <h4><Link href={cmLinks.question(q.slug)}>{q.title}</Link></h4>
@@ -113,7 +113,7 @@ export function TutorialCard({ t, w }: { t: TutorialSummary; w: CmWords }) {
 export function WaitingBox({ items, w }: { items: QuestionSummary[]; w: CmWords }) {
   return (
     <section className="cm-box">
-      <h5>{w.waitingTitle}<Link href={cmLinks.questions({ tab: "unanswered" })}>{w.all}</Link></h5>
+      <h5>{w.waitingTitle}<Link href={cmLinks.questions({ tab: "unanswered" })} rel="nofollow">{w.all}</Link></h5>
       {items.length ? (
         items.map((q) => (
           <Link key={q.id} href={cmLinks.question(q.slug)} className="cm-wq">

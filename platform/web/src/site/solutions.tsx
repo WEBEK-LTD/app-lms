@@ -3,12 +3,17 @@ import { JsonLdScript } from "@/components/json-ld";
 import { pageTrail } from "@/components/marketing";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { getSiteContent } from "@/lib/content/get";
+import { contentPage } from "@/lib/content/site";
+import { translatedDefaults } from "@/lib/content/site-lang";
 import { ALL_SOLUTIONS } from "@/lib/marketing";
 import { solutionFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, faqLd, siteUrl } from "@/lib/seo";
-import { messagesFor, type Lang } from "@/i18n";
+import { type Lang } from "@/i18n";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
+import { searchDescription } from "@/lib/search-titles";
+import { siteTexts } from "@/lib/studio-only";
+import { BlogAbout } from "./blog";
 import { FrameMain, FramePart, type FrameProps } from "./frame-parts";
 import { TemplateBody } from "./page-templates";
 
@@ -20,7 +25,7 @@ import { TemplateBody } from "./page-templates";
  */
 
 export async function solutionsMetadata(lang: Lang): Promise<Metadata> {
-  const m = messagesFor(lang).meta;
+  const m = (await siteTexts(lang)).m.meta;
   return seoPageMetadata(lang, { title: m.solutionsTitle, description: m.solutionsDescription, path: "/solutions" });
 }
 
@@ -41,7 +46,12 @@ export async function solutionMetadata(lang: Lang, id: string): Promise<Metadata
   const s = solutionFor(lang, id);
   if (!s) return {};
   const text = await getSiteContent(s.contentKey, lang);
-  return seoPageMetadata(lang, { title: s.appsTitle, description: text.intro!, path: `/solutions/${s.id}`, image: `/solutions/${s.id}/opengraph-image` });
+  const path = `/solutions/${s.id}`;
+  // 322 The description written for a search, while the introduction is the built-in one: the team's own (Admin › Website content) is shown instead.
+  const page = contentPage(s.contentKey)!;
+  const builtIn = (lang === "en" ? undefined : translatedDefaults(page, lang).intro) ?? page.defaults.intro;
+  const description = (text.intro === builtIn ? searchDescription(lang, path) : undefined) ?? text.intro!;
+  return seoPageMetadata(lang, { title: s.appsTitle, description, path, image: `${path}/opengraph-image` });
 }
 
 /**
@@ -53,7 +63,9 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
   const s = solutionFor(lang, id);
   // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
   if (!s) return redirectOrNotFound(lang, `/solutions/${id}`, { kept: true });
-  const m = messagesFor(lang);
+  const { m, say } = await siteTexts(lang);
+  // The questions as the page answers them.
+  const faq = s.faq ? say(s.faq) : null;
   const ld = (
     <>
       <JsonLdScript
@@ -66,13 +78,15 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
           lang === "en" ? undefined : lang,
         )}
       />
-      {s.faq ? <JsonLdScript data={faqLd(s.faq.map((f) => ({ question: f.q, answer: f.a })), lang === "en" ? undefined : lang)} /> : null}
+      {faq ? <JsonLdScript data={faqLd(faq.map((f) => ({ question: f.q, answer: f.a })), lang === "en" ? undefined : lang)} /> : null}
     </>
   );
   return (
     <SolutionsFrame lang={lang}>
       {/* In code, the structured data comes after the title band. */}
       <TemplateBody page="solution" lang={lang} item={s.id} ld={ld} ldAt={1} />
+      {/* 322 The articles about it. */}
+      <BlogAbout lang={lang} path={`/solutions/${s.id}`} />
     </SolutionsFrame>
   );
 }

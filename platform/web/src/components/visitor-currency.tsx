@@ -10,7 +10,7 @@ import { BASE_CURRENCY, currencyChoices, firstCurrency, formatVisitorAmount, vis
  * 291.2 The visitor's currency on the pages that show Yallapp's prices.
  * The server renders dollars, so a cached page is one copy for everyone;
  * here, after the page loads, each price follows the currency the visitor
- * chose (remembered in the browser, first guessed from its region), at
+ * chose (remembered in the browser; 325 dollars until they choose), at
  * the day's rate from /api/rates/<code>. One choice for the whole page:
  * every `VisitorPrice` and `CurrencyPicker` on it share it.
  */
@@ -72,7 +72,7 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!started) {
     started = true;
-    choose(firstCurrency(readSaved(), typeof navigator === "undefined" ? [] : navigator.languages));
+    choose(firstCurrency(readSaved()));
   }
   return () => {
     listeners.delete(listener);
@@ -117,8 +117,7 @@ export interface CurrencyWords {
 /**
  * The currency select and one line under it, in the colours of the text
  * around it (light and dark bands alike): the charge is in dollars and
- * Stripe shows the visitor's currency at checkout (pounds: paid in pounds
- * where offered). `lang`: the currencies' names in the page's language.
+ * Stripe shows the visitor's currency at checkout. `lang`: the currencies' names in the page's language.
  */
 export function CurrencyPicker({ lang, words, className = "" }: { lang: string; words: CurrencyWords; className?: string }) {
   const { currency, rate } = useVisitorCurrency();

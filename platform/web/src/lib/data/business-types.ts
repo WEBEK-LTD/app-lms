@@ -56,6 +56,8 @@ export interface PaymentFact {
   renewalOf: string | null;
   /** The add-on's name when it paid for one. */
   item: string | null;
+  /** 320 The free days it started, paid with nothing: no sale. Null for every other payment. */
+  trialDays: number | null;
   /** The country of an account that was deleted since: its paid payments are kept, its account isn't. Null for the others. */
   kept: { country: string | null } | null;
 }
@@ -186,7 +188,7 @@ export interface NoticeMailHour {
 }
 
 /** A plan payment as the sums read it: what isn't written on it means a plan, a card, iyzico (the first gateway). */
-export function paymentFact(p: Pick<PlanPayment, "id" | "clientId" | "appId" | "agencyId" | "purpose" | "plan" | "months" | "amountCents" | "currency" | "status" | "createdAt" | "paidAt" | "paymentProvider" | "method" | "renewalOf" | "addon">): PaymentFact {
+export function paymentFact(p: Pick<PlanPayment, "id" | "clientId" | "appId" | "agencyId" | "purpose" | "plan" | "months" | "amountCents" | "currency" | "status" | "createdAt" | "paidAt" | "paymentProvider" | "method" | "renewalOf" | "addon" | "trialDays">): PaymentFact {
   return {
     id: p.id,
     clientId: p.clientId,
@@ -204,6 +206,7 @@ export function paymentFact(p: Pick<PlanPayment, "id" | "clientId" | "appId" | "
     method: p.method ?? "card",
     renewalOf: p.renewalOf ?? null,
     item: p.addon?.name ?? null,
+    trialDays: p.trialDays ?? null,
     kept: null,
   };
 }
@@ -236,6 +239,8 @@ export function keptPaymentFact(r: Pick<KeptBillingRecord, "id" | "clientId" | "
       method: text(was.method) as PlanPaymentMethod | null,
       renewalOf: text(was.renewalOf),
       addon: addon ?? null,
+      // 320 A trial paid nothing, so none is kept (lib/account/purge.ts).
+      trialDays: null,
     }),
     kept: { country: r.buyerCountry },
   };

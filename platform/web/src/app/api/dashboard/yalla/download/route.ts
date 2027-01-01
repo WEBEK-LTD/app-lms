@@ -9,7 +9,7 @@ import { YALLA_PAGE } from "@/lib/yalla/notify";
 
 /**
  * 251 GET /api/dashboard/yalla/download?account=…&release=…&expires=…&sig=…:
- * a release zip from Dashboard › Downloads and codes. The link is signed for
+ * a release zip from Dashboard › Plugins & themes. The link is signed for
  * 5 minutes, for one account and one file; it also needs that account
  * signed in (nobody else's session opens it) and the product still its.
  * Each download is logged. Problems go back to the page, which says why.

@@ -123,6 +123,8 @@ async function nour(options: { plan?: Plan; until?: Date; pack?: boolean; method
   await store.createApp(app);
   if (options.plan) await activateClient(store, { clientId: client.id, appId: app.id, plan: options.plan, activeUntil: options.until ?? days(23), paymentNote: "" }, KEY, NOW);
   await saveAccounts(store);
+  // 320 These say what is paid and charged without a free trial first (phase320-plan-page.test.ts has the trial's).
+  await store.setPlatformSetting("planTrial", { days: 0, publishing: false }, "admin", NOW);
   await store.setPlatformSetting("paymentTesters", { emails: [user.email] }, "admin", NOW);
   await store.setPlatformSetting("billing", { planProvider: "kashier", egpPerUsd: 50, methods: options.methods ?? ["stripe", "paypal"] } as never, "admin", NOW);
   const priced = (usd: number) => ({

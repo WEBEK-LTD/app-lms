@@ -27,6 +27,8 @@ export const ar: Messages = {
     docsText: "شروحات خطوة بخطوة",
     faq: "الأسئلة الشائعة",
     faqText: "إجابات عن أسئلتك",
+    blog: "المدونة",
+    blogText: "كيف تحصل على تطبيق لنشاطك",
     compare: "المقارنة",
     compareText: "Yallapp إلى جانب منصات التطبيقات الأخرى",
     communityText: "اسأل وأجب وشارك أفكارك",
@@ -141,6 +143,7 @@ export const ar: Messages = {
     international: "باقي الدول",
   },
   home: {
+    heroHeading: "أنشئ تطبيق جوّال لنشاطك التجاري",
     publishTo: "النشر على",
     tryDemo: "جرّب تطبيقًا تجريبيًا على هاتفك",
     appsGroup: "تطبيقات Yallapp",
@@ -327,7 +330,7 @@ export const ar: Messages = {
     stores:
       "<b>متاجر التطبيقات:</b> كل باقة تبني تطبيق Android لمتاجر Google Play وSamsung Galaxy Store وHuawei AppGallery وXiaomi GetApps، ويأتي تطبيق iOS لمتجر App Store مع باقة Growth وما فوقها. وفي كل باقة ننشر تطبيقك وكل تحديث له على Google Play وApp Store نيابةً عنك؛ أما Galaxy Store وAppGallery وGetApps فتنشر عليها بنفسك بإرشاداتنا، أو تضيف مفاتيحك فيُرفع إليها كل إصدار تلقائيًا.",
     fees:
-      "يفرض Google Play وApp Store رسومًا خاصة بحسابات المطوّرين تُدفع مباشرةً إلى Google وApple، أما حسابات Samsung وHuawei وXiaomi فمجانية. يمكنك الإلغاء خلال 3 أيام من أول دفعة لك مقابل باقة واسترداد المبلغ كاملًا. اطّلع على <link>سياسة الاسترداد</link>.",
+      "يفرض Google Play وApp Store رسومًا خاصة بحسابات المطوّرين تُدفع مباشرةً إلى Google وApple، أما حسابات Samsung وHuawei وXiaomi فمجانية. يمكنك الإلغاء خلال 3 أيام من تحصيل أول دفعة منك مقابل باقة واسترداد المبلغ كاملًا. اطّلع على <link>سياسة الاسترداد</link>.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "منتجان من Yallapp",
     appName: "تطبيق Yallapp",
@@ -714,7 +717,7 @@ export const ar: Messages = {
       "التطبيقات المنشورة بحسابات المطوّر الخاصة بك على Google Play أو App Store أو متاجر أخرى تبقى هناك إلى أن تزيلها: لا نستطيع إزالتها نيابةً عنك. وبعد حذف حسابك تتوقف عن العمل.",
     whenTitle: "كم يستغرق ذلك",
     when: "نحذف حسابك خلال {days} يومًا من طلبك ونراسلك عند الانتهاء. وحتى ذلك الحين يمكنك إلغاء الطلب من لوحة التحكم. وبعد الحذف لا يمكن استعادته.",
-    plans: "يُنهي حذف حسابك باقات تطبيقاتك. ويتوقف تجديد الباقات التي تتجدد تلقائيًا بالبطاقة أو عبر PayPal بمجرد طلبك، فلا يُحصَّل أي مبلغ آخر. ولا تُستردّ المدفوعات السابقة إلا وفق <refund>سياسة الاسترداد</refund>.",
+    plans: "يُنهي حذف حسابك باقات تطبيقاتك. وبمجرد طلبك، يتوقف تجديد الباقات التي تتجدد تلقائيًا، فلا يُحصَّل أي مبلغ آخر. ولا تُستردّ المدفوعات السابقة إلا وفق <refund>سياسة الاسترداد</refund>.",
     courierTitle: "المناديب في Yallapp Courier",
     courierIntro: "للمناديب الذين يسجّلون الدخول إلى تطبيق Yallapp Courier برقم الجوال أو البريد الإلكتروني.",
     courierApp:
@@ -763,7 +766,7 @@ export const ar: Messages = {
     next2Title: "صمّم تطبيقك وجرّبه",
     next2Text: "اختر نوعه وتصميمه، وشاهده على هاتفك.",
     next3Title: "اختر باقتك حين تكون جاهزًا",
-    next3Text: "بالبطاقة أو PayPal أو معنا على WhatsApp. ثم نبني تطبيقك وننشره باسمك.",
+    next3Text: "ادفع عبر الإنترنت أو معنا على WhatsApp. ثم نبني تطبيقك وننشره باسمك.",
     forgotTitle: "إعادة تعيين كلمة المرور",
     forgotText: "أدخل البريد الإلكتروني لحسابك وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة.",
     sendLink: "إرسال رابط إعادة التعيين",
@@ -985,13 +988,13 @@ export const ar: Messages = {
     solutionsDescription: "منشئ تطبيقات Yallapp للأكاديميات والمتاجر والمطاعم والعيادات والصالات الرياضية والعقارات والأخبار والفعاليات والجمعيات الخيرية، بموقع أو من دونه.",
     featuresTitle: "مزايا منشئ التطبيقات: الصفحات والدفع والإشعارات",
     featuresDescription: "مزايا منشئ تطبيقات Yallapp: علامتك التجارية ومحرّر صفحات وأكثر من 80 لغة، ودخول برمز وإشعارات ودفع بالبطاقة وخرائط حيّة.",
-    integrationsTitle: "التكاملات: ووردبريس وShopify وWix وغيرها",
+    integrationsTitle: "تحويل موقع ووردبريس أو متجر Shopify إلى تطبيق",
     integrationsDescription:
       "WordPress مع Tutor LMS وLearnPress وLifterLMS وMasterStudy وSensei وMasteriyo وLearnDash وWooCommerce وAmelia وBookingPress وLatePoint؛ وShopify وikas وTicimax وIdeaSoft وWix وSalla وZid وTeachable وThinkific وSimplyBook.me؛ أو واجهتك البرمجية الخاصة؛ أو من دون موقع.",
     howTitle: "طريقة العمل: من التسجيل حتى متاجر التطبيقات",
     howDescription:
       "من التسجيل حتى Google Play وApp Store وGalaxy Store وAppGallery وGetApps في {count} خطوات، بموقعك الإلكتروني أو منصة إلكترونية أو واجهتك البرمجية الخاصة أو من دون موقع على الإطلاق.",
-    pricingTitle: "الأسعار: باقات إنشاء تطبيقات أندرويد وiOS",
+    pricingTitle: "تكلفة إنشاء تطبيق: باقات Android وiOS",
     pricingDescription: "باقات Yallapp: Starter وGrowth وPro وBusiness، بتطبيقات على متاجر التطبيقات الخمسة، وإشعارات، ودفع بالبطاقة، ونشر نتولّاه عنك.",
     demoTitle: "جرّب تطبيقًا تجريبيًا على هاتفك",
     demoDescription: "جرّب تطبيقًا حقيقيًا من Yallapp على هاتف Android بمحتوى تجريبي: أكاديمية أو متجر أو مقهى أو عيادة أو صالة رياضية أو عقارات أو فعاليات أو جمعية خيرية.",
@@ -1006,7 +1009,7 @@ export const ar: Messages = {
     privacyTitle: "سياسة الخصوصية",
     privacyDescription: "البيانات الشخصية التي يجمعها Yallapp، ولماذا، ومع من تُشارَك، ومدة الاحتفاظ بها، وحقوقك.",
     refundTitle: "سياسة الاسترداد",
-    refundDescription: "ألغِ خلال 3 أيام من أول دفعة لك مقابل باقة لاسترداد المبلغ كاملًا. تعرّف على طريقة عمل الاسترداد والتجديد.",
+    refundDescription: "ألغِ خلال 3 أيام من تحصيل أول دفعة منك مقابل باقة لاسترداد المبلغ كاملًا. تعرّف على طريقة عمل الاسترداد والتجديد.",
     deleteAccountTitle: "حذف حسابك في Yallapp",
     deleteAccountDescription: "كيف تحذف حسابك في Yallapp وبيانات تطبيقاته، وما الذي نحذفه، وما الذي نحتفظ به وإلى متى.",
     notFoundTitle: "الصفحة غير موجودة",

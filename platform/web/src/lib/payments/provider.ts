@@ -152,7 +152,7 @@ export interface CheckoutRequest {
    * 298 `after`: what each later period costs when a coupon lowers this one
    * (PayPal's plan has both prices itself).
    */
-  recurring?: { months: number; paypalPlanId?: string | null; after?: { amountCents: number; coupon: string } | null } | null;
+  recurring?: { months: number; paypalPlanId?: string | null; after?: { amountCents: number; coupon: string } | null; /** 320 Stripe: free for these days first, `amountCents` charged when they're over. */ trialDays?: number | null } | null;
 }
 
 export interface StartedCheckout {
@@ -170,6 +170,8 @@ export interface StartedCheckout {
   stripeClientSecret?: string;
   /** 153 iyzico's Checkout Form for our own page (its `checkoutFormContent`), the same payment as `url`. */
   iyzicoFormContent?: string;
+  /** 320 Whether the free trial asked for starts with it (Stripe); without it the amount is paid now. */
+  trial?: boolean;
 }
 
 /** Starts a payment on the provider's page. Throws PaymentError when it can't start. */
@@ -183,7 +185,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
   if (account.provider === "stripe") {
     const embedded = request.stripeEmbedded === true;
     const every = request.recurring ? stripeRecurringOf(request.recurring.months) : null;
-    const { sessionId, url, clientSecret, expiresAt } = await createStripeSession(
+    const { sessionId, url, clientSecret, expiresAt, trial } = await createStripeSession(
       account.keys,
       {
         reference: request.reference,
@@ -195,12 +197,12 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
         expiresAt: request.pageExpiresAt ?? null,
         embedded,
         // 291.4 A period Stripe renews: Checkout in subscription mode.
-        recurring: every && { ...every, after: request.recurring?.after ?? null },
+        recurring: every && { ...every, after: request.recurring?.after ?? null, trialDays: request.recurring?.trialDays ?? null },
       },
       { fetcher: options.fetcher, baseUrl: options.urls?.stripe },
     );
     if (embedded && clientSecret) return { url: request.returnUrl, providerRef: sessionId, expiresAt, stripeClientSecret: clientSecret };
-    return { url: url!, providerRef: sessionId, expiresAt };
+    return { url: url!, providerRef: sessionId, expiresAt, ...(trial ? { trial } : {}) };
   }
   // 291.5 A month or a year PayPal renews: a subscription on the plan made for it, approved on PayPal's page.
   if (account.provider === "paypal" && request.recurring?.paypalPlanId) {
@@ -320,6 +322,8 @@ export interface ExpectedPayment {
   iyzico?: { token: string; conversationId: string; basketId: string };
   /** 298 PayPal's subscriptions: when its first payment can have been taken, from its start to now. */
   between?: { from: Date; to: Date };
+  /** 320 Stripe: the payment is a free trial, so its session is done with nothing to pay, and only as a subscription's. Any other payment has to be paid. */
+  trial?: boolean;
 }
 
 export type Confirmation =
@@ -358,8 +362,12 @@ export async function confirmCheckout(account: PaymentAccount, expected: Expecte
       return { paid: true, paymentId: intent.id.slice(0, 64), transactionIds: [] };
     }
     const session = await getStripeSession(account.keys, expected.providerRef, { fetcher: options.fetcher, baseUrl: options.urls?.stripe });
-    if (!session.paid) return { paid: false, reason: "unpaid" };
-    if (session.reference !== expected.reference || session.amountCents !== expected.amountCents || session.currency !== expected.currency) return { paid: false, reason: "mismatch" };
+    // 320 A free trial of ours: complete, nothing due, and a subscription that charges later.
+    if (expected.trial && !session.subscription) return { paid: false, reason: "unpaid" };
+    if (!session.paid && !(expected.trial && session.nothingDue)) return { paid: false, reason: "unpaid" };
+    // 320 With nothing due there is no amount to compare, whatever total its session shows (what the plan costs is read from the subscription).
+    const free = Boolean(expected.trial && session.nothingDue);
+    if (session.reference !== expected.reference || (!free && session.amountCents !== expected.amountCents) || session.currency !== expected.currency) return { paid: false, reason: "mismatch" };
     // 291.4 A subscription's session: its first invoice is the payment (each renewal's invoice is another one).
     if (session.subscription) {
       return { paid: true, paymentId: (session.invoice ?? session.subscription).slice(0, 64), transactionIds: [], subscription: { id: session.subscription, customer: session.customer ?? null } };

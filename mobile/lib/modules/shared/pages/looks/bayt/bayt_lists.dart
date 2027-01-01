@@ -210,7 +210,8 @@ class _Said extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextStyle text(double size, [double opacity = 1]) => TextStyle(
-      fontFamily: a.textFace,
+      fontFamily: a.textFace.family,
+      fontFamilyFallback: a.textFace.fallback,
       fontSize: size,
       height: 1.5,
       fontWeight: opacity < 1 ? FontWeight.w400 : FontWeight.w600,

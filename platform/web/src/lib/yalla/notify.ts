@@ -14,7 +14,7 @@ import { planReceiptPdf, receiptAttachment } from "../receipts/service";
 import { isLifetimeEnd } from "../billing/periods";
 import { YALLA_ITEM_NAMES, yallaItemName, type YallaEntitlement } from "./types";
 
-/** 238 Dashboard › Yalla LMS & theme (251 "Downloads and codes"). */
+/** 238 Dashboard › Yalla LMS & theme (251 "Plugins & themes"). */
 export const YALLA_PAGE = "/dashboard/yalla";
 
 export function yallaPageUrl(base: string): string {

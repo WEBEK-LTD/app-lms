@@ -140,7 +140,7 @@ There is nothing to wait for: right after **Create account** you choose what to 
 
 ## Choose a plan for each app
 
-Each app has its own plan, which it needs to be built and to run. Pay it by card on the app's **Plan** page (**License & plugin** for apps on a WordPress site), or message us on WhatsApp to arrange it with our team. See [Plans, billing and coupons](/docs/plans-and-billing).
+Each app has its own plan, which it needs to be built and to run. Pay it by card on the app's **Plan** page (**License & plan** for apps on a WordPress site), or message us on WhatsApp to arrange it with our team. See [Plans, billing and coupons](/docs/plans-and-billing).
 
 ## Sign in to your dashboard
 
@@ -335,7 +335,7 @@ Open the Website step again and choose another source. Your next build uses it. 
     slug: "wordpress-plugin",
     key: "guide-install-plugin",
     section: "Your content",
-    title: "Install the WordPress plugin",
+    title: "Connect your WordPress site to your app: install the plugin",
     description: "Install the Yallapp plugin that connects your WordPress website to your app, and choose its settings.",
     steps: true,
     body: `The Yallapp plugin connects your WordPress website to your app. It finds your course, shop or booking plugin and serves its content to your app, live. You install it once, and it updates like any other plugin.
@@ -345,11 +345,11 @@ Open the Website step again and choose another source. Your next build uses it. 
 - WordPress 6.0 or later, with PHP 7.4 or later, on https
 - One of the supported plugins: Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash for courses; WooCommerce for a shop; Amelia, BookingPress or LatePoint for bookings
 - Nothing for sign-in: we send the one-time codes on WhatsApp. Digits is optional (see [Sign-in codes](#sign-in-codes) below)
-- An active Yallapp account, with access to [License & plugin](/dashboard/license)
+- An active Yallapp account, with access to [License & plan](/dashboard/license)
 
 ## Download the plugin
 
-In your dashboard, open **License & plugin** and choose **Download plugin**. You get a .zip file. Don’t unzip it.
+In your dashboard, open **Plugins & themes** and choose **Download** under **Yallapp plugin**. You get a .zip file. Don’t unzip it.
 
 ## Upload it to WordPress
 
@@ -436,7 +436,7 @@ Customers can turn order updates off in the app's settings. Yallapp plugin 0.4.1
 
 ## Copy your license key
 
-Open [License & plugin](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your app's plan started.
+Open [License & plan](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your app's plan started.
 
 ## Paste it in the plugin
 
@@ -446,7 +446,7 @@ In WordPress admin, open **Yallapp**, paste the key into the license field and s
 
 The plugin shows **Active** with your plan and renewal date, and your dashboard shows the connected website. The plugin checks the license every 12 hours, and within a minute of a change in your dashboard (your app type, how people sign in, your plan or your published pages) when your website can be reached. If it can’t reach us for a while, your app keeps working for 72 hours.
 
-> Moving to a new domain? Deactivate the license in the plugin on the old site, or release it from **License & plugin** in your dashboard. Then activate it on the new site. A website at a different folder of the same domain counts as a different site.
+> Moving to a new domain? Deactivate the license in the plugin on the old site, or release it from **License & plan** in your dashboard. Then activate it on the new site. A website at a different folder of the same domain counts as a different site.
 `,
   }),
   doc({
@@ -1712,7 +1712,7 @@ People can turn off **Share usage statistics** in the app's **Settings**. The ap
 
 ## How long it's kept
 
-What the app sends (each app open, screen or search) is kept for 90 days on every plan. The daily totals made from it are kept as long as your plan says: 3 months on Starter, 1 year on Growth, 2 years on Pro and 3 years on Business (your plan's details on **License & plugin** and the [pricing page](/pricing) say how long), and the Analytics page goes back no further. Everything is deleted when your app is deleted. Your app's privacy policy should say you use first-party usage statistics: see the store answers in [Publish on Google Play](/docs/google-play) and [Publish on the App Store](/docs/app-store).
+What the app sends (each app open, screen or search) is kept for 90 days on every plan. The daily totals made from it are kept as long as your plan says: 3 months on Starter, 1 year on Growth, 2 years on Pro and 3 years on Business (your plan's details on **License & plan** and the [pricing page](/pricing) say how long), and the Analytics page goes back no further. Everything is deleted when your app is deleted. Your app's privacy policy should say you use first-party usage statistics: see the store answers in [Publish on Google Play](/docs/google-play) and [Publish on the App Store](/docs/app-store).
 
 ---
 
@@ -2715,7 +2715,7 @@ Each sale shows as **On now**, **Starts** with its date, **Ended** or **Sold out
 In the app, a product on sale shows the sale price with the price before it struck through, and the cards show the sale's countdown. A product's page has the flash sale's own box: the share off, the price, the countdown in hours, minutes and seconds, and the units left with a stock bar, gone once the sale ends. In Studio, the **Flash sale** element and the cards' sale badges show your sales on any page (see [Premium elements in Studio](/docs/studio-premium-elements)).
 
 - **Products in Yallapp**: the checkout charges the flash price while units are left, and an order counts its units once it's paid.
-- **A connected platform**: the app shows the sale, but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field: the app's checkout passes it on, so customers pay the sale price. Without it, customers see the sale in the app but pay the platform's price, and the dashboard says so. The units left aren't counted from the platform's orders. A product's own compare-at price on the platform shows as its sale too.
+- **A connected platform**: the app shows the sale, but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field, so customers pay the sale price: a Shopify shop's checkout opens with the code already on it, and on the other platforms the cart asks customers to enter it at checkout. Without a code, customers see the sale in the app but pay the platform's price, and the dashboard says so. The units left aren't counted from the platform's orders. A product's own compare-at price on the platform shows as its sale too.
 - **WordPress**: the flash sale uses WooCommerce's own sale price and schedule, in the plugin's settings, one at a time: changing it for the next starts its units sold again from zero.
 
 ## Discount codes in the app
@@ -2723,7 +2723,7 @@ In the app, a product on sale shows the sale price with the price before it stru
 A discount code can show in the app on Studio's coupon element, with a button to copy it:
 
 - **Products in Yallapp**: your codes are under **Coupons** on the **Products** page (see [Products, orders and shipping](/docs/store-orders)). Turn on **Show in the app** to show one.
-- **A connected platform**: your platform's checkout applies its own codes, and the app passes on the code the customer types. Under **Discount codes**, add the codes to show in the app, with the same terms as on your platform.
+- **A connected platform**: your platform's checkout applies its own codes. The app sends the code the customer types to a Shopify shop's checkout; on the other platforms the cart asks the customer to enter it there. Under **Discount codes**, add the codes to show in the app, with the same terms as on your platform.
 - **WooCommerce**: tick **Show in the app** on a coupon in WooCommerce.
 
 A code shows while it's on, has started, hasn't ended and isn't used up.
@@ -3412,7 +3412,7 @@ The app takes one-off donations. Monthly donations need a card saved for a subsc
     slug: "plans-and-billing",
     section: "Account and billing",
     title: "Plans, billing and coupons",
-    description: "The Starter, Growth, Pro and Business plans, changing plans, paying by card or PayPal, coupons, renewals and refunds.",
+    description: "The Starter, Growth, Pro and Business plans, changing plans, how to pay, coupons, renewals and refunds.",
     steps: false,
     body: `Each app has its own plan. Every plan includes your Android app, push notifications, your own branding and the documentation.
 
@@ -3435,15 +3435,15 @@ These four plans are for regular apps. Projects made in Yallapp Studio are paid 
 
 ## Changing plans
 
-On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
+On **License & plan** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
 
 ## Reminders
 
 We email you, and show a notice on your dashboard, 7 days and 1 day before an app's plan ends and on the day it ends, with a link to renew by card. When an app nears or reaches its app users limit, you hear from us too.
 
-## Paying by card or PayPal
+## How to pay
 
-You pay on your app's **License & plugin** page (or **Plan**), for its first period and to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+You pay on your app's **License & plan** page (or **Plan**), for its first period and to renew. Choose the period, then press your plan: its button opens Stripe's secure page, where you pay by card in US dollars. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
@@ -3453,11 +3453,11 @@ Have a coupon code? Open **Have a coupon code?** under the plans, enter it and s
 
 ## Renewals
 
-A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan is paid once and doesn't renew. At the top of **License & plugin** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
+A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. A lifetime plan is paid once and doesn't renew. At the top of **License & plan** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
 
 ## Cancelling
 
-Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. PayPal doesn't reopen a cancelled subscription: press **Subscribe again** instead, and the new period starts when the current one ends.
+Press **Cancel subscription** at the top of **License & plan** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. If that button isn't there, press **Subscribe again** instead: the new period starts when the current one ends.
 
 ## Paying early
 
@@ -3465,7 +3465,7 @@ A payment adds its period to the end of your current plan, so no days are lost w
 
 ## Refunds
 
-You can cancel within 3 days of your first plan payment for a full refund. Depending on your bank, refunds take 5 to 14 business days. See the [Refund policy](/refund).
+You can cancel within 3 days of your first plan charge for a full refund. Depending on your bank, refunds take 5 to 14 business days. See the [Refund policy](/refund).
 
 > Fees for the Google Play and Apple developer accounts are paid to Google and Apple, not to us.
 `,
@@ -3540,8 +3540,8 @@ Send us a screenshot and the step you're on, and we'll answer you directly.
 
 ## Roles
 
-- **Owner**: you. Everything, with **License & plugin** (called **Plan** for apps without a WordPress site), payments and the team.
-- **Manager**: everything except **License & plugin**, payments, the team, and changing an app's type or where its content comes from. Managers also can't add or delete apps, buy storage packs, or change the payment keys your shop or charity is paid through.
+- **Owner**: you. Everything, with **License & plan** (called **Plan** for apps without a WordPress site), payments and the team.
+- **Manager**: everything except **License & plan**, payments, the team, and changing an app's type or where its content comes from. Managers also can't add or delete apps, buy storage packs, or change the payment keys your shop or charity is paid through.
 - **Staff**: only what you tick. Never the app's settings: **App setup**, **Pages & look**, **Languages**, **Screen protection**, **App sign-in**, **Builds & downloads**, **Publishing** and the other settings pages stay closed to them.
 
 Everyone on the team sees the **Overview**, **Preview your app**, **Updates from Yallapp**, **Your phones** and **Your account**. The sidebar shows only the pages each person may open. If they open another page's address, they're sent to the overview with "Your role here doesn't include that page."
@@ -3639,7 +3639,7 @@ Only the owner can delete an app. Open the app in the dashboard, go to **App set
 
 - The app stops at once for the people who use it: its content, sign-in and notifications stop, and the Yallapp plugin on a WordPress site loses its license.
 - Its settings, pages, content, customers with their orders, bookings and messages, its Media files, builds and statistics are deleted.
-- Its plan ends with it: if it renews on its own by card or PayPal, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
+- Its plan ends with it: if it renews on its own, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
 - Its listings on Google Play, the App Store and the other stores stay, under your own developer accounts: remove or unpublish them there.
 
 If you'll ever update the app on Google Play again, ask us for the Android upload key on **Builds & downloads** first, and download it once it's approved (see [Builds and downloads](/docs/builds)). Changed your mind? Write to us within 7 days and we can restore the app as it was. After that, it's gone for good with its files.
@@ -3648,7 +3648,7 @@ If you'll ever update the app on Google Play again, ask us for the Android uploa
 
 **Delete your Yallapp account**, on **Your account**, deletes your account with all its apps and their data. Type your email address and your password, say why you're leaving if you like, and select **Delete my account**. Every phone signed in to Yallapp Business with your account is signed out at once.
 
-Plans and add-ons that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plugin** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
+Plans and add-ons that renew on their own stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plan** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
 
 Only the owner can delete the account. Someone on your team asks you to remove them from the team; to delete their own sign-in as well, they follow [Delete your account](/delete-account).
 `,

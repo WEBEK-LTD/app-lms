@@ -4,6 +4,7 @@ import { KINDS, kindById } from "@/lib/app/kinds";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { platformDefinitions } from "@/lib/hosted/connectors/registry";
 import { STUDIO_ONLY_KINDS, studioSourcesFor } from "@/lib/studio/section";
 import { premiumAcademyChoice } from "@/lib/studio/new-choices";
@@ -29,9 +30,12 @@ const ERRORS: Record<string, DashKey> = {
 
 /** 103R.3 A new Studio project in three steps: what it is, where its content comes from, and how its home starts. */
 export default async function NewStudioProjectPage({ searchParams }: PageProps<"/studio/new">) {
-  await requireClient("apps");
+  const context = await requireClient("apps");
   const { t, k, lang, dir } = await dashboardText();
-  const switches = await getSwitches(await getStore());
+  const store = await getStore();
+  const switches = await getSwitches(store);
+  // 323 The kinds only Studio offers say so where there is another editor.
+  const regular = await mayUseRegularEditor(store, context.client, context.apps);
   const query = await searchParams;
   const platforms = platformDefinitions();
   const choiceOf = (kind: (typeof KINDS)[number]): KindChoice => ({
@@ -139,6 +143,7 @@ export default async function NewStudioProjectPage({ searchParams }: PageProps<"
       <NewProjectForm
         samples={sampleEntries(new Date())}
         studioKinds={studioKinds}
+        heading={t(regular ? "studio.studioOnly" : "studio.biggerKinds")}
         shopSections={shopSections}
         kinds={offered.filter((kind) => !STUDIO_ONLY_KINDS.has(kind.id)).map(choiceOf)}
         error={error}

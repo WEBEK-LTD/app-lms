@@ -2,7 +2,7 @@ import type { AppFact, ClientFact, PaymentFact, ProductDayCounts } from "../../d
 import type { Agency, ClientMilestone, License, ProductDay } from "../../data/types";
 import { addDays } from "../../analytics/days";
 import { clientAccountState } from "../../license/status";
-import { currentPlanId } from "../../billing/plan-change";
+import { currentPlanId, trialTime } from "../../billing/plan-change";
 import { planName, type Plan, type PlanInfo } from "../../plans";
 import { getPlans } from "../../settings/platform";
 import { inDays, type Period } from "../../site-analytics/period";
@@ -20,9 +20,10 @@ import { isMoneyIn } from "./sales";
 const DAY_MS = 86_400_000;
 
 /** Where an account stands: its best app decides, and a plan that runs says whether money was ever paid for it. */
-export type ClientState = "paying" | "given" | "ended" | "waiting" | "suspended";
+export type ClientState = "paying" | "trial" | "given" | "ended" | "waiting" | "suspended";
 export const CLIENT_STATE: Record<ClientState, { name: string; note: string }> = {
   paying: { name: "Plan running, paid for", note: "Paid at least once" },
+  trial: { name: "On the free trial", note: "Nothing paid yet: Stripe charges the plan when it ends" },
   given: { name: "Plan running, never paid", note: "Given by our team, or a coupon paid it in full" },
   ended: { name: "Plan ended", note: "Had one, none runs now" },
   waiting: { name: "Never had a plan", note: "Signed up, still building or left" },
@@ -147,12 +148,15 @@ export function clientsReport(facts: ClientsFacts, period: Period, now: Date): C
   const payers = new Set(paidPlans.map((p) => p.clientId));
   const paidApps = new Set(paidPlans.map((p) => `${p.clientId}:${p.appId ?? ""}`));
 
+  // 320 In its free trial: nothing was paid, and the plan runs no longer than the trial.
+  const trialUntil = new Map(facts.payments.flatMap((p) => (p.trialDays && p.status === "paid" && p.paidAt ? [[p.clientId, trialTime(p)!.until.getTime()] as const] : [])));
+  const onTrial = (c: ClientFact) => trialUntil.has(c.id) && (licencesOf.get(c.id) ?? []).every((l) => l.expiresAt.getTime() <= trialUntil.get(c.id)!);
   const stateOf = (c: ClientFact): ClientState => {
     const state = clientAccountState(c, licencesOf.get(c.id) ?? [], now);
-    return state === "suspended" ? "suspended" : state === "active" ? (payers.has(c.id) ? "paying" : "given") : state === "expired" ? "ended" : "waiting";
+    return state === "suspended" ? "suspended" : state === "active" ? (payers.has(c.id) ? "paying" : onTrial(c) ? "trial" : "given") : state === "expired" ? "ended" : "waiting";
   };
   const states = new Map(clients.map((c) => [c.id, stateOf(c)]));
-  const runs = (id: string) => states.get(id) === "paying" || states.get(id) === "given";
+  const runs = (id: string) => states.get(id) === "paying" || states.get(id) === "trial" || states.get(id) === "given";
 
   const slots = slotsOf(period);
   const day = (c: ClientFact) => teamDay(c.createdAt);

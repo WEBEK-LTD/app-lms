@@ -3,6 +3,7 @@ import { chooseAppTypeAction, startFromWebsiteAction } from "@/app/actions/dashb
 import { Icon } from "@/components/icon";
 import { SubmitButton } from "@/components/form";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Notice, btn } from "@/components/ui";
 import { AppDeletedNotice } from "@/components/app-deletion";
 import { MAX_APPS_PER_CLIENT } from "@/lib/app/label";
@@ -13,17 +14,24 @@ import { getStore } from "@/lib/data";
 import { appTypeOn, getSwitches } from "@/lib/switches";
 import { KINDS, kindOf } from "@/lib/app/kinds";
 import { STUDIO_ONLY_KINDS } from "@/lib/studio/section";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
+import { SITE_ERRORS } from "@/lib/scan/errors";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("setup.typeTitle") };
 }
 
-const SITE_ERRORS = ["invalid_url", "unreachable", "not_html", "too_large", "too_many", "unavailable"] as const;
-
 export default async function AppTypePage({ searchParams }: PageProps<"/dashboard/app-type">) {
   const context = await requireClient("apps");
   const { t, k } = await dashboardText();
   const query = await searchParams;
+  // 323 An account that makes Studio projects only starts them on /start: every page and action that found no app sends it here.
+  if (!(await mayUseRegularEditor(await getStore(), context.client, context.apps))) {
+    const kept = new URLSearchParams();
+    if (query.new === "1" && context.apps.length) kept.set("new", "1");
+    if (typeof query.deleted === "string") kept.set("deleted", query.deleted);
+    redirect(kept.size ? `/start?${kept}` : "/start");
+  }
   // "Add an app": a new app for the same account, with its own plan. The account's first app is created here too.
   const adding = query.new === "1" && context.apps.length > 0;
   const app = adding ? null : context.app;

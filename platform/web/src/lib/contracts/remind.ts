@@ -1,6 +1,6 @@
 import type { DataStore } from "../data/store";
 import { pushToOwner, type OwnerPushDeps } from "../owner/push";
-import { contractDueAt, isWaiting } from "./in-app";
+import { asksToSign, contractDueAt, isWaiting } from "./in-app";
 
 const DAY = 86_400_000;
 
@@ -15,6 +15,8 @@ export async function remindContracts(deps: OwnerPushDeps & { store: DataStore }
     const due = isWaiting(c) && c.clientId ? contractDueAt(c) : null;
     const left = due ? due.getTime() - deps.now.getTime() : null;
     if (left === null || left > 2 * DAY || left <= -DAY) continue;
+    // 317.13 Nobody whose app never waits for it (an agency's client, a free or a test account).
+    if (!(await asksToSign(deps.store, c.clientId!))) continue;
     // `billing` is the owner's alone, as signing is.
     await pushToOwner(deps, c.clientId!, "account_notices", (w) => ({ title: w.t("owner.push.contract"), body: w.t(left > 0 ? "owner.push.contractSoon" : "owner.push.contractLate") }), { open: "contract" }, "billing");
     told++;

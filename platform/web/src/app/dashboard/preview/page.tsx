@@ -10,6 +10,7 @@ import { Notice, PageHeader, Section, btn } from "@/components/ui";
 import { ItemList, ItemRow } from "@/components/page-kit";
 import { appLabel } from "@/lib/app/label";
 import { requireClient } from "@/lib/auth/session";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { getStore } from "@/lib/data";
 import { DEMO_SIGN_IN } from "@/lib/demo/constants";
@@ -56,10 +57,12 @@ const SHARE_DAYS = 7;
  * lasts an hour; a new one is made each time this page loads.
  */
 export default async function PreviewPage({ searchParams }: PageProps<"/dashboard/preview">) {
-  const { app, license } = await requireClient("dashboard");
+  const { app, apps: accountApps, client, license } = await requireClient("dashboard");
   if (!app) redirect("/dashboard/app-type");
   const { t, k, lang } = await dashboardText();
   const store = await getStore();
+  // 323 An account that makes Studio projects only: no other editor or plan is named.
+  const studioOnly = !(await mayUseRegularEditor(store, client, accountApps));
   const now = new Date();
   const plans = plansIn(lang, await effectivePlans(store));
   const planId = license ? currentPlanId(license, now) : null;
@@ -176,7 +179,7 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
           <span className="flex flex-wrap gap-1 rounded-xl border border-line bg-white p-1">
             {[
               { href: studio ? "/dashboard/preview?pages=published" : "/dashboard/preview", on: !draft, label: t("preview.published") },
-              { href: "/dashboard/preview?pages=draft", on: draft, label: t("preview.draft") },
+              { href: "/dashboard/preview?pages=draft", on: draft, label: t(studioOnly ? "preview.draftStudio" : "preview.draft") },
             ].map((choice) => (
               <Link
                 key={choice.href}
@@ -191,7 +194,7 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
         </nav>
       ) : (
         <Notice icon="info">
-          {richText(source === "wordpress" || app.backend === "setup_requested" ? t("preview.publishedOnlySite") : t("preview.publishedOnlyApi"), linkTo("/dashboard/pages"))}
+          {richText(source === "wordpress" || app.backend === "setup_requested" ? t(studioOnly ? "preview.publishedOnlySiteStudio" : "preview.publishedOnlySite") : t(studioOnly ? "preview.publishedOnlyApiStudio" : "preview.publishedOnlyApi"), linkTo("/dashboard/pages"))}
         </Notice>
       )}
 

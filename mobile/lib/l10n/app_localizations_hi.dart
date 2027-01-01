@@ -450,6 +450,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'मुफ़्त ट्रायल खत्म हो गया है';
+
+  @override
+  String trialEndedMessage(String name) {
+    return 'जैसे ही $name के मालिक कोई प्लान चुनकर उसका भुगतान करेंगे, यह फिर से चलने लगेगा।';
+  }
+
+  @override
+  String get trialEndedChoose => 'प्लान चुनें';
+
+  @override
   String contactOwner(String name) {
     return '$name से संपर्क करें';
   }

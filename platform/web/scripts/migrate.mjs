@@ -17,6 +17,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import mysql from "mysql2/promise";
+import { connectWithTries, MIGRATE_CONNECT } from "./migrate-connect.mjs";
+import { freeTable, MIGRATE_LOCK, note, runWithTries } from "./migrate-run.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -37,19 +39,36 @@ if (ca && !ca.includes("-----BEGIN CERTIFICATE-----")) {
   process.exit(1);
 }
 
-const connection = await mysql.createConnection({
-  uri: url,
-  timezone: "Z",
-  charset: "utf8mb4_unicode_ci",
-  connectTimeout: 15_000,
-  ssl: sslMode === "required" ? { rejectUnauthorized: true, minVersion: "TLSv1.2", ...(ca ? { ca } : {}) } : undefined,
-});
+// Where it is, for the note a failure leaves (scripts/migrate-run.mjs).
+let at = "connect";
+/** How many connections left behind were closed to free a table; undefined when none had to be. */
+let closed;
+const failed = async (error) => {
+  await note("failed", { at, code: error?.code ?? error?.name, closed });
+  throw error;
+};
+
+const connection = await connectWithTries(() =>
+  mysql.createConnection({
+    uri: url,
+    timezone: "Z",
+    charset: "utf8mb4_unicode_ci",
+    connectTimeout: MIGRATE_CONNECT.timeoutMs,
+    ssl: sslMode === "required" ? { rejectUnauthorized: true, minVersion: "TLSv1.2", ...(ca ? { ca } : {}) } : undefined,
+  }),
+).catch(failed);
 
 try {
+  at = "start";
+  // A statement that can't have its table gives up soon and is tried again.
+  await connection.query(`SET SESSION lock_wait_timeout = ${MIGRATE_LOCK.waitSeconds}, SESSION innodb_lock_wait_timeout = ${MIGRATE_LOCK.waitSeconds}`);
   // New tables inherit the database default: make sure it's utf8mb4 (names in any language, emoji).
   await connection.query("ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
   const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   await migrate(connection, path.join(root, "drizzle"));
+  await note("done", { at, closed });
+} catch (error) {
+  await failed(error);
 } finally {
   await connection.end();
 }
@@ -84,12 +103,15 @@ async function migrate(connection, folder) {
     const query = readFileSync(path.join(folder, `${entry.tag}.sql`), "utf8");
     const statements = query.split("--> statement-breakpoint").map((it) => it.trim()).filter(Boolean);
     let skipped = 0;
+    at = entry.tag;
     for (const statement of statements) {
       try {
-        await connection.query(statement);
+        await runWithTries(() => connection.query(statement), MIGRATE_LOCK, async () => {
+          closed = (closed ?? 0) + (await freeTable(connection));
+        });
       } catch (error) {
         if (!alreadyExists(error)) {
-          console.error(`Migration ${entry.tag} failed on:\n${statement}`);
+          console.error(`Migration ${entry.tag} failed (${error?.code ?? "unknown"}) on:\n${statement}`);
           throw error;
         }
         skipped++;

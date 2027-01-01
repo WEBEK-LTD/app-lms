@@ -468,6 +468,11 @@
   font-weight: 700;
   color: var(--ny-accent);
 }
+.ny-choice-trial {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
 .ny-choice-cta {
   width: 100%;
 }

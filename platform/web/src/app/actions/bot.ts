@@ -18,6 +18,7 @@ import { appPlan } from "@/lib/entitlements";
 import { sessionSecret } from "@/lib/env";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { appWords } from "@/lib/studio/app-words";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { appTypeOn, getSwitches } from "@/lib/switches";
 
 /**
@@ -146,6 +147,8 @@ export async function botCreateAction(answers: unknown): Promise<{ error: BotCre
         plan: await appPlan(store, license, now),
         words: appWords(lang, value.name),
         lang,
+        // 323 The regular editor closed to this account: every kind is a Studio project.
+        studioOnly: !(await mayUseRegularEditor(store, context.client, context.apps)),
       },
       value,
       kind,

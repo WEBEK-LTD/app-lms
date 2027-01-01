@@ -4748,14 +4748,30 @@
            "kind": "text",
            "label": "Which piece? (a sofa, a wardrobe, a table…)",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "ما القطعة؟ (كنبة، خزانة، طاولة…)"
+            },
+            "tr": {
+             "label": "Hangi parça? (kanepe, gardırop, masa…)"
+            }
+           }
           },
           {
            "id": "f2",
            "kind": "text",
            "label": "Size in cm (W × D × H)",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "المقاس بالسنتيمتر (العرض × العمق × الارتفاع)"
+            },
+            "tr": {
+             "label": "Ölçü, cm (G × D × Y)"
+            }
+           }
           },
           {
            "id": "f3",
@@ -4768,41 +4784,107 @@
             "Velvet",
             "Brown leather",
             "Solid wood"
-           ]
+           ],
+           "translations": {
+            "ar": {
+             "label": "الخامة أو القماش"
+            },
+            "tr": {
+             "label": "Malzeme veya kumaş"
+            }
+           },
+           "option_translations": {
+            "ar": {
+             "Ivory bouclé": "بوكليه عاجي",
+             "Sand linen": "كتان رملي",
+             "Velvet": "مخمل",
+             "Brown leather": "جلد بني",
+             "Solid wood": "خشب طبيعي"
+            },
+            "tr": {
+             "Ivory bouclé": "Fildişi bukle",
+             "Sand linen": "Kum rengi keten",
+             "Velvet": "Kadife",
+             "Brown leather": "Kahverengi deri",
+             "Solid wood": "Masif ahşap"
+            }
+           }
           },
           {
            "id": "f4",
            "kind": "text",
            "label": "Colour",
            "required": false,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "اللون"
+            },
+            "tr": {
+             "label": "Renk"
+            }
+           }
           },
           {
            "id": "f5",
            "kind": "long_text",
            "label": "The details",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "التفاصيل"
+            },
+            "tr": {
+             "label": "Ayrıntılar"
+            }
+           }
           },
           {
            "id": "f6",
            "kind": "text",
            "label": "Your name",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "اسمك"
+            },
+            "tr": {
+             "label": "Adınız"
+            }
+           }
           },
           {
            "id": "f7",
            "kind": "phone",
            "label": "Your phone",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "رقم هاتفك"
+            },
+            "tr": {
+             "label": "Telefonunuz"
+            }
+           }
           }
          ],
          "submit_label": "Send my request",
          "success_text": "Thank you! We will call you within a day with the price and the time.",
          "send_to": "email",
-         "request": "custom_order"
+         "request": "custom_order",
+         "translations": {
+          "ar": {
+           "submit_label": "أرسل طلبي",
+           "success_text": "شكرًا لك! سنتصل بك خلال يوم بالسعر ومدة التنفيذ."
+          },
+          "tr": {
+           "submit_label": "Talebimi gönder",
+           "success_text": "Teşekkürler! Bir gün içinde fiyat ve süreyle sizi arayacağız."
+          }
+         }
         },
         "color": "#141816",
         "dark_color": "#EBF0EE",

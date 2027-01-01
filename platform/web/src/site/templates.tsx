@@ -12,6 +12,7 @@ import { isFiltered, TemplateFrame, templateData, TemplatesFrame } from "./templ
 import { TemplateBody } from "./page-templates";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
+import { BRAND, SEPARATOR, TITLE_MAX } from "@/lib/seo-bot/text";
 
 /**
  * 106.13 Studio Market on the website, for visitors who aren't signed in:
@@ -57,6 +58,16 @@ export async function TemplatesPage({ lang, params }: { lang: Lang; params: Reco
 
 // ——— A template's page ———
 
+/** 322 A template's title in a search: its name, then the longest of these that still shows whole beside "Yallapp". */
+export function templateTitle(lang: Lang, title: string, kind: string | undefined): string {
+  const ends = {
+    en: [...(kind ? [`${kind.toLowerCase()} app template`] : []), "app template"],
+    ar: [...(kind ? [`قالب تطبيق ${kind}`] : []), "قالب تطبيق"],
+    tr: [...(kind ? [`${kind} uygulama şablonu`] : []), "uygulama şablonu"],
+  }[lang];
+  return [...ends.map((end) => `${title} · ${end}`), title].find((text) => `${text}${SEPARATOR}${BRAND}`.length <= TITLE_MAX) ?? title;
+}
+
 export async function templateMetadata(lang: Lang, slug: string): Promise<Metadata> {
   const found = await publicTemplate(await getStore(), slug);
   if (!found) return { title: templatesText(lang).eyebrow, robots: NO_INDEX };
@@ -70,7 +81,7 @@ export async function templateMetadata(lang: Lang, slug: string): Promise<Metada
     tr: `${found.designer.name} imzalı ${text.title}, Yallapp Studio için ${kind ? `bir ${kind} uygulama şablonu` : "bir uygulama şablonu"}.`,
   }[lang];
   const description = own ? `${lead} ${own}` : `${lead} ${templatesText(lang).metaDescription}`;
-  return seoPageMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
+  return seoPageMetadata(lang, { title: templateTitle(lang, text.title, kind), description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
 }
 
 /** 281 part 5 A template's page: the template page template's sections (src/site/templates-sections.tsx), each showing this template. */

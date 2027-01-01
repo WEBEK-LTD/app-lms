@@ -35,17 +35,19 @@ const resumeReloadGap = Duration(seconds: 20);
 /// nothing did; the pages on screen are asked again when the pages changed,
 /// and the courses' home and 157 the shop's categories every time (the
 /// owner adds and renames them in the dashboard). A paused, failed or
-/// closed-for-maintenance app tries again.
+/// closed-for-maintenance app tries again; 320 without the wait when it's
+/// back from the page its owner chooses a plan on.
 final resumeReloadProvider = Provider<void>((ref) {
   final now = ref.watch(resumeClockProvider);
   var last = now();
   final subscription = ref.watch(appResumedProvider).listen((_) async {
     final at = now();
-    if (at.difference(last) < resumeReloadGap) return;
+    final notifier = ref.read(appGateProvider.notifier);
+    if (at.difference(last) < resumeReloadGap && !notifier.planOpened) return;
     final gate = ref.read(appGateProvider);
     if (gate is GateLoading || gate is GateUpdateRequired) return;
     last = at;
-    final notifier = ref.read(appGateProvider.notifier);
+    notifier.planOpened = false;
     if (gate is! GateReady) {
       await notifier.load();
       return;

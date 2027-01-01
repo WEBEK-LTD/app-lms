@@ -14,6 +14,8 @@ import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
+import { siteTrial, type SiteTrial } from "@/lib/site-trial";
+import { siteTexts } from "@/lib/studio-only";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
@@ -27,6 +29,7 @@ import "./new-year.css";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { OccasionFrame } from "@/site/occasion-sections";
 import { TemplateBody } from "@/site/page-templates";
+import { TrialNote, TrialPrice } from "@/site/trial";
 
 /**
  * 253 New Year's page, /new-year in every language: one bundle on Yallapp
@@ -50,6 +53,8 @@ export interface NewYearData {
   planName: string;
   prices: BundlePrice[];
   priceView: PriceView;
+  /** 320 The free trial of an account's first plan, while there is one. */
+  trial: SiteTrial | null;
 }
 
 function filler(lang: Lang, occasion: OccasionRecord, planName: string): Fill {
@@ -65,7 +70,8 @@ export function newYearFaq(t: NewYearText, fill: Fill, on = true): { q: string; 
 export async function newYearMetadata(lang: Lang, now: Date = new Date()): Promise<Metadata> {
   const { occasion, plan, planName } = await newYearOccasion(now);
   const view = occasionView(occasion, now);
-  const t = newYearCopyFor(lang, await newYearShown(occasion, plan, view.on));
+  const { say } = await siteTexts(lang);
+  const t = say(newYearCopyFor(lang, await newYearShown(occasion, plan, view.on)));
   const fill = filler(lang, occasion, planName);
   return seoPageMetadata(lang, {
     title: fill(view.on ? t.meta.title : t.meta.titleOver),
@@ -583,6 +589,7 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
                       <span className="ny-choice-per">{per}</span>
                     </span>
                     <span className="ny-choice-save">{withPrice(formatMessage(lang, c.save, { amount: "{price}" }), <Price money={{ cents: p.full.cents - p.offer.cents, currency: p.full.currency }} lang={lang} />)}</span>
+                    <TrialPrice trial={data.trial} plan={data.plan!} view={data.priceView} lang={lang} period={p.key} first={p.offer} className="ny-choice-trial" />
                   </div>
                   <CopyCode code={p.code} label={c.code} copy={c.copy} copied={c.copied} />
                   {view.state === "live" ? (
@@ -623,6 +630,7 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
           <CurrencyNote lang={lang} />
         </div>
         <p className="ny-note">{fill(c.signedOutNote)}</p>
+        {data.plan && data.prices.some((p) => p.key === "12") ? <TrialNote trial={data.trial} plans={[data.plan]} view={data.priceView} lang={lang} period="12" className="ny-note" /> : null}
       </div>
     </section>
   );
@@ -836,18 +844,18 @@ export function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearT
 /** What the page needs from the store, read once per request. */
 async function pageData(lang: Lang, now: Date) {
   const { occasion, plan: planId, planName } = await newYearOccasion(now);
-  const { plan: offered, prices, priceView } = await newYearPrices(occasion, planId);
+  const [{ plan: offered, prices, priceView }, trial] = await Promise.all([newYearPrices(occasion, planId), siteTrial()]);
   // The plan as the website shows it (the team's switches applied, in the page's language).
   const plan = offered && planFor(lang, offered);
-  return { occasion, plan, planName: plan?.name ?? planName, prices, priceView };
+  return { occasion, plan, planName: plan?.name ?? planName, prices, priceView, trial };
 }
 
 /** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */
 export const newYearData = cache(async (lang: Lang, at: number) => {
   const now = new Date(at);
-  const data = await pageData(lang, now);
+  const [data, { say }] = await Promise.all([pageData(lang, now), siteTexts(lang)]);
   const view = occasionView(data.occasion, now);
-  const t = newYearCopyFor(lang, shownChoices(data.prices));
+  const t = say(newYearCopyFor(lang, shownChoices(data.prices)));
   const fill = filler(lang, data.occasion, data.planName);
   return { data, now, view, t, fill, faq: newYearFaq(t, fill, view.on) };
 });

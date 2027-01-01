@@ -251,7 +251,7 @@ describe("156 an edit in Studio reaches the app, in every language", () => {
     if (!parsed.ok) throw new Error("bad site");
     await activateLicense(store, parsed.value, NOW);
     // The app the site's license names (a store on WooCommerce), with Leqaa's Studio pages.
-    const app: App = { ...newApp(client.id, "https://academy.test", NOW, "store"), appName: "Kech Flora" };
+    const app: App = { ...newApp(client.id, "https://academy.test", NOW, "store"), appName: "Kech Flora", section: "studio" };
     await store.createApp(app);
     const ctx = { brand: app.primaryColor, source: itemSourcesFor(app)[0] ?? null, app: "Kech Flora", lang: "en" as const, w: appWords("en", "Kech Flora"), picture: (f: string) => `${appUrl()}/design-pictures/${f}` };
     const layout = startLayout(app, LEQAA_A, defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), NOW, ctx);

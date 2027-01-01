@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { addStudioPlanAction, resetPlanAction } from "@/app/actions/admin-settings";
 import { addPlanAction, archivePlanAction, duplicatePlanAction, movePlanAction, removePlanAction } from "@/app/actions/admin-plans";
-import { PlanExtrasForm } from "./extras";
+import { PlanExtrasForm, PlanTrialForm, RegularEditorForm } from "./extras";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
@@ -37,7 +37,10 @@ import {
   type PlanLimitDef,
 } from "@/lib/plans";
 import { periodLabel, PERIOD_KEYS } from "@/lib/billing/periods";
-import { getPlans, platformSetting, yallappBilling } from "@/lib/settings/platform";
+import { MAX_TRIAL_DAYS, planTrial } from "@/lib/billing/trial";
+import { regularEditorOpen } from "@/lib/regular-editor";
+import { encryptionKey } from "@/lib/env";
+import { getPlans, platformSetting, yallappAccountFor, yallappBilling } from "@/lib/settings/platform";
 import { formatMoney, usdCentsOf } from "@/lib/billing/prices";
 import { getSwitches, isStudioSwitch, LICENSE_FEATURE_SWITCHES, switchGroups, switchKey } from "@/lib/switches";
 import { PlanAvailabilityForm, type AvailabilityGroup } from "./availability";
@@ -54,7 +57,7 @@ export const dynamic = "force-dynamic";
 export default async function PlansPage({ searchParams }: PageProps<"/admin/plans">) {
   const { adminRole } = await requireAdmin();
   const query = await searchParams;
-  const family = query.family === "studio" ? "studio" : query.family === "packs" ? "packs" : query.family === "limits" ? "limits" : "regular";
+  const family = query.family === "studio" ? "studio" : query.family === "packs" ? "packs" : query.family === "limits" ? "limits" : query.family === "trial" ? "trial" : "regular";
   const store = await getStore();
   const [plans, edits, switches, billing, packs, extras, yallaProducts] = await Promise.all([
     getPlans(store),
@@ -67,6 +70,11 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
     platformSetting(store, "yallaProducts", { fresh: true }),
   ]);
   const limitDefs = cleanLimitDefs(extras?.value);
+  // 320 The free trial, and whether clients can pay with Stripe, which is what starts one.
+  const trial = await planTrial(store, { fresh: true });
+  const stripeReady = family !== "trial" || (billing.methods?.includes("stripe") === true && (await yallappAccountFor(store, "stripe", encryptionKey()).catch(() => null)) !== null);
+  // 323 Whether new customers get the regular editor and these plans.
+  const regularOpen = await regularEditorOpen(store, { fresh: true });
   // 103R The Studio plans: the first three, and those the team added (each saved once added); 133 the regular ones the same way, in the team's order.
   const studioShown = plansInOrder(plansShown("studio", edits?.value), plans);
   const regularShown = plansInOrder(plansShown("regular", edits?.value), plans);
@@ -120,6 +128,8 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
             ["packs", "Storage packs", "/admin/plans?family=packs"],
             // 133 The team's own limits and the lifetime note.
             ["limits", "Limits & lifetime", "/admin/plans?family=limits"],
+            // 320 The days an account's first plan starts with.
+            ["trial", "Free trial", "/admin/plans?family=trial"],
           ] as const
         ).map(([key, label, href]) => {
           const on = key === family;
@@ -217,6 +227,28 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
               note={{ en: extras?.value.lifetimeNote?.en ?? "", ar: extras?.value.lifetimeNote?.ar ?? "", tr: extras?.value.lifetimeNote?.tr ?? "" }}
             />
           </section>
+        ) : family === "trial" ? (
+          // 320 The free trial of an account's first plan (lib/billing/trial.ts).
+          <section aria-labelledby="h-plan-trial" className="flex max-w-[760px] flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+            <div className="flex flex-col gap-1">
+              <h2 id="h-plan-trial" className="m-0 text-xl font-bold">
+                Free trial
+              </h2>
+              <p className="m-0 text-sm text-muted">
+                An account&apos;s first plan starts free: the client enters a card, pays nothing that day, and Stripe charges the whole period when these days are over,
+                unless they cancel before. Once per account, for every plan and period that renews on its own. Not for a plan for life, a bank transfer, a plan the team
+                gives by hand or an agency&apos;s payment, nor for an account that had a plan before. A coupon lowers the first charge.
+                When the days are over the app stops until the plan is paid: at once when the client cancelled or the card is declined, and it&apos;s back as soon as
+                it&apos;s paid.
+              </p>
+            </div>
+            {stripeReady ? null : (
+              <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
+                Clients can&apos;t pay for plans with Stripe now, so no plan starts with a free trial. Add the account in Settings › Payments.
+              </p>
+            )}
+            <PlanTrialForm days={trial.days} publishing={trial.publishing} most={MAX_TRIAL_DAYS} />
+          </section>
         ) : family === "packs" ? (
           // 51 Extra storage for the Media library, bought by card with the plans' gateway; 52 priced in pounds like the plans.
           <section aria-labelledby="h-storage-packs" className="flex max-w-[860px] flex-col gap-4 rounded-2xl border border-line bg-white p-6">
@@ -246,6 +278,12 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
           </section>
         ) : (
           <>
+            <RegularEditorForm open={regularOpen} />
+            {regularOpen ? null : (
+              <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
+                New customers don&apos;t see these plans now. They&apos;re sold only to the customers who keep the regular editor, and your changes here still count for them.
+              </p>
+            )}
             <nav aria-label="Regular plans" className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))]">
               {regularShown.map((id) => {
                 const on = id === selected;

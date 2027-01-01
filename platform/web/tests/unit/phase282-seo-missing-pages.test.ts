@@ -75,8 +75,8 @@ beforeEach(() => {
 });
 
 describe("282.8 an address that isn't there, among the pages made ahead of time", () => {
-  it("covers the articles, the solutions and the comparisons, in English and in the other languages", () => {
-    expect(MADE_AHEAD).toEqual(["[lang]/compare/[name]/page.tsx", "[lang]/docs/[slug]/page.tsx", "[lang]/solutions/[id]/page.tsx", "compare/[name]/page.tsx", "docs/[slug]/page.tsx", "solutions/[id]/page.tsx"]);
+  it("covers the guides, the blog's articles, the solutions and the comparisons, in English and in the other languages", () => {
+    expect(MADE_AHEAD).toEqual(["[lang]/blog/[slug]/page.tsx", "[lang]/compare/[name]/page.tsx", "[lang]/docs/[slug]/page.tsx", "[lang]/solutions/[id]/page.tsx", "blog/[slug]/page.tsx", "compare/[name]/page.tsx", "docs/[slug]/page.tsx", "solutions/[id]/page.tsx"]);
   });
 
   it.each(MADE_AHEAD)("%s answers not found, never a server error, and makes that answer again after 5 minutes", async (file) => {
@@ -88,7 +88,7 @@ describe("282.8 an address that isn't there, among the pages made ahead of time"
   });
 
   it.each(MADE_AHEAD)("%s follows the redirect the team saved for an old address, in its language", async (file) => {
-    const section = /(docs|solutions|compare)/.exec(file)![1]!;
+    const section = /(docs|blog|solutions|compare)/.exec(file)![1]!;
     const store = await getStore();
     const saved = await store.saveSeoRedirect(redirect({ fromPath: `/${section}/old-${section}`, toPath: "/pricing" }));
     try {

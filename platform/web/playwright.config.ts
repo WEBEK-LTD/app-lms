@@ -291,6 +291,8 @@ export default defineConfig({
     env: {
       NODE_ENV: "production",
       APP_URL: E2E.baseURL,
+      // 323 The regular editor as its customers have it; the tests of the site closed to new ones turn it off themselves (Admin › Plans).
+      REGULAR_EDITOR: "open",
       // E2E_DATABASE_URL runs the suite against a MySQL or MariaDB database (migrations applied first).
       ...(process.env.E2E_DATABASE_URL
         ? // One server answers every test's requests on one connection: no limit on the queries waiting for it.

@@ -1,6 +1,7 @@
 import type { AppFact, ClientFact, CommissionFact, PaymentFact } from "../../data/business-types";
 import type { CouponRedemption, License, YallappSubscription } from "../../data/types";
 import { isLifetimeEnd, monthsLabel, PERIOD_MONTHS } from "../../billing/periods";
+import { trialTime } from "../../billing/plan-change";
 import { PROVIDER_NAME } from "../../payments/provider";
 import { planName, type Plan, type PlanInfo } from "../../plans";
 import { getPlans } from "../../settings/platform";
@@ -13,7 +14,8 @@ import { countryLabel, csvMoney, demoIdOf, groupBy, HOURS, inSlots, rhythm, shar
  * currency each paid in (never added across currencies). Money taken is a
  * paid payment with an amount: a plan a coupon paid in full is counted
  * apart, and so is a plan an agency paid from its balance, whose money came
- * in with the top-up. A deleted account's payments stay in (they are kept);
+ * in with the top-up. 320 A free trial is no sale: it has its own counts, and
+ * the plan's first charge is its new payment. A deleted account's payments stay in (they are kept);
  * the demo account's and the test ones our team deleted don't.
  */
 
@@ -40,13 +42,15 @@ const WHAT_LABEL = { plan: "Plans", storage: "Storage", addon: "Add-ons", yalla:
 /**
  * What each paid payment was. A plan payment is new when the app never had
  * one, a renewal when its last one was the same plan, a change when it was
- * another; `renewalOf` marks the renewals a gateway charged on its own. Reads
+ * another; `renewalOf` marks the renewals a gateway charged on its own. 320 A
+ * free trial is nothing yet, so what Stripe charges at its end is a new plan. Reads
  * every payment since the start, so an app's first one is never taken for new twice.
  */
 export function paymentKinds(payments: readonly PaymentFact[]): Map<string, PaymentKind> {
   const kinds = new Map<string, PaymentKind>();
   const last = new Map<string, Plan | null>();
   for (const p of paidInOrder(payments)) {
+    if (p.trialDays) continue;
     if (p.purpose !== "plan") {
       kinds.set(p.id, p.purpose);
       continue;
@@ -56,7 +60,7 @@ export function paymentKinds(payments: readonly PaymentFact[]): Map<string, Paym
     const loose = `${p.clientId}:`;
     const before = last.get(last.has(own) ? own : loose);
     if (!last.has(own)) last.delete(loose);
-    kinds.set(p.id, p.renewalOf ? "auto" : before === undefined ? "new" : before === p.plan ? "again" : "change");
+    kinds.set(p.id, before === undefined ? "new" : p.renewalOf ? "auto" : before === p.plan ? "again" : "change");
     last.set(own, p.plan);
   }
   return kinds;
@@ -102,6 +106,13 @@ export interface CheckoutRow {
   rate: number | null;
 }
 
+/** 320 */
+export interface TrialRow {
+  started: number;
+  charged: number;
+  stopped: number;
+}
+
 export interface CouponRow {
   key: string;
   code: string;
@@ -145,6 +156,8 @@ export interface SalesReport {
   before: { payments: number; payers: number; firstTime: number; autoRenewals: number; renewals: number; newPlans: number; changes: number };
   /** Plans a coupon paid in full. */
   free: { now: number; before: number };
+  /** 320 Free trials started in the period, with how many of them were charged since and how many were stopped before; `running` now. */
+  trials: { now: TrialRow; before: TrialRow; running: number };
   /** Plans agencies paid from their balance, by currency. */
   fromBalance: MoneyRow[];
   checkouts: { now: CheckoutRow; before: CheckoutRow; byWay: CheckoutRow[]; byWhat: CheckoutRow[]; leftMoney: MoneyRow[]; leftClients: number; cameBack: number; latest: { id: string; name: string; href: string; what: string; cents: number; currency: string; at: Date; failed: boolean }[] };
@@ -155,7 +168,7 @@ export interface SalesReport {
   /** Plans ending in the next 30 days that don't renew on their own, with what they last paid. */
   ending: { plans: number; money: MoneyRow[] };
   monthly: MonthlyRevenue[];
-  /** Running plans left out of it: for life, and never paid for. */
+  /** Running plans left out of it: for life, and never paid for (320 those in their free trial are `trials.running`). */
   notMonthly: { lifetime: number; given: number };
   commission: { byCurrency: (MoneyRow & { salesCents: number; beforeCents: number })[]; byApp: (MoneyRow & { currency: string })[]; refunded: number };
 }
@@ -267,6 +280,16 @@ export function salesReport(facts: SalesFacts, period: Period, now: Date, wanted
   const leftClients = [...groupBy(left, (p) => p.clientId)];
   const back = ([id, list]: [string, PaymentFact[]]) => (lastPaid.get(id) ?? 0) > Math.max(...list.map((p) => p.createdAt.getTime()));
 
+  // 320 Free trials: each is a payment with nothing, and its subscription says what came of it.
+  const trials = payments.filter((p) => p.trialDays && p.status === "paid" && p.paidAt);
+  const subscriptionOf = new Map(facts.subscriptions.map((s) => [s.firstPaymentId, s]));
+  const chargedSubs = new Set(paid.flatMap((p) => (p.renewalOf ? [p.renewalOf] : [])));
+  const trialRow = (days: { from: string; to: string }): TrialRow => {
+    const own = trials.filter((p) => inDays(p.paidAt, days)).map((p) => subscriptionOf.get(p.id));
+    const charged = own.filter((s) => s && chargedSubs.has(s.id)).length;
+    return { started: own.length, charged, stopped: own.filter((s) => s && !chargedSubs.has(s.id) && (s.status === "canceled" || s.cancelAtPeriodEnd || Boolean(s.stopAskedAt))).length };
+  };
+
   // Coupons that were used: counted when their payment is paid.
   const redeemed = facts.coupons.filter((c) => c.status === "redeemed" && c.clientId !== demoId && inDays(c.redeemedAt ?? c.createdAt, period));
   const coupons = [...groupBy(redeemed, (c) => `${c.code} ${c.currency}`)]
@@ -294,9 +317,12 @@ export function salesReport(facts: SalesFacts, period: Period, now: Date, wanted
   const recurring: { cents: number; currency: string; plan: Plan | null }[] = [];
   let lifetime = 0;
   let given = 0;
+  let trial = 0;
+  const trialUntil = new Map(trials.map((p) => [`${p.clientId}:${p.appId ?? ""}`, trialTime(p)!.until.getTime()]));
   for (const l of running) {
     const last = priceOf(l);
     if (isLifetimeEnd(l.expiresAt) || last?.months === 0) lifetime += 1;
+    else if (!last && l.expiresAt.getTime() <= (trialUntil.get(`${l.clientId}:${l.appId ?? ""}`) ?? 0)) trial += 1;
     else if (!last) given += 1;
     else recurring.push({ cents: last.amountCents / last.months, currency: last.currency, plan: l.plan });
   }
@@ -339,9 +365,10 @@ export function salesReport(facts: SalesFacts, period: Period, now: Date, wanted
     counts: countsOf(inPeriod),
     before: countsOf(earlier),
     free: {
-      now: payments.filter((p) => p.status === "paid" && p.amountCents === 0 && inDays(p.paidAt, period)).length,
-      before: payments.filter((p) => p.status === "paid" && p.amountCents === 0 && inDays(p.paidAt, period.before)).length,
+      now: payments.filter((p) => p.status === "paid" && p.amountCents === 0 && !p.trialDays && inDays(p.paidAt, period)).length,
+      before: payments.filter((p) => p.status === "paid" && p.amountCents === 0 && !p.trialDays && inDays(p.paidAt, period.before)).length,
     },
+    trials: { now: trialRow(period), before: trialRow(period.before), running: trial },
     fromBalance: moneyRows(payments.filter((p) => p.status === "paid" && p.method === "agency_balance" && inDays(p.paidAt, period)), (p) => p.currency),
     checkouts: {
       now: checkoutRow("all", "All", started, now),
@@ -406,6 +433,9 @@ export function salesTables(r: SalesReport): CsvTable[] {
         ["Renewals on their own", r.counts.autoRenewals, r.before.autoRenewals],
         ["Plan changes", r.counts.changes, r.before.changes],
         ["Plans a coupon paid in full", r.free.now, r.free.before],
+        ["Free trials started", r.trials.now.started, r.trials.before.started],
+        ["Of them, charged since", r.trials.now.charged, r.trials.before.charged],
+        ["Of them, stopped before the charge", r.trials.now.stopped, r.trials.before.stopped],
       ],
     },
     { title: r.slots.by === "day" ? `Money by day (${cur})` : `Money by month (${cur})`, head: [r.slots.by === "day" ? "Day" : "Month", "Money", "Currency", "Payments"], rows: r.slots.keys.map((k, i) => [k, csvMoney(r.money[i]!, cur), cur, r.paymentsBySlot[i]!]) },

@@ -71,8 +71,8 @@ Future<bool> contactOwner(OwnerContact contact) async {
 }
 
 /// A full-screen message about the app's owner: a paused app, or an app that
-/// isn't taking new members. "Contact {App}" (when there's a way) and one more
-/// action.
+/// isn't taking new members. "Contact {App}" (when there's a way), or
+/// [primary] in its place, and one more action.
 class OwnerMessageView extends StatelessWidget {
   const OwnerMessageView({
     super.key,
@@ -82,6 +82,7 @@ class OwnerMessageView extends StatelessWidget {
     required this.contact,
     required this.secondaryLabel,
     required this.onSecondary,
+    this.primary,
     this.footer,
   });
 
@@ -92,6 +93,10 @@ class OwnerMessageView extends StatelessWidget {
   final String secondaryLabel;
   final VoidCallback onSecondary;
 
+  /// 320 The main button instead of "Contact {App}": "Choose a plan" once a
+  /// free trial is over.
+  final PrimaryButton? primary;
+
   /// 68 Below the buttons: on a paused app, "Delete account" for someone
   /// signed in.
   final Widget? footer;
@@ -99,6 +104,15 @@ class OwnerMessageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final main =
+        primary ??
+        (contact.reachable
+            ? PrimaryButton(
+                label: context.l10n.contactOwner(contact.name),
+                icon: contact.whatsapp != null ? AppIcons.chat : AppIcons.mail,
+                onPressed: () => contactOwner(contact),
+              )
+            : null);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
@@ -141,14 +155,8 @@ class OwnerMessageView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 22),
-              if (contact.reachable) ...[
-                PrimaryButton(
-                  label: context.l10n.contactOwner(contact.name),
-                  icon: contact.whatsapp != null
-                      ? AppIcons.chat
-                      : AppIcons.mail,
-                  onPressed: () => contactOwner(contact),
-                ),
+              if (main != null) ...[
+                main,
                 const SizedBox(height: 10),
                 SecondaryButton(label: secondaryLabel, onPressed: onSecondary),
               ] else

@@ -54,7 +54,7 @@ export async function OccasionOffer(props: PageSectionProps) {
   const { bf, ny } = occasionOf(props);
   if (bf) {
     const d = await bf;
-    return <BF.Plans lang={props.lang} t={d.t} view={d.view} fill={d.fill} regular={d.regular} studio={d.studio} prices={d.prices} priceView={d.priceView} contact={d.contact} />;
+    return <BF.Plans lang={props.lang} t={d.t} view={d.view} fill={d.fill} regular={d.regular} studio={d.studio} prices={d.prices} priceView={d.priceView} contact={d.contact} trial={d.trial} open={d.open} />;
   }
   if (ny) {
     const d = await ny;
@@ -67,7 +67,7 @@ export async function OccasionKinds(props: PageSectionProps) {
   const { bf } = occasionOf(props);
   if (!bf) return null;
   const d = await bf;
-  return <BF.Kinds lang={props.lang} t={d.t} view={d.view} />;
+  return <BF.Kinds lang={props.lang} t={d.t} view={d.view} open={d.open} />;
 }
 
 export async function OccasionSavings(props: PageSectionProps) {

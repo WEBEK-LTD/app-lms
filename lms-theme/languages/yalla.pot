@@ -9828,3 +9828,995 @@ msgstr ""
 #: yalla-editor/assets/gutenberg.js:43
 msgid "This page shows its Yalla Editor layout. What you write here is not shown."
 msgstr ""
+
+#: yalla-fluent/footer.php:113
+msgid "Ways to pay"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:24
+msgid "Moving line of languages"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:25
+#: yalla-fluent/inc/content.php:100
+#: yalla-fluent/inc/import.php:70
+msgid "Placement test"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:26
+#: yalla-fluent/inc/import.php:69
+msgid "Levels"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:28
+msgid "One week with us"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:29
+#: yalla-fluent/inc/content.php:165
+#: yalla-fluent/inc/import.php:123
+#: yalla-fluent/parts/teachers.php:18
+msgid "Teachers"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:30
+#: yalla-fluent/inc/content.php:170
+msgid "Results"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:31
+msgid "Plans"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:54
+msgid "Show the moving line at the top"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:57
+msgid "Moving line, one item a line: icon | text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:59
+#: yalla-fluent/inc/content.php:60
+msgid "Free placement test, result in 3 minutes"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:59
+#: yalla-fluent/inc/content.php:60
+msgid "Certificates with a code anyone can check"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:60
+msgid "IELTS Speaking intensive starts 6 January"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:60
+msgid "Live groups of 6 learners, never more"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:62
+msgid "Header button"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:62
+msgid "Free level test"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:63
+msgid "Header button link (empty: the placement test)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:67
+msgid "Line above the headline"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:67
+msgid "Speaking clubs every evening, 7 languages"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:68
+msgid "Headline: before the changing word"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:68
+msgid "Speak"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:69
+msgid "Changing words, one a line"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:70
+msgid "Headline: after it. Put {brackets} around the words to highlight"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:70
+msgid "like you {mean it.}"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:71
+msgid "Live classes in small groups, ten minutes of practice a day and teachers who correct you kindly and honestly. From your first hello to a confident C1."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:72
+msgid "Find your level, free"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:73
+msgid "First button link (empty: the placement test)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:75
+msgid "Second button link (empty: the courses)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:76
+msgid "Rating (empty: from your course reviews)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:77
+msgid "Text under the rating"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:77
+msgid "from 2,300 learner reviews"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:78
+msgid "Card “live now”: title (empty hides it)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:78
+msgid "Speaking Club, B1"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:79
+msgid "Card “live now”: text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:79
+msgid "Live now · Ms Lina"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:80
+msgid "Card “live now”: seats"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:80
+msgid "2 seats left"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:81
+msgid "Card “progress”: title (empty hides it)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:82
+msgid "Card “progress”: text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:82
+msgid "64% of the way"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:83
+msgid "Card “progress”: percent"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:84
+msgid "Card “word of the day”: the word (empty hides it)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:85
+msgid "Card “word of the day”: how it’s said"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:86
+msgid "Card “word of the day”: meaning"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:87
+msgid "Card “word of the day”: sound file link (empty: the visitor’s device reads the word)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:90
+msgid "Numbers, one a line: number | text (empty: your real courses, learners and teachers)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:93
+msgid "learners this year"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:93
+msgid "teachers, 14 countries"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:93
+msgid "languages, A1 to C2"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:93
+msgid "move up a level in 12 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:97
+msgid "Languages, one a line"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:100
+#: yalla-fluent/inc/content.php:120
+#: yalla-fluent/inc/content.php:136
+#: yalla-fluent/inc/content.php:141
+#: yalla-fluent/inc/content.php:165
+#: yalla-fluent/inc/content.php:170
+#: yalla-fluent/inc/content.php:184
+#: yalla-fluent/inc/content.php:208
+#: yalla-fluent/inc/content.php:228
+#: yalla-fluent/inc/content.php:230
+msgid "Small title"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:101
+msgid "Not sure where to start? Ask us three questions."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:102
+msgid "Try the short version here. The full test goes from A1 to C2 and shows you the level to start from."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:103
+msgid "Points, one a line"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:103
+msgid "Free, with no account needed to start"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:103
+msgid "Your level from A1 to C2, as soon as you finish"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:103
+msgid "The courses that fit your level"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:104
+msgid "Take the full test"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:105
+msgid "Full test link (empty: the Placement test page)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:108
+msgid "Short test, one question a line: question with ___ | answer | answer | answer | answer | number of the right answer"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:114
+msgid "Full test, from the easiest to the hardest, two questions or more for each level: level | question with ___ | answers | number of the right answer"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:120
+msgid "Your path"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:121
+msgid "Every level, mapped from hello to fluent."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:122
+msgid "Each stage ends with a short test and a certificate. Take one level at a time and see how far you have come."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:125
+msgid "Levels, one a line: code | name | title | text | length"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:127
+msgid "Starter"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:127
+msgid "Say who you are"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:127
+msgid "Introduce yourself, order a coffee and ask for directions."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:127
+msgid "8 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:128
+msgid "Elementary"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:128
+msgid "Talk about your day"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:128
+msgid "Make plans, describe people and places, handle shops."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:128
+#: yalla-fluent/inc/fields.php:20
+msgid "10 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:129
+msgid "Travel on your own"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:129
+msgid "Deal with surprises, tell stories and give your opinion."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:129
+#: yalla-fluent/inc/content.php:130
+msgid "12 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:130
+msgid "Work in the language"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:130
+msgid "Join meetings, follow films and write clear emails."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:131
+msgid "Present and persuade"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:131
+msgid "Lead a talk, argue a point and write reports."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:131
+msgid "14 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:132
+msgid "Mastery"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:132
+msgid "Make it yours"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:132
+msgid "Play with idioms, tone and humour like a native speaker."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:132
+msgid "16 weeks"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:137
+msgid "Courses that fit your week."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:138
+msgid "How many courses"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:141
+msgid "How you learn"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:143
+msgid "Title. Put {brackets} around the words to highlight"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:143
+msgid "One week at %s, {hour by hour.}"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:144
+msgid "Small, steady steps beat long weekend marathons. Here is what a normal week looks like."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:147
+msgid "Steps, one a line: title | text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:149
+msgid "Two live classes"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:149
+msgid "60 minutes with your teacher and your group, cameras on, everyone talks."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:150
+msgid "One speaking club"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:150
+msgid "A relaxed evening topic with learners from other countries."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:151
+msgid "Ten minutes a day"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:151
+msgid "Short listening, vocabulary and pronunciation tasks on your phone."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:152
+msgid "Friday feedback"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:152
+msgid "Your teacher marks your writing and records a voice note for you."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:154
+msgid "Timetable title"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:154
+msgid "Week 6 · B1"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:157
+msgid "Timetable, one a line: day (1 is Monday) | time | text | icon | colour (blue, yellow, green or black)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:159
+#: yalla-fluent/inc/content.php:159
+msgid "Live class"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:159
+msgid "Speaking club"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:159
+msgid "Feedback"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:159
+msgid "Film club"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:161
+#: yalla-fluent/inc/content.php:161
+msgid "Daily practice"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:162
+msgid "Daily practice: text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:162
+msgid "10 minutes · 5 of 7 days"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:166
+msgid "People you will look forward to."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:167
+msgid "Meet all the teachers"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:167
+msgid "Meet all 38 teachers"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:171
+msgid "Real learners, real level jumps."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:172
+msgid "Numbers, one a line: number | text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:172
+msgid "average IELTS band after our intensive"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:172
+msgid "weeks, average time to move up a level"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:175
+msgid "Quotes, one a line: result | quote | name | course and city (empty: your course reviews)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:178
+msgid "B1 → C1 in 7 months"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:178
+msgid "I stopped translating in my head around week ten. Now I run my team’s calls in English and nobody asks me to repeat."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:178
+msgid "Ahmed K."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:178
+msgid "Business English · Cairo"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:179
+msgid "IELTS 5.5 → 7.5"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:179
+msgid "The weekly mock exams were hard but honest. On the real day nothing surprised me, and I got the band my university asked for."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:179
+msgid "Merve S."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:179
+msgid "IELTS Intensive · Istanbul"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:180
+msgid "A1 → B1 in 9 months"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:180
+msgid "Six people, cameras on, everybody talks. I was shy in the first class and now the speaking club is my favourite evening of the week."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:180
+msgid "Julia P."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:180
+msgid "General English · Berlin"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:184
+msgid "Ways to learn"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:185
+msgid "Pick the pace. Change it anytime."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:186
+msgid "Every plan includes the placement test, daily practice and a certificate at the end of each level."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:188
+msgid "On your own"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:188
+msgid "Recorded lessons, daily practice and monthly check-ins."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:188
+msgid "All recorded lessons for your level"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:188
+msgid "Daily practice on your phone"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:188
+msgid "One check-in call a month"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Small group"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Live classes with five classmates at your level."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "2 live classes a week"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Unlimited speaking clubs"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Weekly marked writing"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Everything in On your own"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:189
+msgid "Join a group"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "One to one"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "Your teacher, your goals, your timetable."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "/ lesson"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "Choose your teacher and times"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "Exam, work or travel focus"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "Lesson notes after every class"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:190
+msgid "Book a lesson"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:194
+msgid "Plan %d"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:195
+msgid "icon"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:196
+msgid "name (empty hides the plan)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:197
+msgid "text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:198
+msgid "price"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:199
+msgid "after the price"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:200
+msgid "what it includes, one a line"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:201
+msgid "button"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:202
+msgid "button link (empty: the courses)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:204
+msgid "The plan to point out (1 to 3, 0 for none)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:205
+msgid "Its label"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:205
+msgid "Most chosen"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:209
+msgid "Proof you can show anyone."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:212
+msgid "Points, one a line: icon | title | text"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:214
+msgid "Checked in one scan"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:214
+msgid "Employers and universities scan the code and see it is real."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:215
+msgid "Ready for your CV"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:215
+msgid "Download a PDF or add it to your professional profile."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:216
+msgid "One for every level"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:216
+msgid "Your progress from A1 to C2, each step on record."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:218
+msgid "Sample: name"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:219
+msgid "Sample: course"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:219
+msgid "English B2, Upper-Intermediate"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:220
+msgid "Sample: details"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:220
+msgid "96 hours of live classes"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:221
+msgid "Sample: signed by"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:222
+msgid "Sample: their role"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:222
+msgid "Head of English"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:223
+msgid "Sample: seal"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:224
+msgid "Check a certificate"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:225
+msgid "Button link (empty: the page that checks certificates)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:229
+msgid "Little lessons, big habits."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:231
+msgid "Before you begin."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:232
+msgid "Still unsure? Write to us and a teacher will answer."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:235
+msgid "Show the closing part"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:236
+msgid "Ready for your first lesson?"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:236
+msgid "Your first lesson is on us."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:237
+msgid "Find your level, meet your teacher and see if it feels right."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:237
+msgid "Join a live class this week, meet your teacher and see if it feels right. No card needed."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:238
+msgid "Find your level"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:238
+msgid "Book a free lesson"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:239
+msgid "Button link (empty: the placement test)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:240
+msgid "Moving greetings, one a line (empty hides them)"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:241
+msgid "One tip a week"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:242
+msgid "One short tip every Monday. Unsubscribe in one click."
+msgstr ""
+
+#: yalla-fluent/inc/content.php:243
+msgid "Payment marks, in order: visa, mastercard, paypal, applepay, googlepay, stripe"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:129
+msgctxt "language level"
+msgid "Intermediate"
+msgstr ""
+
+#: yalla-fluent/inc/content.php:130
+msgctxt "language level"
+msgid "Upper"
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:23
+msgid "Fluent"
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:24
+msgid "The texts, lists and pictures of the Fluent look. A list is written one item to a line, with | between the parts of an item."
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:31
+msgid "Top of the front page"
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:32
+msgid "Closing part and footer"
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:55
+msgid "Show this section"
+msgstr ""
+
+#: yalla-fluent/inc/customizer.php:70
+msgid "Its place on the page"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:20
+msgid "Length"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:21
+msgid "Days and time"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:21
+msgid "Mon & Wed 19:00"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:22
+msgid "Group of 6"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:30
+msgid "On the course ticket (Fluent)"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:81
+msgid "Teacher’s card (Fluent)"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:83
+msgid "Hello, in their language"
+msgstr ""
+
+#: yalla-fluent/inc/fields.php:84
+msgid "What they teach, with commas between"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:415
+msgid "Question %1$s of %2$s"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:416
+msgid "A1"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:431
+msgid "About five minutes"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:431
+msgid "About 20 seconds"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:431
+msgid "Press 1 to 4"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:434
+msgid "Your level is around"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:436
+msgid "These are the courses to start from. A teacher can check your speaking in your first class."
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:436
+msgid "A good start. The full test tells you more exactly where you are."
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:437
+msgid "Continue to the full test"
+msgstr ""
+
+#: yalla-fluent/inc/helpers.php:438
+msgid "Start again"
+msgstr ""
+
+#: yalla-fluent/inc/import.php:71
+msgid "Pricing"
+msgstr ""
+
+#: yalla-fluent/inc/setup.php:19
+msgid "Levels (Fluent)"
+msgstr ""
+
+#: yalla-fluent/inc/setup.php:20
+msgid "Placement test (Fluent)"
+msgstr ""
+
+#: yalla-fluent/inc/setup.php:21
+msgid "Pricing (Fluent)"
+msgstr ""
+
+#: yalla-fluent/page-test.php:18
+msgid "Short questions from A1 to C2. They get harder as you go, and the test stops by itself when it finds your level."
+msgstr ""
+
+#: yalla-fluent/parts/cert.php:15
+msgid "A sample certificate"
+msgstr ""
+
+#: yalla-fluent/parts/cert.php:17
+msgid "Certificate of completion"
+msgstr ""
+
+#: yalla-fluent/parts/cert.php:19
+msgid "has completed %s"
+msgstr ""
+
+#: yalla-fluent/parts/cert.php:39
+msgid "Verified"
+msgstr ""
+
+#: yalla-fluent/parts/hero.php:97
+msgid "Hear the word"
+msgstr ""
+
+#: yalla-fluent/parts/hero.php:99
+msgid "Word of the day"
+msgstr ""
+
+#: yalla-fluent/parts/week.php:46
+msgid "Your timetable"
+msgstr ""
+
+#: inc/templates/fluent.php:15
+msgid "English and language courses"
+msgstr ""
+
+#: inc/templates/fluent.php:16
+msgid "For language schools and English courses: a placement test, levels from A1 to C2, live classes and plans. White paper, cobalt blue and a lot of movement."
+msgstr ""
+
+#: inc/customizer.php:156
+msgid "Fluent: white and cobalt blue, for language schools, with its own front page, placement test and levels (settings under Fluent)"
+msgstr ""
+
+#: yalla-fluent/inc/import.php:160
+msgid "Welcome back. Say hello."
+msgstr ""
+
+#: yalla-fluent/inc/import.php:161
+msgid "Your classes, your daily practice and your certificates are here."
+msgstr ""

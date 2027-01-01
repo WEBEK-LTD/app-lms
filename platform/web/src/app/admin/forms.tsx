@@ -21,6 +21,7 @@ export function ActivateForm({
   from,
   family = "regular",
   shown,
+  contract,
 }: {
   clientId: string;
   /** The app whose plan this is; null for a client without an app yet. */
@@ -35,6 +36,8 @@ export function ActivateForm({
   family?: PlanFamily;
   /** The plans offered in the list; all the family's when left out. */
   shown?: readonly Plan[];
+  /** 317.13 Whether "Send them the contract to sign" starts ticked; null: not asked here (lib/contracts/auto.ts `contractTick`). */
+  contract: boolean | null;
 }) {
   const [state, action] = useActionState(activateClientAction, initialFormState);
   // Unique per app: the client's page has one form per app.
@@ -77,6 +80,16 @@ export function ActivateForm({
         error={state.errors?.paymentNote}
         small
       />
+      {contract === null ? null : (
+        <div className="flex flex-col gap-1">
+          <input type="hidden" name="contractAsked" value="yes" />
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="contract" value="yes" defaultChecked={state.values ? state.values.contract === "yes" : contract} className="h-4 w-4" />
+            Send them the contract to sign
+          </label>
+          <span className="text-xs leading-normal text-muted">Untick it for a free or a test account: no contract goes to it.</span>
+        </div>
+      )}
       <SubmitButton className="h-11" pendingText={pending ? "Activating…" : "Saving…"}>
         {pending ? "Activate & send license" : "Save & notify client"}
       </SubmitButton>
@@ -285,6 +298,9 @@ export function ReleaseForm() {
           <option value="yalla_lms">Yalla LMS</option>
           <option value="yalla_theme">Yalla theme</option>
           <option value="yalla_exams">Yalla Exams</option>
+          <option value="yalla_seasons">Yalla Seasons</option>
+          <option value="yalla_editor">Yalla Editor</option>
+          <option value="yalla_store">Yalla Store</option>
         </DefaultSelect>
       </div>
       <div className="flex flex-col gap-1.5">
@@ -302,7 +318,7 @@ export function ReleaseForm() {
           className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-ivory file:px-3 file:py-2 file:font-semibold file:text-midnight"
         />
         <span id="f-file-hint" className="text-xs text-muted">
-          Up to 30 MB, built with bin/build-zip.sh: one folder named like the product (yallapp/, yalla-lms/, yalla/ or yalla-exams/).
+          Up to 30 MB, built with bin/build-zip.sh: one folder named like the product (yallapp/, yalla-lms/, yalla/, yalla-exams/, yalla-seasons/, yalla-editor/ or yalla-store/).
         </span>
         <FieldError id="f-file-error" error={state.errors?.file} />
       </div>

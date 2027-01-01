@@ -3,10 +3,10 @@ import { newId } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { Client, PluginRelease } from "../data/types";
 import { accountYalla } from "./access";
-import { isYallaProduct } from "./types";
+import { holdingOf, isYallaProduct } from "./types";
 
 /**
- * 251 Downloads from Dashboard › Downloads and codes: a link signed (the
+ * 251 Downloads from Dashboard › Plugins & themes: a link signed (the
  * same HMAC as the plugin's download links, lib/crypto/signed-url.ts) for
  * 5 minutes, for one account and one release. The download needs the same
  * account signed in, and that it still has the product; each one is logged.
@@ -33,7 +33,7 @@ export async function checkYallaDownload(store: DataStore, url: URL, client: Pic
   const full = await store.getClientById(client.id);
   if (!full) return { ok: false, status: 403, reason: "not_yours" };
   const yalla = await accountYalla(store, full, now);
-  if (!yalla.owned[release.product] && !yalla.included[release.product]) return { ok: false, status: 403, reason: "not_yours" };
+  if (!holdingOf(yalla.owned, release.product) && !holdingOf(yalla.included, release.product)) return { ok: false, status: 403, reason: "not_yours" };
   await store.recordYallaDownload({ id: newId(), clientId: client.id, userId, product: release.product, releaseId: release.id, version: release.version, createdAt: now });
   return { ok: true, release };
 }

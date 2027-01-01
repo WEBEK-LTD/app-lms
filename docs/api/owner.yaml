@@ -2159,8 +2159,10 @@ paths:
       operationId: getContract
       summary: 315 The account's contract with Yallapp
       description: |
-        For the account's owner alone; everyone else gets nothing to sign. A
-        subscriber without a contract gets theirs made. The first time one is
+        For the account's owner alone; everyone else gets nothing to sign, nor
+        does an agency's client or an account the team said needs none. A
+        subscriber without a contract gets theirs made, from a day after
+        Yallapp's own details are saved. The first time one is
         shown a week starts: the app works as always until `due_at`, then it
         opens only to the contract until it is signed.
       responses:
@@ -7990,7 +7992,7 @@ components:
             type: object
             required: [state, client_id, contract_id, number, name, email, shown_at, due_at, signed_at]
             properties:
-              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: made when they open it.' }
+              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: theirs goes by itself.' }
               client_id: { type: [string, 'null'] }
               contract_id: { type: [string, 'null'] }
               number: { type: [string, 'null'] }
@@ -10017,6 +10019,22 @@ components:
           oneOf:
             - $ref: '#/components/schemas/PlanSummary'
             - type: 'null'
+        trial:
+          type: [object, 'null']
+          description: "320 The free trial the plan is in, once per account: nothing was paid yet, and Stripe charges the plan when it ends. `plan.name` says it too, and `plan.expires_at` is then the day of the first charge. Null once it was charged and for every other plan; missing on older servers."
+          required: [days_left, ends_at, first_charge, text]
+          properties:
+            days_left: { type: integer, description: '0 on its last day.' }
+            ends_at: { type: string, format: date-time }
+            first_charge:
+              type: [object, 'null']
+              description: What is charged first, and when. Null when the trial was cancelled (nothing is charged).
+              required: [on, amount_cents, currency]
+              properties:
+                on: { type: string, format: date-time }
+                amount_cents: { type: integer }
+                currency: { type: string, example: USD }
+            text: { type: string, description: "The plan page's own line, in the person's language." }
         next_plan:
           type: [object, 'null']
           description: A lower plan chosen to start at the end of this one.

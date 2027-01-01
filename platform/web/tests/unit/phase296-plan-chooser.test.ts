@@ -80,6 +80,8 @@ async function client(options: { methods?: string[]; planProvider?: string; plan
   await saveAccounts(store);
   await store.setPlatformSetting("iyzico", { apiKeyEncrypted: encryptSetting("iyzico", "sandbox-api", KEY), secretKeyEncrypted: encryptSetting("iyzico", "sandbox-secret", KEY), sandbox: true }, "admin", NOW);
   await store.setPlatformSetting("paymentTesters", { emails: [user.email] }, "admin", NOW);
+  // 320 What a plan paid today sends and says (phase320-plan-page.test.ts has the free trial's).
+  await store.setPlatformSetting("planTrial", { days: 0, publishing: false }, "admin", NOW);
   await store.setPlatformSetting("billing", { planProvider: options.planProvider ?? "kashier", egpPerUsd: 50, methods: options.methods ?? ["stripe"] } as never, "admin", NOW);
   const priced = (usd: number, featured = false) => ({
     version: 2,

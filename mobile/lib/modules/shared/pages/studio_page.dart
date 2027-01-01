@@ -1345,6 +1345,7 @@ class StudioNodeView extends ConsumerWidget {
     StudioNode node,
     WidgetRef ref, {
     List<StudioNode>? siblings,
+    bool page = false,
   }) {
     // 107.2 Hidden by the owner (the servers leave these out already).
     if (node.hidden) return false;
@@ -1373,7 +1374,7 @@ class StudioNodeView extends ConsumerWidget {
     // ride, the taxis near them, their order) while there is none of it:
     // nothing, not an empty card (Masar's frosted "On the way" over the
     // map, signed in without a ride).
-    if (_emptyOfLive(node, ref)) return false;
+    if (_emptyOfLive(node, ref, page: page)) return false;
     return switch (node.type) {
       // 112.4 What this person opened lately, once there is something.
       StudioNodeType.items when node.recent =>
@@ -1447,6 +1448,13 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.form =>
         node.form != null && PageBlockView.shows(node.form!, ref),
       StudioNodeType.search => PageBlockView.shows(_searchBlock(node, ''), ref),
+      // 228 A product page's element, only with something of the product's to
+      // show. 318.5 Here too, so that its box and the space before it know.
+      final type when studioProductTypes.contains(type) => studioProductShows(
+        ref.context,
+        ref,
+        node,
+      ),
       _ => true,
     };
   }
@@ -1470,17 +1478,31 @@ class StudioNodeView extends ConsumerWidget {
     StudioNodeType.liveShopping,
   };
 
-  /// 178 A row or column whose every child is live ([_live], or a row or
-  /// column of them) and shows nothing now.
-  static bool _emptyOfLive(StudioNode node, WidgetRef ref) {
+  /// 178 A row or column whose every child is live ([_live], a product
+  /// page's element, or a row or column of them) and shows nothing now.
+  /// 318.5 The words beside a product page's element that shows nothing go
+  /// with it when they are its one companion ("Specifications" over no
+  /// table), as the servers' rule is for a list's title (`heads`, 164), and
+  /// not in the page itself ([page]).
+  static bool _emptyOfLive(
+    StudioNode node,
+    WidgetRef ref, {
+    required bool page,
+  }) {
     if (node.type != StudioNodeType.row && node.type != StudioNodeType.column) {
       return false;
     }
     final children = node.children;
     if (children.isEmpty) return false;
+    final pair =
+        !page &&
+        children.length == 2 &&
+        children.any((c) => studioProductTypes.contains(c.type));
     for (final child in children) {
+      if (pair && _wordsOnly(child)) continue;
       final live =
           _live.contains(child.type) ||
+          studioProductTypes.contains(child.type) ||
           ((child.type == StudioNodeType.row ||
                   child.type == StudioNodeType.column) &&
               child.children.isNotEmpty);
@@ -1489,15 +1511,23 @@ class StudioNodeView extends ConsumerWidget {
     return true;
   }
 
+  /// Words, an icon or a line that do nothing when pressed, and the rows and
+  /// columns of them.
+  static bool _wordsOnly(StudioNode node) =>
+      node.action == null &&
+      switch (node.type) {
+        StudioNodeType.text ||
+        StudioNodeType.icon ||
+        StudioNodeType.divider ||
+        StudioNodeType.spacer => true,
+        StudioNodeType.row || StudioNodeType.column =>
+          node.children.isNotEmpty && node.children.every(_wordsOnly),
+        _ => false,
+      };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!shows(node, ref, siblings: parent?.children)) {
-      return const SizedBox.shrink();
-    }
-    // 228 A product page element: only on a product page, with something
-    // of the product's to show.
-    if (studioProductTypes.contains(node.type) &&
-        !studioProductShows(context, ref, node)) {
+    if (!shows(node, ref, siblings: parent?.children, page: parent == null)) {
       return const SizedBox.shrink();
     }
     // 123 A text bound to what the entry hasn't (a course without a badge)

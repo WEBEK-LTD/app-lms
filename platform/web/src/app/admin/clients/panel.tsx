@@ -21,6 +21,7 @@ import { encryptionKey } from "@/lib/env";
 import { ACCOUNT_STATE_LABEL, appState, clientAccountState, type AccountState } from "@/lib/license/status";
 import { planName, planNamesOf, plansShown } from "@/lib/plans";
 import { ActivateForm, ClientDetailsForm } from "../forms";
+import { contractTick } from "@/lib/contracts/auto";
 import { countryOptions } from "@/lib/account/country";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { PaymentState } from "../payments/state";
@@ -179,6 +180,7 @@ export async function ClientPanel({ row, now, may }: { row: ClientRow; now: Date
             planNames={planNamesOf(plans)}
             family={app?.section === "studio" ? "studio" : "regular"}
             shown={plansShown(app?.section === "studio" ? "studio" : "regular", (await platformSetting(store, "plans"))?.value, license?.plan)}
+            contract={await contractTick(store, client)}
           />
         </div>
       ) : null}

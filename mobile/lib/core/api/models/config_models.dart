@@ -472,6 +472,25 @@ class OwnerContact {
       (value == null || value.trim().isEmpty) ? null : value.trim();
 }
 
+/// 320 `TrialEnded`, sent with `license_inactive` when what ended is the
+/// app's free trial, never paid for: its owner chooses a plan at [planUrl].
+class TrialEnded {
+  const TrialEnded({required this.planUrl});
+
+  /// Null when none was sent, or its page isn't one of the web's over https:
+  /// the app is then paused as with any other plan.
+  static TrialEnded? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final url = optString(asJson(json), 'plan_url')?.trim() ?? '';
+    final uri = Uri.tryParse(url);
+    return uri != null && uri.isScheme('https') && uri.host.isNotEmpty
+        ? TrialEnded(planUrl: url)
+        : null;
+  }
+
+  final String planUrl;
+}
+
 class RemoteBranding {
   const RemoteBranding({required this.primaryColor, this.logoUrl});
 

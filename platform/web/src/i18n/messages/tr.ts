@@ -27,6 +27,8 @@ export const tr: Messages = {
     docsText: "Adım adım rehberler",
     faq: "SSS",
     faqText: "Sorular ve yanıtları",
+    blog: "Blog",
+    blogText: "İşletmeniz için nasıl uygulama yapılır",
     compare: "Karşılaştır",
     compareText: "Yallapp ve diğer uygulama oluşturucular",
     communityText: "Sorun, yanıtlayın, fikirlerinizi paylaşın",
@@ -141,6 +143,7 @@ export const tr: Messages = {
     international: "Diğer ülkeler",
   },
   home: {
+    heroHeading: "İşletmeniz için kendi mobil uygulamanız",
     publishTo: "Yayın yeri",
     tryDemo: "Telefonunuzda bir demo uygulama deneyin",
     appsGroup: "Yallapp uygulamaları",
@@ -327,7 +330,7 @@ export const tr: Messages = {
     stores:
       "<b>Uygulama mağazaları:</b> Her paket Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulamasını derler; App Store için iOS uygulaması Growth ve üzeri paketlerde gelir. Her pakette uygulamanızı ve her güncellemesini Google Play ve App Store'da sizin için biz yayınlıyoruz; Galaxy Store, AppGallery ve GetApps'te rehberlerimizle kendiniz yayınlarsınız ya da anahtarlarınızı eklersiniz ve her derleme oraya kendiliğinden yüklenir.",
     fees:
-      "Google Play ve App Store kendi geliştirici hesabı ücretlerini alır; bu ücretler doğrudan Google'a ve Apple'a ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir. Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal ederek ödediğiniz tutarın tamamını geri alabilirsiniz. Ayrıntılar için <link>İade politikamıza</link> bakın.",
+      "Google Play ve App Store kendi geliştirici hesabı ücretlerini alır; bu ücretler doğrudan Google'a ve Apple'a ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir. Paketiniz için sizden alınan ilk ücretten sonraki 3 gün içinde iptal ederek ödediğiniz tutarın tamamını geri alabilirsiniz. Ayrıntılar için <link>İade politikamıza</link> bakın.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "Yallapp'in iki ürünü",
     appName: "Yallapp uygulaması",
@@ -716,7 +719,7 @@ export const tr: Messages = {
     whenTitle: "Ne kadar sürer",
     when: "Hesabınızı isteğinizden itibaren {days} gün içinde siler ve bittiğinde size e-posta göndeririz. O zamana kadar isteği panelinizden iptal edebilirsiniz. Silindikten sonra geri getirilemez.",
     plans:
-      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kartla veya PayPal ile kendiliğinden yenilenen paketler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
+      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kendiliğinden yenilenen paketler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
     courierTitle: "Yallapp Courier'daki kuryeler",
     courierIntro: "Yallapp Courier uygulamasına cep telefonu numarası veya e-postayla giriş yapan kuryeler için.",
     courierApp:
@@ -765,7 +768,7 @@ export const tr: Messages = {
     next2Title: "Uygulamanızı tasarlayıp deneyin",
     next2Text: "Türünü ve tasarımını seçin, telefonunuzda görün.",
     next3Title: "Hazır olduğunuzda paketinizi seçin",
-    next3Text: "Kartla, PayPal ile ya da WhatsApp'tan bizimle. Uygulamanızı derler, sizin adınızla yayınlarız.",
+    next3Text: "Online ya da WhatsApp'tan bizimle ödeyin. Uygulamanızı derler, sizin adınızla yayınlarız.",
     forgotTitle: "Şifrenizi sıfırlayın",
     forgotText: "Hesabınızın e-posta adresini girin; yeni bir şifre belirlemeniz için size bir bağlantı gönderelim.",
     sendLink: "Sıfırlama bağlantısı gönder",
@@ -981,19 +984,19 @@ export const tr: Messages = {
     },
   },
   meta: {
-    defaultTitle: "Yallapp: mağaza, okul ve kurye şirketleri için uygulama",
+    defaultTitle: "Yallapp: işletmeniz için mobil uygulama oluşturucu",
     defaultDescription: "Mağaza, okul, akademi, restoran, klinik, kurye ve taksi işletmeleri için markanızı taşıyan uygulama; Google Play, App Store, Galaxy Store ve AppGallery'de.",
     solutionsTitle: "Her işletme türü için uygulama çözümleri",
     solutionsDescription: "Yallapp uygulama oluşturucu: akademi, mağaza, restoran, klinik, spor salonu, emlak, haber, etkinlik ve yardım kuruluşları için markalı uygulamalar.",
     featuresTitle: "Uygulama oluşturucu özellikleri: sayfalar, ödeme, bildirim",
     featuresDescription: "Yallapp mobil uygulama oluşturucu özellikleri: markanız, sayfa düzenleyici, 80'den fazla dil, kodla giriş, bildirimler, kartla ödeme ve canlı harita.",
-    integrationsTitle: "Entegrasyonlar: WordPress, Shopify, Wix ve dahası",
+    integrationsTitle: "WordPress ve Ticimax sitenizi uygulamaya çevirin",
     integrationsDescription:
       "Tutor LMS, LearnPress, LifterLMS, MasterStudy, Sensei, Masteriyo, LearnDash, WooCommerce, Amelia, BookingPress ve LatePoint ile WordPress; Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific, SimplyBook.me; kendi API'niz; ya da web sitesi olmadan.",
     howTitle: "Nasıl çalışır: kayıttan uygulama mağazalarına",
     howDescription:
       "Web sitenizle, bir çevrimiçi platformla, kendi API'nizle ya da hiç web sitesi olmadan; kayıttan Google Play, App Store, Galaxy Store, AppGallery ve GetApps'e {count} adımda.",
-    pricingTitle: "Fiyatlar: Android ve iOS uygulama paketleri",
+    pricingTitle: "Mobil uygulama fiyatları: Android ve iOS",
     pricingDescription: "Yallapp paketleri: Starter, Growth, Pro ve Business; beş uygulama mağazasında uygulamalar, bildirimler, kartla ödeme ve sizin için yayın.",
     demoTitle: "Telefonunuzda bir demo uygulama deneyin",
     demoDescription: "Android telefonunuza örnek içerikli gerçek bir Yallapp uygulaması kurun: akademi, mağaza, kafe, klinik, spor salonu, emlak, haber, etkinlik ya da yardım.",
@@ -1008,7 +1011,7 @@ export const tr: Messages = {
     privacyTitle: "Gizlilik politikası",
     privacyDescription: "Yallapp'in hangi kişisel verileri topladığı, neden topladığı, kimlerle paylaştığı, ne kadar sakladığı ve haklarınız.",
     refundTitle: "İade politikası",
-    refundDescription: "Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edip tam iade alın. İadeler ve yenilemeler nasıl işler.",
+    refundDescription: "Paketiniz için sizden alınan ilk ücretten sonraki 3 gün içinde iptal edip tam iade alın. İadeler ve yenilemeler nasıl işler.",
     deleteAccountTitle: "Yallapp hesabınızı silme",
     deleteAccountDescription: "Yallapp hesabınızı ve uygulamalarının verilerini nasıl silersiniz, neleri sileriz, neleri ne kadar süre saklarız.",
     notFoundTitle: "Sayfa bulunamadı",

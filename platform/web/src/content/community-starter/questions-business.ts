@@ -392,20 +392,20 @@ Rehberler: [Uygulama içi satın alma: Google Play ve App Store üzerinden kursl
 WordPress 6.0 or later with PHP 7.4 or later, on https, and one of the supported plugins: Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash for courses; WooCommerce for a shop; Amelia, BookingPress or LatePoint for bookings.
 
 **1. Download it**
-Open **License & plugin** and select **Download plugin**. You get a .zip file: don't unzip it.
+Open **Plugins & themes** and select **Download** under **Yallapp plugin**. You get a .zip file: don't unzip it.
 
 **2. Install it**
 In WordPress admin, go to **Plugins › Add New Plugin › Upload Plugin**, choose the file, then select **Install Now** and **Activate**.
 
 **3. Activate your license**
-Copy your key (it looks like YALL-XXXX-XXXX-XXXX) from **License & plugin**: it is there once the app's plan is active. In WordPress admin, open **Yallapp**, paste the key and select **Activate**. The plugin shows **Active** with your plan, and the **Compatibility status** card shows the course, shop and booking plugins it found.
+Copy your key (it looks like YALL-XXXX-XXXX-XXXX) from **License & plan**: it is there once the app's plan is active. In WordPress admin, open **Yallapp**, paste the key and select **Activate**. The plugin shows **Active** with your plan, and the **Compatibility status** card shows the course, shop and booking plugins it found.
 
 **4. Connect your app**
 In **App setup › Website**, choose **My WordPress site**, enter your site's https address and select **Save & continue**. The step shows whether the plugin is connected.
 
 The plugin's settings (sign-in, purchases, video protection, the store app and more) apply in the app the next time it opens, without a new build. By default, Yallapp sends the sign-in codes on WhatsApp. The plugin updates from Yallapp while your plan is active.
 
-**Moving to a new domain?** One license works on one website at a time. Deactivate it in the plugin on the old site, or release it from **License & plugin**, then activate it on the new site.
+**Moving to a new domain?** One license works on one website at a time. Deactivate it in the plugin on the old site, or release it from **License & plan**, then activate it on the new site.
 
 Guides: [Install the WordPress plugin](/docs/wordpress-plugin) and [Activate your license](/docs/wordpress-license).`,
       ar: `تربط الإضافة موقع WordPress الخاص بك بتطبيقك وتقدّم له دوراته أو منتجاته أو حجوزاته مباشرةً. وتحصل عليها من لوحة تحكم Yallapp، لا من WordPress.org.
@@ -414,20 +414,20 @@ Guides: [Install the WordPress plugin](/docs/wordpress-plugin) and [Activate you
 WordPress 6.0 أو أحدث مع PHP 7.4 أو أحدث، عبر https، وإحدى الإضافات المدعومة: Tutor LMS أو LearnPress أو LifterLMS أو MasterStudy LMS أو Sensei LMS أو Masteriyo أو LearnDash للدورات؛ أو WooCommerce للمتجر؛ أو Amelia أو BookingPress أو LatePoint للحجوزات.
 
 **1. نزّلها**
-افتح **الترخيص والإضافة** واختر **نزّل الإضافة**. ستحصل على ملف zip: لا تفك ضغطه.
+افتح **الإضافات والثيمات** واختر **تنزيل** تحت **إضافة Yallapp**. ستحصل على ملف zip: لا تفك ضغطه.
 
 **2. ثبّتها**
 في لوحة إدارة WordPress انتقل إلى **Plugins › Add New Plugin › Upload Plugin**، واختر الملف، ثم **Install Now** و**Activate**.
 
 **3. فعّل ترخيصك**
-انسخ مفتاحك (يشبه YALL-XXXX-XXXX-XXXX) من **الترخيص والإضافة**: يظهر هناك بعد أن تصبح باقة التطبيق نشطة. وفي لوحة إدارة WordPress افتح **Yallapp** والصق المفتاح واختر **Activate**. تُظهر الإضافة **Active** مع باقتك، وتعرض بطاقة **Compatibility status** إضافات الدورات والمتجر والحجز التي وجدتها.
+انسخ مفتاحك (يشبه YALL-XXXX-XXXX-XXXX) من **الترخيص والباقة**: يظهر هناك بعد أن تصبح باقة التطبيق نشطة. وفي لوحة إدارة WordPress افتح **Yallapp** والصق المفتاح واختر **Activate**. تُظهر الإضافة **Active** مع باقتك، وتعرض بطاقة **Compatibility status** إضافات الدورات والمتجر والحجز التي وجدتها.
 
 **4. اربط تطبيقك**
 في **إعداد التطبيق › الموقع الإلكتروني** اختر **موقعي على WordPress**، وأدخل عنوان موقعك بـ https، ثم اختر **احفظ وكمّل**. وتُظهر الخطوة ما إذا كانت الإضافة متصلة.
 
 تُطبَّق إعدادات الإضافة (تسجيل الدخول، والشراء، وحماية الفيديو، وتطبيق المتجر وغيرها) في التطبيق عند فتحه في المرة التالية، دون إصدار جديد. ويرسل Yallapp رموز تسجيل الدخول على WhatsApp افتراضيًا. وتتحدّث الإضافة من Yallapp ما دامت باقتك نشطة.
 
-**تنقل موقعك إلى نطاق جديد؟** يعمل الترخيص الواحد على موقع واحد في كل مرة. ألغِ تفعيله في الإضافة على الموقع القديم، أو حرّره من **الترخيص والإضافة**، ثم فعّله على الموقع الجديد.
+**تنقل موقعك إلى نطاق جديد؟** يعمل الترخيص الواحد على موقع واحد في كل مرة. ألغِ تفعيله في الإضافة على الموقع القديم، أو حرّره من **الترخيص والباقة**، ثم فعّله على الموقع الجديد.
 
 الأدلة: [تثبيت إضافة WordPress](/docs/wordpress-plugin) و[تفعيل الترخيص](/docs/wordpress-license).`,
       tr: `Eklenti WordPress sitenizi uygulamanıza bağlar ve kurslarını, ürünlerini ya da randevularını uygulamaya canlı olarak sunar. Onu WordPress.org'dan değil, Yallapp panelinizden alırsınız.
@@ -436,20 +436,20 @@ WordPress 6.0 أو أحدث مع PHP 7.4 أو أحدث، عبر https، وإحد
 https üzerinde WordPress 6.0 veya üzeri ve PHP 7.4 veya üzeri, ayrıca desteklenen eklentilerden biri: kurslar için Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash; mağaza için WooCommerce; randevular için Amelia, BookingPress veya LatePoint.
 
 **1. İndirin**
-**Lisans ve eklenti**'yi açın ve **Eklentiyi indir**'i seçin. Bir .zip dosyası alırsınız: arşivden çıkarmayın.
+**Eklentiler ve temalar** sayfasını açın ve **Yallapp eklentisi** altında **İndirin**'i seçin. Bir .zip dosyası alırsınız: arşivden çıkarmayın.
 
 **2. Kurun**
 WordPress yönetim panelinde **Plugins › Add New Plugin › Upload Plugin** bölümüne gidin, dosyayı seçin, ardından **Install Now** ve **Activate**'i seçin.
 
 **3. Lisansınızı etkinleştirin**
-Anahtarınızı (YALL-XXXX-XXXX-XXXX gibi görünür) **Lisans ve eklenti**'den kopyalayın: uygulamanın paketi etkin olduğunda oradadır. WordPress yönetim panelinde **Yallapp**'ı açın, anahtarı yapıştırın ve **Activate**'i seçin. Eklenti paketinizle birlikte **Active** gösterir; **Compatibility status** kartı da bulduğu kurs, mağaza ve randevu eklentilerini gösterir.
+Anahtarınızı (YALL-XXXX-XXXX-XXXX gibi görünür) **Lisans ve paket**'ten kopyalayın: uygulamanın paketi etkin olduğunda oradadır. WordPress yönetim panelinde **Yallapp**'ı açın, anahtarı yapıştırın ve **Activate**'i seçin. Eklenti paketinizle birlikte **Active** gösterir; **Compatibility status** kartı da bulduğu kurs, mağaza ve randevu eklentilerini gösterir.
 
 **4. Uygulamanızı bağlayın**
 **Uygulama kurulumu › Web sitesi**'nde **WordPress sitem**'i seçin, sitenizin https adresini girin ve **Kaydet ve devam et**'i seçin. Adım, eklentinin bağlı olup olmadığını gösterir.
 
 Eklentinin ayarları (giriş, satın almalar, video koruması, mağaza uygulaması ve diğerleri) uygulama bir sonraki açılışında, yeni bir derleme olmadan uygulanır. Giriş kodlarını varsayılan olarak Yallapp WhatsApp'tan gönderir. Eklenti, paketiniz etkin olduğu sürece Yallapp'ten güncellenir.
 
-**Yeni bir alan adına mı taşınıyorsunuz?** Bir lisans aynı anda tek bir web sitesinde çalışır. Eski sitedeki eklentide devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, ardından yeni sitede etkinleştirin.
+**Yeni bir alan adına mı taşınıyorsunuz?** Bir lisans aynı anda tek bir web sitesinde çalışır. Eski sitedeki eklentide devre dışı bırakın ya da **Lisans ve paket**'ten serbest bırakın, ardından yeni sitede etkinleştirin.
 
 Rehberler: [WordPress eklentisini kurun](/docs/wordpress-plugin) ve [Lisansınızı etkinleştirin](/docs/wordpress-license).`,
     },
@@ -848,17 +848,17 @@ Rehber: [Studio Market: şablon satın almak, uygulamak ve satmak](/docs/studio-
       en: `Your account is active from the moment you sign up. Each app has its own plan and price, and is renewed on its own.
 
 **Before you pay**
-You can set up your app, design it, add its content and try it on **Preview your app**. Building it, downloading its files and having us publish it need the app's own paid plan: a **Publish it for me** request reaches our team once the app's plan is paid.
+You can set up your app, design it, add its content and try it on **Preview your app**. Building it, downloading its files and having us publish it need the app's own plan: a **Publish it for me** request reaches our team once the app's plan is paid for.
 
 **Which plans**
 - Regular apps are on the regular plans: Starter, Growth, Pro or Business.
 - Projects made in Yallapp Studio are on Studio's own plans.
 
-A Studio project can't be on a regular plan, and a regular app can't be on a Studio plan. The [pricing page](/pricing) has the current prices and what each plan includes.
+A Studio project can't be on a regular plan, and a regular app can't be on a Studio plan. The [pricing page](/pricing) has the current prices, what each plan includes and any free trial.
 
 **Pay for an app**
 1. Choose the app in the app menu at the top of your dashboard.
-2. Open **Plan** (**License & plugin** for apps on a WordPress site).
+2. Open **Plan** (**License & plan** for apps on a WordPress site).
 3. **What you pay for** shows the app's plan and what it uses. Choose a plan, enter a **Coupon code** and select **Apply** if you have one, then pay by card on the payment provider's secure page. Each receipt is under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 **Renewals and changes**
@@ -871,17 +871,17 @@ Guides: [Plans, billing and coupons](/docs/plans-and-billing) and [Several apps 
       ar: `يصبح حسابك نشطًا منذ لحظة التسجيل. ولكل تطبيق باقته وسعره، ويُجدَّد وحده.
 
 **قبل الدفع**
-يمكنك إعداد تطبيقك وتصميمه وإضافة محتواه وتجربته في **معاينة تطبيقك**. أما بناؤه وتنزيل ملفاته ونشرنا له فتحتاج إلى باقة مدفوعة خاصة بالتطبيق: إذ يصل طلب **انشره بدالي** إلى فريقنا بعد دفع باقة التطبيق.
+يمكنك إعداد تطبيقك وتصميمه وإضافة محتواه وتجربته في **معاينة تطبيقك**. أما بناؤه وتنزيل ملفاته ونشرنا له فتحتاج إلى باقة خاصة بالتطبيق: إذ يصل طلب **انشره بدالي** إلى فريقنا بعد دفع باقة التطبيق.
 
 **أي الباقات**
 - التطبيقات العادية على الباقات العادية: Starter أو Growth أو Pro أو Business.
 - المشاريع المصنوعة في Yallapp Studio على باقات Studio الخاصة.
 
-لا يمكن أن يكون مشروع Studio على باقة عادية، ولا أن يكون تطبيق عادي على باقة Studio. وتعرض [صفحة الأسعار](/pricing) الأسعار الحالية وما تتضمنه كل باقة.
+لا يمكن أن يكون مشروع Studio على باقة عادية، ولا أن يكون تطبيق عادي على باقة Studio. وتعرض [صفحة الأسعار](/pricing) الأسعار الحالية وما تتضمنه كل باقة وأي فترة تجريبية مجانية.
 
 **ادفع عن تطبيق**
 1. اختر التطبيق من قائمة التطبيقات أعلى لوحة التحكم.
-2. افتح **الباقة** (**الترخيص والإضافة** للتطبيقات المبنية على موقع WordPress).
+2. افتح **الباقة** (**الترخيص والباقة** للتطبيقات المبنية على موقع WordPress).
 3. تعرض **إنت بتدفع على إيه** باقة التطبيق وما يستخدمه منها. اختر باقة، وأدخل **كود الخصم** واختر **طبّق** إن كان لديك، ثم ادفع بالبطاقة في صفحة مزوّد الدفع الآمنة. وتجد كل إيصال ضمن **المدفوعات** في الصفحة نفسها. ويمكنك أيضًا ترتيب الدفع مع فريقنا على WhatsApp.
 
 **التجديد والتغيير**
@@ -894,17 +894,17 @@ Guides: [Plans, billing and coupons](/docs/plans-and-billing) and [Several apps 
       tr: `Hesabınız kaydolduğunuz andan itibaren etkindir. Her uygulamanın kendi paketi ve fiyatı vardır ve kendi başına yenilenir.
 
 **Ödemeden önce**
-Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi ücretli paketi gerekir: bir **Benim için yayınlayın** talebi, uygulamanın paketi ödendiğinde ekibimize ulaşır.
+Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi paketi gerekir: bir **Benim için yayınlayın** talebi, uygulamanın paketi ödendiğinde ekibimize ulaşır.
 
 **Hangi paketler**
 - Normal uygulamalar normal paketlerdedir: Starter, Growth, Pro veya Business.
 - Yallapp Studio'da yapılan projeler Studio'nun kendi paketlerindedir.
 
-Bir Studio projesi normal bir pakette, normal bir uygulama da bir Studio paketinde olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları ve her paketin neleri içerdiğini gösterir.
+Bir Studio projesi normal bir pakette, normal bir uygulama da bir Studio paketinde olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları, her paketin neleri içerdiğini ve varsa ücretsiz denemeyi gösterir.
 
 **Bir uygulama için ödeyin**
 1. Panelinizin üstündeki uygulama menüsünden uygulamayı seçin.
-2. **Paket**'i açın (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**).
+2. **Paket**'i açın (WordPress sitesindeki uygulamalar için **Lisans ve paket**).
 3. **Neye ödüyorsunuz**, uygulamanın paketini ve ondan ne kullandığını gösterir. Bir paket seçin, varsa **Kupon kodu** girip **Uygula**'yı seçin, ardından ödeme sağlayıcısının güvenli sayfasında kartla ödeyin. Her makbuz aynı sayfada **Ödemeler** altındadır. Ödemenizi WhatsApp'ta ekibimizle de ayarlayabilirsiniz.
 
 **Yenilemeler ve değişiklikler**
@@ -936,7 +936,7 @@ Rehberler: [Paketler, faturalandırma ve kuponlar](/docs/plans-and-billing) ve [
 **Invite someone**
 1. Open **Team** under **Account**. Only you, the owner, see this page.
 2. Under **Invite someone**, enter their **Name** and **Email** and choose a **Role**:
-   - **Manager**: everything except **License & plugin**, payments, the team, and changing an app's type or where its content comes from.
+   - **Manager**: everything except **License & plan**, payments, the team, and changing an app's type or where its content comes from.
    - **Staff**: only the areas you tick under **What Staff can work on**, such as **Orders & kitchen**, **Catalog & content**, **Chat** or **Analytics**. Never the app's settings.
 3. If you have several apps, choose **All apps** or **Only these apps** under **Apps**.
 4. Select **Send invitation**. We email them a link that works once, for 7 days. Links nobody has used yet are under **Invitations waiting**, with **Send again** and **Cancel**.
@@ -959,7 +959,7 @@ Guides: [Your team](/docs/team) and [Your account and support](/docs/account-and
 **ادعُ شخصًا**
 1. افتح **الفريق** ضمن **الحساب**. لا يرى هذه الصفحة إلا أنت، المالك.
 2. ضمن **ادعُ شخصًا** أدخل **الاسم** و**البريد الإلكتروني** واختر **الدور**:
-   - **مدير**: كل شيء عدا **الترخيص والإضافة** والمدفوعات والفريق وتغيير نوع التطبيق أو مصدر محتواه.
+   - **مدير**: كل شيء عدا **الترخيص والباقة** والمدفوعات والفريق وتغيير نوع التطبيق أو مصدر محتواه.
    - **موظف**: المجالات التي تحددها فقط ضمن **ما يمكن للموظف العمل عليه**، مثل **الطلبات والمطبخ** و**الكتالوج والمحتوى** و**المحادثات** و**الإحصاءات**. ولا يصل أبدًا إلى إعدادات التطبيق.
 3. إن كان لديك عدة تطبيقات فاختر **كل التطبيقات** أو **هذه التطبيقات فقط** ضمن **التطبيقات**.
 4. اختر **أرسل الدعوة**. نرسل إليه بالبريد رابطًا يعمل مرة واحدة لمدة 7 أيام. وتجد الروابط التي لم تُستخدم بعد ضمن **دعوات بانتظار القبول**، مع **أرسلها مجددًا** و**إلغاء**.
@@ -982,7 +982,7 @@ Guides: [Your team](/docs/team) and [Your account and support](/docs/account-and
 **Birini davet edin**
 1. **Hesap** altında **Ekip**'i açın. Bu sayfayı yalnızca siz, sahip olarak görürsünüz.
 2. **Birini davet edin** altında **Ad** ve **E-posta**'yı girin ve bir **Rol** seçin:
-   - **Yönetici**: **Lisans ve eklenti**, ödemeler, ekip ve bir uygulamanın türünü ya da içeriğinin nereden geldiğini değiştirmek dışında her şey.
+   - **Yönetici**: **Lisans ve paket**, ödemeler, ekip ve bir uygulamanın türünü ya da içeriğinin nereden geldiğini değiştirmek dışında her şey.
    - **Personel**: yalnızca **Personelin çalışabileceği alanlar** altında işaretlediğiniz alanlar, örneğin **Siparişler ve mutfak**, **Katalog ve içerik**, **Sohbet** ya da **Analiz**. Uygulamanın ayarlarına asla erişemez.
 3. Birden fazla uygulamanız varsa **Uygulamalar** altında **Tüm uygulamalar** ya da **Yalnızca bu uygulamalar**'ı seçin.
 4. **Davet gönder**'i seçin. Ona bir kez ve 7 gün boyunca çalışan bir bağlantı e-postayla göndeririz. Henüz kullanılmamış bağlantılar **Bekleyen davetler** altında, **Yeniden gönder** ve **İptal et** ile birlikte durur.

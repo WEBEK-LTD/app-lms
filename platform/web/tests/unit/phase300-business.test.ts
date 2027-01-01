@@ -45,7 +45,7 @@ describe("300 days, months, hours and weekdays", () => {
 
 describe("300 Sales", () => {
   it("tells a new plan, a renewal and a change apart from everything ever paid", () => {
-    const fact = (id: string, at: number, over: Partial<PaymentFact> = {}): PaymentFact => ({ id, clientId: "c", appId: "a", agencyId: null, purpose: "plan", plan: "growth", months: 1, amountCents: 100, currency: "USD", status: "paid", createdAt: days(at), paidAt: days(at), provider: "stripe", method: "card", renewalOf: null, item: null, kept: null, ...over });
+    const fact = (id: string, at: number, over: Partial<PaymentFact> = {}): PaymentFact => ({ id, clientId: "c", appId: "a", agencyId: null, purpose: "plan", plan: "growth", months: 1, amountCents: 100, currency: "USD", status: "paid", createdAt: days(at), paidAt: days(at), provider: "stripe", method: "card", renewalOf: null, item: null, trialDays: null, kept: null, ...over });
     const kinds = paymentKinds([fact("4", -1, { appId: "b" }), fact("1", -90), fact("2", -60, { renewalOf: "s" }), fact("3", -30, { plan: "pro" }), fact("5", -2, { plan: "pro" }), fact("6", -1, { purpose: "storage", plan: null }), fact("7", -1, { status: "pending", paidAt: null })]);
     expect(Object.fromEntries(kinds)).toEqual({ 1: "new", 2: "auto", 3: "change", 5: "again", 4: "new", 6: "storage" });
   });
@@ -111,7 +111,7 @@ describe("300 Clients", () => {
   it("puts every account in one state, and says who paid", async () => {
     const { reading, b } = await seeded();
     const r = clientsReport(await readClients(reading), period, NOW);
-    expect(Object.fromEntries(r.states.map((s) => [s.key, s.count]))).toEqual({ paying: 2, given: 0, ended: 0, waiting: 2, suspended: 0 });
+    expect(Object.fromEntries(r.states.map((s) => [s.key, s.count]))).toEqual({ paying: 2, given: 0, trial: 0, ended: 0, waiting: 2, suspended: 0 });
     expect(sum(r.states.map((s) => s.count))).toBe(r.total);
     expect(r.running.map((p) => [p.key, p.count, p.paid]).sort()).toEqual([["growth", 1, 1], ["starter", 1, 1]]);
     expect(r.manyApps).toEqual([{ id: b.nile.id, name: "Nile Shop", apps: 2, running: 1 }]);

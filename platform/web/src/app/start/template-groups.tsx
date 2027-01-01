@@ -48,7 +48,8 @@ export function TemplateGroups({ label, all, groups, shelves }: { label: string;
       if ((top.current?.getBoundingClientRect().top ?? 0) < 0) top.current?.scrollIntoView({ block: "start" });
     };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still && typeof document.startViewTransition === "function") document.startViewTransition(change);
+    // A screen turned or resized while it plays stops the motion, not the choice: nothing to report.
+    if (!still && typeof document.startViewTransition === "function") document.startViewTransition(change).ready.catch(() => undefined);
     else change();
     const url = new URL(window.location.href);
     if (group.id === all.id) url.searchParams.delete(SHOW);

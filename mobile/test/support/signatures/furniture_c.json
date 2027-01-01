@@ -5484,48 +5484,106 @@
            "kind": "text",
            "label": "Room width (cm)",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "عرض الغرفة (سم)"
+            },
+            "tr": {
+             "label": "Oda genişliği (cm)"
+            }
+           }
           },
           {
            "id": "f2",
            "kind": "text",
            "label": "Room length (cm)",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "طول الغرفة (سم)"
+            },
+            "tr": {
+             "label": "Oda uzunluğu (cm)"
+            }
+           }
           },
           {
            "id": "f3",
            "kind": "long_text",
            "label": "Doors and windows: where they are",
            "required": false,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "الأبواب والنوافذ: أين تقع"
+            },
+            "tr": {
+             "label": "Kapılar ve pencereler: nerede"
+            }
+           }
           },
           {
            "id": "f4",
            "kind": "long_text",
            "label": "The pieces you want to place",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "القطع التي تريد وضعها"
+            },
+            "tr": {
+             "label": "Yerleştirmek istediğiniz parçalar"
+            }
+           }
           },
           {
            "id": "f5",
            "kind": "text",
            "label": "Your name",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "اسمك"
+            },
+            "tr": {
+             "label": "Adınız"
+            }
+           }
           },
           {
            "id": "f6",
            "kind": "phone",
            "label": "Your phone",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "رقم هاتفك"
+            },
+            "tr": {
+             "label": "Telefonunuz"
+            }
+           }
           }
          ],
          "submit_label": "Send my room",
          "success_text": "Thank you. We will send you the plan soon.",
          "send_to": "email",
-         "request": "custom_order"
+         "request": "custom_order",
+         "translations": {
+          "ar": {
+           "submit_label": "أرسل غرفتي",
+           "success_text": "شكرًا لك. سنرسل لك المخطط قريبًا."
+          },
+          "tr": {
+           "submit_label": "Odamı gönder",
+           "success_text": "Teşekkürler. Planı yakında göndereceğiz."
+          }
+         }
         },
         "color": "#111111",
         "dark_color": "#F1F1EE",

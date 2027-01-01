@@ -10,7 +10,6 @@ import { dashboardMessages } from "@/i18n/dashboard";
 import { aboutCents, currencyChoices, firstCurrency, formatVisitorAmount, visitorAmount, type VisitorRate } from "@/lib/billing/visitor-currency";
 import { getStore } from "@/lib/data";
 import { ISO_CURRENCIES } from "@/lib/money/currencies";
-import { browserRegion, currencyForRegion } from "@/lib/money/regions";
 import { plansWith } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { PRICED_PAGES } from "@/lib/geo-vary";
@@ -21,26 +20,11 @@ const sp = (text: string) => text.replace(/\u00a0/g, " ");
 const eur = (perDollar = 0.92): VisitorRate => ({ currency: "EUR", perDollar, date: "2026-12-21" });
 
 describe("291.2 the visitor's first currency", () => {
-  it("is the browser region's", () => {
-    expect(browserRegion(["de-DE", "en"])).toBe("DE");
-    expect(browserRegion(["ar_EG"])).toBe("EG");
-    expect(browserRegion(["en", "es-419"])).toBeNull();
-    expect(browserRegion(null)).toBeNull();
-    expect(currencyForRegion("DE")).toBe("EUR");
-    expect(currencyForRegion("bg")).toBe("EUR");
-    expect(currencyForRegion("EG")).toBe("EGP");
-    expect(currencyForRegion("TR")).toBe("TRY");
-    expect(currencyForRegion("SA")).toBe("SAR");
-    expect(currencyForRegion("EC")).toBe("USD");
-    expect(currencyForRegion(null)).toBe("USD");
-  });
-
-  it("is the one remembered when it's a currency, else the region's, else dollars", () => {
-    expect(firstCurrency("gbp", ["de-DE"])).toBe("GBP");
-    expect(firstCurrency("XAU", ["de-DE"])).toBe("EUR");
-    expect(firstCurrency(null, ["ar-EG"])).toBe("EGP");
-    expect(firstCurrency(null, ["en"])).toBe("USD");
-    expect(firstCurrency(undefined, [])).toBe("USD");
+  it("325 is dollars wherever they are, until they choose another one, which is remembered", () => {
+    expect(firstCurrency("gbp")).toBe("GBP");
+    expect(firstCurrency("XAU")).toBe("USD");
+    expect(firstCurrency(null)).toBe("USD");
+    expect(firstCurrency(undefined)).toBe("USD");
   });
 
   it("can be any currency, dollars first, then the usual ones, then the rest A-Z", () => {
@@ -113,7 +97,7 @@ describe("291.2 the pages render dollars, one copy for everyone", () => {
     expect(withPrice("No price here", "x")).toBe("No price here");
   });
 
-  it("has the currency select under the plans, on dollars until the browser reads the visitor's, with the line in each language", () => {
+  it("has the currency select under the plans, on dollars until the visitor chooses, with the line in each language", () => {
     for (const lang of ["en", "ar", "tr"] as const) {
       const m = messagesFor(lang).plans;
       const html = renderToStaticMarkup(createElement(CurrencyNote, { lang }));

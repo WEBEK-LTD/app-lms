@@ -7,6 +7,7 @@ import { effectivePlans } from "@/lib/entitlements";
 import { currentOccasion, studioBusinessPlan } from "@/lib/occasions";
 import { occasionsOf } from "@/lib/occasions/store";
 import { getPlans, yallappBilling } from "@/lib/settings/platform";
+import { siteTexts } from "@/lib/studio-only";
 import { planOffered, type Plan, type PlanInfo, type PriceView } from "@/lib/plans";
 import { localePath } from "@/i18n/paths";
 import type { Lang } from "@/i18n/config";
@@ -63,7 +64,8 @@ export async function newYearLink(lang: Lang, now: Date = new Date()): Promise<{
 export async function newYearOgText(lang: Lang, now: Date = new Date()): Promise<{ eyebrow: string; title: string; text: string }> {
   const { occasion, plan, planName } = await newYearOccasion(now);
   const on = occasionView(occasion, now).on;
-  const t = newYearCopyFor(lang, await newYearShown(occasion, plan, on)).og;
+  const { say } = await siteTexts(lang);
+  const t = say(newYearCopyFor(lang, await newYearShown(occasion, plan, on)).og);
   const values = newYearValues(lang, occasion, planName);
   const fill = (text: string) => formatMessage(lang, text, values);
   return { eyebrow: fill(t.eyebrow), title: fill(on ? t.title : t.titleOver), text: fill(on ? t.text : t.textOver) };

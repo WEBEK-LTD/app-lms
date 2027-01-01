@@ -769,15 +769,13 @@
               "bottom_start": 22,
               "bottom_end": 22
              },
-             "background": "#161C27",
-             "dark_background": "#10141C",
              "surface": {
               "glass": 16,
               "tint": 0.62
              },
              "place": {
               "x": 0,
-              "y": 72
+              "y": 100
              },
              "children": [
               {

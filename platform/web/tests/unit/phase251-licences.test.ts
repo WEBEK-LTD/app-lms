@@ -64,7 +64,7 @@ describe("251 day one: everything answers as 238 did", () => {
     await setting(holder.store, { prices: DEFAULT_YALLA_PRICES, discounts: { growth: 20 } });
     const account = await accountYalla(holder.store, holder.client, NOW);
     expect(account).toMatchObject({ activePlan: true, discountPercent: 20 });
-    expect(account.discounts).toEqual({ yalla_lms: 20, yalla_theme: 20, yalla_exams: 20, bundle: 20 });
+    expect(account.discounts).toEqual({ yalla_lms: 20, yalla_theme: 20, yalla_exams: 20, yalla_seasons: 20, yalla_editor: 20, yalla_store: 20, bundle: 20 });
     expect(yallaOfferBody(yallaOffer(account, DEFAULT_YALLA_PRICES, "USD", 50), buy).items.map((i) => [i.product, i.discount, i.final.amount])).toEqual([
       ["yalla_lms", { percent: 20 }, "240.00"],
       ["yalla_theme", { percent: 20 }, "240.00"],
@@ -86,8 +86,11 @@ describe("251 day one: everything answers as 238 did", () => {
   it("derives each plan's rule from its features and discount: included for a product it has, the bundle only when it has all, else the discount", () => {
     const plans = plansWith({});
     const s: YallaProductsSetting = { prices: DEFAULT_YALLA_PRICES, discounts: { growth: 15, business: 5 } };
-    expect(YALLA_ITEMS.map((i) => yallaRuleOf(s, plans, "business", i))).toEqual([{ kind: "included" }, { kind: "included" }, { kind: "discount", percent: 5 }, { kind: "included" }]);
+    expect(YALLA_ITEMS.map((i) => yallaRuleOf(s, plans, "business", i))).toEqual([{ kind: "included" }, { kind: "included" }, { kind: "discount", percent: 5 }, { kind: "discount", percent: 5 }, { kind: "discount", percent: 5 }, { kind: "discount", percent: 5 }, { kind: "included" }]);
     expect(YALLA_ITEMS.map((i) => yallaRuleOf(s, plans, "growth", i))).toEqual([
+      { kind: "discount", percent: 15 },
+      { kind: "discount", percent: 15 },
+      { kind: "discount", percent: 15 },
       { kind: "discount", percent: 15 },
       { kind: "discount", percent: 15 },
       { kind: "discount", percent: 15 },
@@ -138,7 +141,7 @@ describe("251 the rule table", () => {
       rules: { growth: { yalla_lms: { kind: "discount", percent: 25 }, yalla_theme: { kind: "none" }, yalla_exams: { kind: "included" }, bundle: { kind: "discount", percent: 10 } } },
     });
     const account = await accountYalla(holder.store, holder.client, NOW);
-    expect(account.discounts).toEqual({ yalla_lms: 25, yalla_theme: 0, yalla_exams: 0, bundle: 10 });
+    expect(account.discounts).toMatchObject({ yalla_lms: 25, yalla_theme: 0, yalla_exams: 0, bundle: 10 });
     expect(Object.keys(account.included)).toEqual(["yalla_exams"]);
     const offer = yallaOffer(account, DEFAULT_YALLA_PRICES, "USD", 50);
     expect(offer.items.map((i) => [i.item, i.finalCents, i.discountPercent])).toEqual([

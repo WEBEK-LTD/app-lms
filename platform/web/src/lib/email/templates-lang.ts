@@ -43,6 +43,10 @@ export type ClientEmailKey = Extract<
   | "renewal_failed"
   | "renewal_soon"
   | "subscription_cancelled"
+  // 320
+  | "trial_started"
+  | "trial_ending"
+  | "trial_unpaid"
   | "yalla_bought"
   | "yalla_ends_soon"
   | "chat_expiring"
@@ -94,7 +98,7 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       "مرحبًا {{name}}،\n\nحسابك في Yallapp مفعّل.\n\nالتطبيق: {{app_name}}\nالخطة: {{plan}}\nمفعّل حتى: {{active_until}}\nمفتاح الترخيص: {{license_key}}\n\n{{payment_line}}" +
       "الخطوات التالية:\n1. ثبّت إضافة Yallapp على موقع WordPress الخاص بك والصق مفتاح الترخيص.\n" +
       "2. أعدّ تطبيقك من لوحة التحكم: {{dashboard_url}}\n\n" +
-      "تجد مفتاح الترخيص دائمًا في صفحة «الترخيص والإضافة»." +
+      "تجد مفتاح الترخيص دائمًا في صفحة «الترخيص والباقة»." +
       SIGNATURE_AR,
   },
   app_activated: {
@@ -227,9 +231,31 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       "إن غيّرت رأيك: {{plan_url}}" +
       SIGNATURE_AR,
   },
+  trial_started: {
+    subject: "{{app_name}}: بدأت الفترة التجريبية المجانية",
+    body:
+      "مرحبًا {{name}}،\n\nباقة {{plan}} لتطبيق {{app_name}} مفعّلة الآن مجانًا حتى {{end_date}}، ولم يُخصم أي مبلغ اليوم.\n\n" +
+      "في {{end_date}} سيُخصم {{amount}} مقابل {{period}} عبر Stripe وتستمر الباقة. وحتى لا تدفع شيئًا، ألغِ الاشتراك قبل ذلك اليوم: {{plan_url}}\n\nوعند انتهاء الفترة التجريبية يتوقف التطبيق حتى تُدفع الباقة.\n\n" +
+      "{{hold_line}}{{key_line}}أعدّ تطبيقك وابنِه من لوحة التحكم: {{dashboard_url}}" +
+      SIGNATURE_AR,
+  },
+  trial_ending: {
+    subject: "{{app_name}}: تنتهي الفترة التجريبية في {{end_date}}",
+    body:
+      "مرحبًا {{name}}،\n\nتنتهي الفترة التجريبية المجانية لباقة {{plan}} لتطبيق {{app_name}} في {{end_date}}، وسيُخصم في ذلك اليوم {{amount}} مقابل {{period}} عبر Stripe وتستمر الباقة. لا يلزمك فعل شيء للإبقاء عليها.\n\n" +
+      "للإلغاء دون دفع أي مبلغ، أو لتغيير البطاقة، قبل ذلك اليوم: {{plan_url}}\n\nوعند انتهاء الفترة التجريبية يتوقف التطبيق حتى تُدفع الباقة." +
+      SIGNATURE_AR,
+  },
+  trial_unpaid: {
+    subject: "توقف {{app_name}}: لم تتم عملية الدفع",
+    body:
+      "مرحبًا {{name}}،\n\nانتهت الفترة التجريبية المجانية لتطبيق {{app_name}}، وتعذّر علينا تحصيل مبلغ {{amount}} مقابل {{item}}. ربما انتهت صلاحية بطاقتك أو رُفضت. وقد توقف التطبيق حتى تُدفع الباقة.\n\n" +
+      "ادفع الآن، بهذه البطاقة أو بغيرها، ليعود التطبيق فورًا:\n{{pay_url}}\n\nوسنحاول تحصيل المبلغ من البطاقة مرة أخرى خلال الأيام القادمة. باقتك: {{plan_url}}" +
+      SIGNATURE_AR,
+  },
   addon_ends_soon: {
     subject: "{{app_name}}: ينتهي {{addon}} في {{end_date}}",
-    body: "مرحبًا {{name}}،\n\nينتهي {{addon}} الخاص بتطبيق {{app_name}} في {{end_date}}. للإبقاء عليه، جدّده من صفحة الإضافات:\n{{addons_url}}" + SIGNATURE_AR,
+    body: "مرحبًا {{name}}،\n\nينتهي {{addon}} الخاص بتطبيق {{app_name}} في {{end_date}}. للإبقاء عليه، جدّده من صفحة «زوّد باقتك»:\n{{addons_url}}" + SIGNATURE_AR,
   },
   storage_pack_added: {
     subject: "{{app_name}}: أُضيفت مساحة تخزين {{pack}}",
@@ -444,7 +470,7 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       "Merhaba {{name}},\n\nYallapp hesabınız etkin.\n\nUygulama: {{app_name}}\nPlan: {{plan}}\nBitiş tarihi: {{active_until}}\nLisans anahtarı: {{license_key}}\n\n{{payment_line}}" +
       "Sonraki adımlar:\n1. Yallapp eklentisini WordPress sitenize kurun ve lisans anahtarınızı yapıştırın.\n" +
       "2. Uygulamanızı panelinizden ayarlayın: {{dashboard_url}}\n\n" +
-      "Lisans anahtarınızı her zaman Lisans ve eklenti sayfasında bulabilirsiniz." +
+      "Lisans anahtarınızı her zaman Lisans ve paket sayfasında bulabilirsiniz." +
       SIGNATURE_TR,
   },
   app_activated: {
@@ -577,9 +603,31 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       "Fikrinizi değiştirirseniz: {{plan_url}}" +
       SIGNATURE_TR,
   },
+  trial_started: {
+    subject: "{{app_name}}: ücretsiz deneme süreniz başladı",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{plan}} paketi açık ve {{end_date}} tarihine kadar ücretsiz. Bugün hiçbir ücret alınmadı.\n\n" +
+      "{{end_date}} tarihinde Stripe üzerinden {{period}} için {{amount}} tahsil edilecek ve paket devam edecek. Hiçbir ücret ödememek için o günden önce iptal edin: {{plan_url}}\n\nÜcretsiz deneme bittiğinde, paket ödenene kadar uygulama durur.\n\n" +
+      "{{hold_line}}{{key_line}}Uygulamanızı kontrol panelinizde hazırlayıp derleyin: {{dashboard_url}}" +
+      SIGNATURE_TR,
+  },
+  trial_ending: {
+    subject: "{{app_name}}: ücretsiz deneme süreniz {{end_date}} tarihinde bitiyor",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{plan}} paketinin ücretsiz deneme süresi {{end_date}} tarihinde bitiyor. O gün Stripe üzerinden {{period}} için {{amount}} tahsil edilecek ve paket devam edecek. Devam etmesi için bir şey yapmanıza gerek yok.\n\n" +
+      "Hiçbir ücret ödemeden iptal etmek ya da kartı değiştirmek için, o günden önce: {{plan_url}}\n\nÜcretsiz deneme bittiğinde, paket ödenene kadar uygulama durur." +
+      SIGNATURE_TR,
+  },
+  trial_unpaid: {
+    subject: "{{app_name}} durdu: ödeme gerçekleşmedi",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının ücretsiz denemesi bitti ve {{item}} için {{amount}} tutarındaki ödemeyi alamadık. Kartınızın süresi dolmuş ya da kartınız reddedilmiş olabilir. Paket ödenene kadar uygulama durdu.\n\n" +
+      "Bu kartla ya da başka bir kartla şimdi ödeyin, uygulama hemen geri gelsin:\n{{pay_url}}\n\nÖnümüzdeki günlerde kartı yeniden de deneyeceğiz. Paketiniz: {{plan_url}}" +
+      SIGNATURE_TR,
+  },
   addon_ends_soon: {
     subject: "{{app_name}}: {{addon}} {{end_date}} tarihinde bitiyor",
-    body: "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{addon}} eklentisi {{end_date}} tarihinde bitiyor. Devam etmesi için Eklentiler sayfanızdan yenileyin:\n{{addons_url}}" + SIGNATURE_TR,
+    body: "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{addon}} eklentisi {{end_date}} tarihinde bitiyor. Devam etmesi için Paket ekleri sayfanızdan yenileyin:\n{{addons_url}}" + SIGNATURE_TR,
   },
   storage_pack_added: {
     subject: "{{app_name}}: {{pack}} depolama alanı eklendi",

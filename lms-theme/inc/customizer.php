@@ -153,6 +153,7 @@ function yalla_theme_customize( $wp ) {
 				'academy'       => __( 'Academy: light editorial, dark rounded panels', 'yalla' ),
 				'noir'          => __( 'Noir: cinematic, full-bleed and dark-first', 'yalla' ),
 				'yalla-academy' => __( 'Yalla Academy: navy and red, rounded panels, with its own header, pages, shop and checkout (settings under Yalla Academy)', 'yalla' ),
+				'fluent'        => __( 'Fluent: white and cobalt blue, for language schools, with its own front page, placement test and levels (settings under Fluent)', 'yalla' ),
 			),
 		)
 	);

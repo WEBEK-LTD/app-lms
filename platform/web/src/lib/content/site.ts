@@ -100,6 +100,7 @@ function legalPage(page: LegalDefault): ContentPage {
 }
 
 /** 20 The editable header of each solution page, by kind (lib/app/kinds.ts); its key, title and address come from the kind. */
+/** 322 A page that sells: its heading says what people search for, and its slogan opens the line under it. */
 const SOLUTION_HEADERS: Record<string, { eyebrow: string; title: string; intro: string }> = {
   // SEO: Studio's kinds of business.
   food: {
@@ -116,15 +117,15 @@ const SOLUTION_HEADERS: Record<string, { eyebrow: string; title: string; intro: 
   },
   rides: {
     eyebrow: "Ride hailing and taxi apps",
-    title: "Your rides and taxis, on your riders' map",
+    title: "A white-label taxi app for your riders and drivers",
     intro:
-      "Riders ask for a ride on the map and follow the driver live; your drivers take rides in their own app, all managed in Yallapp Studio.",
+      "Your rides and taxis, on your riders' map: riders ask for a ride and follow the driver live, and your drivers take rides in their own app, all managed in Yallapp Studio.",
   },
   school: {
     eyebrow: "School apps",
-    title: "Your school's day, in every family's pocket",
+    title: "A school app for parents, students and staff",
     intro:
-      "Students and parents in your school's app, teachers and staff in its staff app: the timetable, homework, check-in at the gate, the bus, the library and the parents' area, all managed in Yallapp Studio.",
+      "Your school's day, in every family's pocket: students and parents in your school's app, teachers and staff in its staff app, with the timetable, homework, check-in at the gate, the bus, the library and the parents' area, all managed in Yallapp Studio.",
   },
   university: {
     eyebrow: "University apps",
@@ -153,27 +154,27 @@ const SOLUTION_HEADERS: Record<string, { eyebrow: string; title: string; intro: 
   // SEO: Studio's delivery companies.
   delivery: {
     eyebrow: "Delivery apps",
-    title: "Your delivery company, in your customers' pockets",
+    title: "A delivery app for your courier company",
     intro:
-      "Customers send parcels and follow them live on the map; your couriers take jobs and collect cash in Yallapp Courier or an app under your name, all run from Yallapp Studio.",
+      "Your delivery company, in your customers' pockets: customers send parcels and follow them live on the map, and your couriers take jobs and collect cash in Yallapp Courier or an app under your name, all run from Yallapp Studio.",
   },
   academy: {
     eyebrow: "Academy apps",
-    title: "Your academy, in your students' pockets",
+    title: "A mobile app for your academy and online courses",
     intro:
-      "Courses, protected lessons, quizzes and progress in your own app, from your WordPress LMS, Teachable, Thinkific, your own API, or courses you add in the dashboard.",
+      "Your academy, in your students' pockets: courses, protected lessons, quizzes and progress in your own app, from your WordPress LMS, Teachable, Thinkific, your own API, or courses you add in the dashboard.",
   },
   store: {
     eyebrow: "Store apps",
-    title: "Your shop, one tap away",
+    title: "Turn your online store into a mobile app",
     intro:
-      "Products, a cart and your own checkout in a branded app, from WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, your own API, or products you add in the dashboard with card payments.",
+      "Your shop, one tap away: products, a cart and your own checkout in a branded mobile app, from WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, your own API, or products you add in the dashboard with card payments.",
   },
   restaurant: {
     eyebrow: "Restaurant & café apps",
-    title: "Your menu, ordered from your customers' phones",
+    title: "Your own restaurant ordering app",
     intro:
-      "Dishes with their options, pickup or delivery, now or for later, card payments and a kitchen screen that tells customers where their order is, in an app with your restaurant's name.",
+      "Your menu, ordered from your customers' phones: dishes with their options, pickup or delivery, now or for later, card payments and a kitchen screen that tells customers where their order is, in a branded app with your restaurant's name.",
   },
   bookings: {
     eyebrow: "Bookings apps",
@@ -326,9 +327,9 @@ export const CONTENT_PAGES: ContentPage[] = [
   }),
   headerPage("integrations", "Integrations", "/integrations", {
     eyebrow: "Integrations",
-    title: "Your content, from wherever it lives",
+    title: "Turn your WordPress, Shopify or Wix site into an app",
     intro:
-      `WordPress with ${INTEGRATION_COUNTS.plugins} supported plugins, ${INTEGRATION_COUNTS.platforms} online platforms, RSS feeds, your own API, or no website at all. Your content stays where it is, and your app reads it live.`,
+      `Your content, from wherever it lives: WordPress with ${INTEGRATION_COUNTS.plugins} supported plugins, ${INTEGRATION_COUNTS.platforms} online platforms, RSS feeds, your own API, or no website at all. Your content stays where it is, and your app reads it live.`,
   }),
   headerPage("how-it-works", "How it works", "/how-it-works", {
     eyebrow: "How it works",
@@ -337,7 +338,7 @@ export const CONTENT_PAGES: ContentPage[] = [
   }),
   headerPage("pricing", "Pricing", "/pricing", {
     eyebrow: "Pricing",
-    title: "A plan for every app",
+    title: "What your mobile app costs, plan by plan",
     intro: "Start with Android, grow into iOS, and we publish your app for you on every plan. Each app has its own plan. Pay by card in your dashboard, or arrange it with our team on WhatsApp.",
   }),
   {
@@ -346,7 +347,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     title: "FAQ",
     path: "/faq",
     revalidate: { path: "/faq" },
-    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: `${FAQ_HINT} ${CONTACT_HINT}` }],
+    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: `${FAQ_HINT} ${CONTACT_HINT} The free trial's question comes after “How do I pay?” on its own, while Admin › Plans gives one; and the built-in answers name PayPal only while plans can be paid with it (Admin › Settings).` }],
     defaults: {
       eyebrow: "FAQ",
       title: "Questions, answered",

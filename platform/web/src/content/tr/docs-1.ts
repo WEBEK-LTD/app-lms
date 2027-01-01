@@ -56,7 +56,7 @@ Beklenecek bir şey yok: **Hesap oluştur**'un hemen ardından **İşletmeniz ne
 
 ## Her uygulama için bir paket seçin
 
-Her uygulamanın kendi paketi vardır; derlenmesi ve çalışması için gerekir. Uygulamanın **Paket** sayfasında kartla ödeyin (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**) ya da ekibimizle ayarlamak için WhatsApp'tan bize yazın. Bkz. [Paketler, faturalandırma ve kuponlar](/docs/plans-and-billing).
+Her uygulamanın kendi paketi vardır; derlenmesi ve çalışması için gerekir. Uygulamanın **Paket** sayfasında kartla ödeyin (WordPress sitesindeki uygulamalar için **Lisans ve paket**) ya da ekibimizle ayarlamak için WhatsApp'tan bize yazın. Bkz. [Paketler, faturalandırma ve kuponlar](/docs/plans-and-billing).
 
 ## Panelinize giriş yapın
 
@@ -159,7 +159,7 @@ Web sitesi adımını yeniden açıp başka bir kaynak seçin. Bir sonraki derle
 `,
   },
   "wordpress-plugin": {
-    title: "WordPress eklentisini kurun",
+    title: "WordPress eklentisini kurun ve sitenizi uygulamanıza bağlayın",
     description: "WordPress web sitenizi uygulamanıza bağlayan Yallapp eklentisini kurun ve ayarlarını seçin.",
     body: `Yallapp eklentisi WordPress web sitenizi uygulamanıza bağlar. Kurs, mağaza veya randevu eklentinizi bulur ve içeriğini uygulamanıza canlı olarak sunar. Onu bir kez kurarsınız ve diğer eklentiler gibi güncellenir.
 
@@ -168,11 +168,11 @@ Web sitesi adımını yeniden açıp başka bir kaynak seçin. Bir sonraki derle
 - https üzerinde WordPress 6.0 veya üzeri ve PHP 7.4 veya üzeri
 - Desteklenen eklentilerden biri: kurslar için Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash; mağaza için WooCommerce; randevular için Amelia, BookingPress veya LatePoint
 - Giriş için hiçbir şey: tek kullanımlık kodları WhatsApp'tan biz göndeririz. Digits isteğe bağlıdır (aşağıdaki [Giriş kodları](#sign-in-codes) bölümüne bakın)
-- [Lisans ve eklenti](/dashboard/license) sayfasına erişimi olan etkin bir Yallapp hesabı
+- [Lisans ve paket](/dashboard/license) sayfasına erişimi olan etkin bir Yallapp hesabı
 
 ## Eklentiyi indirin
 
-Panelinizde **Lisans ve eklenti**'yi açın ve **Eklentiyi indir**'i seçin. Bir .zip dosyası alırsınız. Arşivden çıkarmayın.
+Panelinizde **Eklentiler ve temalar** sayfasını açın ve **Yallapp eklentisi** altında **İndirin**'i seçin. Bir .zip dosyası alırsınız. Arşivden çıkarmayın.
 
 ## WordPress'e yükleyin
 
@@ -255,7 +255,7 @@ Müşteriler sipariş güncellemelerini uygulamanın ayarlarından kapatabilir. 
 
 ## Lisans anahtarınızı kopyalayın
 
-Panelinizde [Lisans ve eklenti](/dashboard/license) sayfasını açın ve anahtarınızı kopyalayın. Şöyle görünür: **YALL-XXXX-XXXX-XXXX**. Uygulamanızın paketi başladığında size e-postayla da göndermiştik.
+Panelinizde [Lisans ve paket](/dashboard/license) sayfasını açın ve anahtarınızı kopyalayın. Şöyle görünür: **YALL-XXXX-XXXX-XXXX**. Uygulamanızın paketi başladığında size e-postayla da göndermiştik.
 
 ## Eklentiye yapıştırın
 
@@ -265,7 +265,7 @@ WordPress yönetim panelinde **Yallapp**'i açın, anahtarı lisans alanına yap
 
 Eklenti paketiniz ve yenileme tarihinizle birlikte **Active** gösterir; paneliniz de bağlı web sitesini gösterir. Eklenti lisansı 12 saatte bir kontrol eder; web sitenize ulaşılabildiğinde, panelinizdeki bir değişiklikten (uygulama türünüz, insanların nasıl giriş yaptığı, paketiniz veya yayınlanmış sayfalarınız) sonraki bir dakika içinde de kontrol eder. Bir süre bize ulaşamazsa uygulamanız 72 saat çalışmaya devam eder.
 
-> Yeni bir alan adına mı taşınıyorsunuz? Eski sitedeki eklentide lisansı devre dışı bırakın ya da panelinizdeki **Lisans ve eklenti** sayfasından serbest bırakın. Ardından yeni sitede etkinleştirin. Aynı alan adının farklı bir klasöründeki web sitesi ayrı bir site sayılır.
+> Yeni bir alan adına mı taşınıyorsunuz? Eski sitedeki eklentide lisansı devre dışı bırakın ya da panelinizdeki **Lisans ve paket** sayfasından serbest bırakın. Ardından yeni sitede etkinleştirin. Aynı alan adının farklı bir klasöründeki web sitesi ayrı bir site sayılır.
 `,
   },
 };

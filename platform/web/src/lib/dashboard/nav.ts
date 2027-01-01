@@ -11,6 +11,9 @@ import type { TeamPermission } from "../team/permissions";
  * The dashboard's menu for the current app and person: the sidebar shows it
  * (app/dashboard/layout.tsx), 315 and Yallapp Business lists its pages
  * (lib/in-app/pages.ts). The caller leaves out what the person may not open.
+ * 323 An account that makes Studio projects only (`studioOnly`) has no
+ * regular app these pages are about: Studio, a new project and the account's
+ * own pages.
  */
 export function dashboardNav({
   app,
@@ -19,6 +22,7 @@ export function dashboardNav({
   siteOrders,
   problems,
   supportUrl,
+  studioOnly = false,
 }: {
   app: App | null;
   text: Pick<DashboardText, "t" | "k">;
@@ -28,6 +32,7 @@ export function dashboardNav({
   /** 93.3 How many problems the app has, for whoever may fix them. */
   problems: number;
   supportUrl: string;
+  studioOnly?: boolean;
 }): DashboardNavGroup[] {
   // Only what the current app uses: its content pages, and the app users pages on the hosted API (21 in the kind's words).
   const nav = app ? contentNavOf(app) : null;
@@ -35,7 +40,7 @@ export function dashboardNav({
   const content = nav && siteOrders ? { ...nav, items: [...nav.items, { href: "/dashboard/orders", label: t("orders.title"), icon: "receipt_long" as const }] } : nav;
   // 134 A store's Payments: how its customers pay, and the owner's gateway.
   const storePayments = app?.appType === "store" && can("settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
-  return [
+  const appGroups: DashboardNavGroup[] = [
     {
       items: [
         {
@@ -110,13 +115,22 @@ export function dashboardNav({
         { href: "/dashboard/stability", label: t("nav.stability"), icon: "monitoring" },
       ],
     },
+  ];
+  const studioGroup: DashboardNavGroup = {
+    items: [
+      { href: "/studio", label: t("studio.title"), icon: "draw" },
+      ...(can("apps") ? [{ href: "/start?new=1", label: t("studio.newProject"), icon: "add" as const }] : []),
+    ],
+  };
+  return [
+    ...(studioOnly ? [studioGroup] : appGroups),
     {
       label: t("nav.account"),
       items: [
         { href: "/dashboard/license", label: k(licensePageName(app)), icon: "workspace_premium" },
         // 133 Services, more of a limit, a feature, on top of the plan.
         { href: "/dashboard/addons", label: t("addons.title"), icon: "widgets" },
-        // 238, 251 "Downloads and codes": Yalla LMS, Yalla Exams and the theme, their downloads and codes.
+        // 238, 251 "Plugins & themes": Yalla LMS, Yalla Exams and the theme, their downloads and codes.
         { href: "/dashboard/yalla", label: t("yalla.title"), icon: "download" },
         // 252 Contracts with Yallapp: read, sign and download.
         { href: "/dashboard/contracts", label: t("contracts.nav"), icon: "signature" },

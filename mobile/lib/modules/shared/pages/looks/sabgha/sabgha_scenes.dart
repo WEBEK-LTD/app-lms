@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../../core/theme/app_theme.dart' show overlayStyleOn;
 import '../dye_bath.dart';
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import '../look_tones.dart';
@@ -97,7 +98,8 @@ class _Edge extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontFamily: a.face,
+                fontFamily: a.face.family,
+                fontFamilyFallback: a.face.fallback,
                 fontSize: 21,
                 height: 1.35,
                 fontWeight: FontWeight.w700,
@@ -138,7 +140,8 @@ class _Edge extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: a.textFace,
+                            fontFamily: a.textFace.family,
+                            fontFamilyFallback: a.textFace.fallback,
                             fontSize: 16.5,
                             fontWeight: FontWeight.w600,
                             color: tones.off,
@@ -149,7 +152,8 @@ class _Edge extends StatelessWidget {
                       Text(
                         p.price,
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w700,
                           color: tones.off,
@@ -177,7 +181,7 @@ class _Link extends StatelessWidget {
 
   final String label;
   final Color color;
-  final String face;
+  final LookFace face;
   final VoidCallback? onTap;
 
   @override
@@ -197,7 +201,8 @@ class _Link extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: face,
+                  fontFamily: face.family,
+                  fontFamilyFallback: face.fallback,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: color,
@@ -230,7 +235,7 @@ class LookSizes extends StatelessWidget {
   final ValueChanged<String>? onChoose;
   final Color color;
   final Color onColor;
-  final String face;
+  final LookFace face;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -265,7 +270,8 @@ class LookSizes extends StatelessWidget {
                         s.name,
                         maxLines: 1,
                         style: TextStyle(
-                          fontFamily: face,
+                          fontFamily: face.family,
+                          fontFamilyFallback: face.fallback,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w600,
                           color: (s.key == chosen ? onColor : color).withValues(
@@ -361,7 +367,8 @@ class _Strips extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: a.face,
+                      fontFamily: a.face.family,
+                      fontFamilyFallback: a.face.fallback,
                       fontSize: 30,
                       height: 1.35,
                       fontWeight: FontWeight.w700,
@@ -373,7 +380,8 @@ class _Strips extends StatelessWidget {
                       Text(
                         item.price ?? '',
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: t.word,
@@ -384,7 +392,8 @@ class _Strips extends StatelessWidget {
                         Text(
                           item.wasPrice!,
                           style: TextStyle(
-                            fontFamily: a.textFace,
+                            fontFamily: a.textFace.family,
+                            fontFamilyFallback: a.textFace.fallback,
                             fontSize: 14,
                             color: t.word.withValues(alpha: .75),
                             decoration: TextDecoration.lineThrough,
@@ -478,7 +487,8 @@ class _Wells extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: a.face,
+                  fontFamily: a.face.family,
+                  fontFamilyFallback: a.face.fallback,
                   fontSize: 21,
                   fontWeight: FontWeight.w700,
                   height: 1.35,

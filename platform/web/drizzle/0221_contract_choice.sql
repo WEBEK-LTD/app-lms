@@ -1,0 +1,1 @@
+ALTER TABLE `clients` ADD `contract_choice` varchar(12);

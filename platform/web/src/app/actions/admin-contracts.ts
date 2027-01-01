@@ -9,12 +9,14 @@ import { sendTemplate } from "@/lib/email/send";
 import { appUrl, signingSecret } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
-import { cancelContract, changeContract, CONTRACT_REFUSALS, createContract, ensureDefaultTemplates, readFields, resendContract, sendContract, yallappParty, type ContractDeps } from "@/lib/contracts/service";
+import { cancelContract, changeContract, CONTRACT_REFUSALS, createContract, ensureDefaultTemplates, partyReady, readFields, resendContract, sendContract, yallappParty, type ContractDeps } from "@/lib/contracts/service";
 import { unknownPlaceholders } from "@/lib/contracts/template";
-import { processContractSync, sendToCurrentSubscribers, setAutoContractNote } from "@/lib/contracts/auto";
+import { processContractSync, requestMissingContracts, sendToCurrentSubscribers, setAutoContractNote, setContractNeeded, startContracts } from "@/lib/contracts/auto";
+import { clientsForContract, type ContractClient } from "@/lib/contracts/clients";
 import { accountServices } from "@/lib/contracts/services";
 import type { ContractTemplate } from "@/lib/contracts/types";
 import { newId } from "@/lib/crypto/tokens";
+import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 
 /**
  * 252 Admin › Contracts: Yallapp's details, the templates, and each
@@ -25,6 +27,7 @@ import { newId } from "@/lib/crypto/tokens";
 
 const PAGE = "/admin/contracts";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ID = /^[0-9a-f-]{36}$/i;
 
 function deps(store: ContractDeps["store"]): ContractDeps {
   return { store, now: new Date(), secret: signingSecret(), baseUrl: appUrl(), mail: (key, to, values, options) => sendTemplate(key, to, values, options) };
@@ -49,6 +52,12 @@ export async function saveContractPartyAction(_: FormState, formData: FormData):
   await store.setPlatformSetting("contractParty", values, admin.email, new Date());
   clearPlatformSettingsCache();
   await recordAudit({ actor: admin, action: "contract.party", target: { type: "setting", id: "contractParty" }, summary: `Yallapp's contract details: ${values.name}`, before, after: values });
+  if (!partyReady(before)) {
+    // 317.13 The first time: everyone with a plan gets theirs by itself a day later; the page says so, with the details no longer first on it.
+    await startContracts(deps(store));
+    revalidatePath(PAGE);
+    redirect(`${PAGE}?saved=first`);
+  }
   revalidatePath(PAGE);
   return { ok: true, message: "Saved. New contracts and new versions use these details; signed versions keep theirs." };
 }
@@ -111,11 +120,10 @@ export async function createContractAction(_: FormState, formData: FormData): Pr
   if (!template) errors.template = "Choose a template.";
   let clientId: string | null = null;
   if (who === "account") {
-    // The account by its client ID or its owner's email.
-    const byId = /^[0-9a-f-]{36}$/i.test(account) ? await store.getClientById(account) : null;
-    const owner = byId ? await store.getUserById(byId.userId) : EMAIL.test(account) ? await store.getUserByEmail(account.toLowerCase()) : null;
-    const client = byId ?? (owner ? await store.getClientByUserId(owner.id) : null);
-    if (!client || !owner) errors.account = "No client account has that ID or owner's email.";
+    // 317.13 Chosen from the list of clients.
+    const client = ID.test(account) ? await store.getClientById(account) : null;
+    const owner = client ? await store.getUserById(client.userId) : null;
+    if (!client || !owner) errors.account = "Choose the client from the list.";
     else {
       clientId = client.id;
       email ||= owner.email.toLowerCase();
@@ -209,10 +217,36 @@ export async function retryContractSyncAction(formData: FormData): Promise<void>
   redirect(`${PAGE}?retried=${outcome}`);
 }
 
-/** 254 The owner's button: contracts for current subscribers who have none (nothing is sent on a deploy). */
+/** 317.13 "Not needed" (a free or a test account), or back: they get theirs by themselves like everyone. */
+export async function setContractNeededAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("contracts.manage");
+  const store = await getStore();
+  const clientId = text(formData, "clientId");
+  const client = ID.test(clientId) ? await store.getClientById(clientId) : null;
+  if (!client) redirect(PAGE);
+  const needed = formData.get("needed") === "yes";
+  const owner = await store.getUserById(client.userId);
+  const { cancelled } = await setContractNeeded(deps(store), client.id, needed, admin.email);
+  if (needed) await requestMissingContracts(deps(store));
+  await recordAudit({ actor: admin, action: "contract.needed", target: { type: "client", id: client.id }, clientId: client.id, summary: `${owner?.name ?? "The client"}: ${needed ? "gets their contract by itself" : `no contract needed${cancelled.length ? ` (cancelled ${cancelled.join(", ")})` : ""}`}` });
+  revalidatePath(PAGE);
+  redirect(`${PAGE}?needed=${needed ? "yes" : "no"}`);
+}
+
+/** 317.13 The clients to choose from for a contract, as the team types. */
+export async function contractClientsAction(query: string): Promise<ContractClient[]> {
+  const admin = await requireAdmin("contracts.manage");
+  const store = await getStore();
+  const now = new Date();
+  if (!(await hitRateLimit(store, RATE_LIMITS.adminSearch, admin.id, now)).allowed) return [];
+  return clientsForContract(store, typeof query === "string" ? query : "", now);
+}
+
+/** 254 The owner's button: contracts for the subscribers who have none, now instead of by themselves later. */
 export async function sendToCurrentSubscribersAction(): Promise<void> {
   const admin = await requireAdmin("contracts.manage");
   const store = await getStore();
+  if (!partyReady(await yallappParty(store))) redirect(PAGE);
   const result = await sendToCurrentSubscribers(deps(store));
   await recordAudit({ actor: admin, action: "contract.subscribers", target: { type: "setting", id: "contracts" }, summary: `Contracts for current subscribers without one: ${result.requested} asked for, ${result.done} sent now${result.requested > result.done ? ", the rest in the next minutes" : ""}` });
   revalidatePath(PAGE);

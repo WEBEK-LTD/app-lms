@@ -1,7 +1,7 @@
 "use server";
 
-import { afterPaidForContract } from "@/lib/contracts/auto-env";
-import { releaseFileBase } from "@/lib/license/service";
+import { setContractNeeded } from "@/lib/contracts/auto";
+import { afterPaidForContract, contractDeps } from "@/lib/contracts/auto-env";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { planFitsSection } from "@/lib/plans";
@@ -33,6 +33,7 @@ import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } f
 import { parseCountry } from "@/lib/account/country";
 import { recordSignUp } from "@/lib/milestones/record";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { makeRelease } from "@/lib/releases/make";
 import { assembleUpload, discardUpload, PART_BYTES, putPart, startUpload } from "@/lib/releases/upload";
 
 /**
@@ -111,7 +112,10 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
   );
   // 291 Arranged with our team: the app's plan subscription, if any, stops renewing (its paid period still runs), so it isn't charged as well.
   const renewals = await stopReplacedPlanRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, { clientId: client.id, appId: outcome.app?.id ?? null });
-  // 254 A plan the team activated by hand: the automatic contract follows when the account has paid for it.
+  // 317.13 "Send them the contract to sign", asked where the account hasn't paid on the platform: unticked, a free or a test account.
+  const contract = formData.get("contractAsked") === "yes" ? formData.get("contract") === "yes" : null;
+  if (contract !== null) await setContractNeeded(contractDeps(store, now), client.id, contract, admin.email);
+  // 254 A plan the team activated by hand: the account's automatic contract follows.
   await afterPaidForContract(store, client.id);
   const planLabel = (await getPlans(store))[parsed.data.plan].name;
   const until = formatDate(activeUntil);
@@ -121,7 +125,7 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     action: activated ? "client.activate" : "client.renew",
     target: app ? { type: "app", id: app.id } : { type: "client", id: client.id },
     clientId: client.id,
-    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}`,
+    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}${contract === false ? "; no contract needed" : ""}`,
     before: { status: client.status, plan: before?.plan ?? null, expiresAt: before?.expiresAt ?? null },
     after: { status: "active", plan: parsed.data.plan, expiresAt: activeUntil },
   });
@@ -473,31 +477,7 @@ export async function finishReleaseUploadAction(formData: FormData): Promise<For
     await discardUpload(blobs, id);
     return { errors: { version: "This version already exists." }, values };
   }
-  const releaseId = newId();
-  const blobKey = `plugin/${releaseFileBase(parsed.data.product)}-${parsed.data.version}-${releaseId}.zip`;
-  await blobs.put(blobKey, joined.data, "application/zip");
-  const release = {
-    id: releaseId,
-    product: parsed.data.product,
-    version: parsed.data.version,
-    changelog: parsed.data.changelog,
-    requiresWp: parsed.data.requiresWp,
-    requiresPhp: parsed.data.requiresPhp,
-    testedWp: parsed.data.testedWp,
-    blobKey,
-    size: joined.data.length,
-    sha256: joined.sha256,
-    published: parsed.data.published,
-    createdAt: new Date(),
-  };
-  await store.createRelease(release);
-  await recordAudit({
-    actor: admin,
-    action: "release.upload",
-    target: { type: "release", id: releaseId },
-    summary: `Uploaded plugin ${release.version}${release.published ? " and published it" : " as a draft"}`,
-    after: { version: release.version, published: release.published, size: release.size, sha256: release.sha256 },
-  });
+  await makeRelease({ store, blobs, actor: admin }, { fields: parsed.data, data: joined.data, sha256: joined.sha256 });
   await discardUpload(blobs, id);
   revalidatePath("/admin/releases");
   return { ok: true, message: `Version ${parsed.data.version} uploaded${parsed.data.published ? " and published" : " as a draft"}.` };

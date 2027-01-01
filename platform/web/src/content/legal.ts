@@ -16,10 +16,10 @@ export interface LegalDefault {
 }
 
 export const LEGAL_UPDATED = "24 December 2026";
-/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers, and that the 3 days count from the first payment. */
-export const TERMS_UPDATED = "30 December 2026";
+/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers, and that the 3 days count from the first payment. 320 And how the free trial of an account's first plan works: its days are written here as text (scripts/legal-history.mjs reads this file alone) and are DEFAULT_TRIAL's (lib/billing/trial.ts; tests/unit/site-trial.test.ts). */
+export const TERMS_UPDATED = "31 December 2026";
 /** 298.13 The refund policy's. */
-export const REFUND_UPDATED = "28 December 2026";
+export const REFUND_UPDATED = "31 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -142,9 +142,13 @@ You must give accurate details when you sign up. Your account becomes active aft
 
 Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are in US dollars. You can choose another currency to see an approximate price at the day's rate, but the charge is in US dollars. You pay by card through Stripe or with PayPal; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. A plan paid by card renews on its own at the end of each period, for the same period, until you cancel the subscription in your dashboard; with PayPal, monthly and yearly plans renew this way and other periods are paid once. We show you the day and the amount of the next charge before you pay: it comes one period after the day you pay, even if your plan still had time left. That time is kept and added to your plan. You can cancel at any time, and your plan runs to the end of the period you paid for. A coupon lowers the price of the first period: after it, the plan renews at its full price, which we show you before you pay. A lifetime plan is paid once and never renews. Other payments, such as those arranged with our team, cover one period: your plan renews when you pay for the next one. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
 
+The first time your account pays for a plan by card through Stripe, the plan can start with a free trial of 7 days. The page where you give your card says so, with the day and the amount of the first charge, before you confirm. A card is needed to start the trial, and nothing is charged during it. When the trial ends, we charge the full price of the period you chose, lowered by your coupon if you used one, and that period starts, unless you cancelled before. If you cancel during the trial, nothing is charged and your plan ends with the trial. Each account has one trial: another app, an upgrade during the trial or a later subscription starts without one. Lifetime plans, add-ons, storage and other ways of paying have no trial.
+
+During the trial you can design and build your app, and its only file is the Android APK, to try it on a phone. Its other files (the Android App Bundle, the iPhone files and TestFlight), publishing it to any app store, and the license codes and downloads your plan includes open with the first charge, unless we open them earlier. If the plan isn't paid when the trial ends, because you cancelled or your card was declined, the app stops working and shows that a plan has to be chosen and paid for. Once it is paid, the same app works again and doesn't need to be installed again. If the first charge goes through, the app doesn't stop.
+
 ## 6. Cancellation and refunds
 
-You can cancel within 3 days of your first payment for a plan and receive a full refund. After that, the fee for the current period is non-refundable. Full details are in our [Refund policy](/refund).
+You can cancel within 3 days of your first payment for a plan and receive a full refund. After a free trial, the first payment is the charge made when the trial ends, and the 3 days count from it. After that, the fee for the current period is non-refundable. Full details are in our [Refund policy](/refund).
 
 ## 7. Your website, content and licenses
 
@@ -205,9 +209,11 @@ export const REFUND: LegalDefault = {
 
 You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you cancel the subscription; every other payment covers one period, and a lifetime plan is paid once.
 
+The first plan your account pays for by card through Stripe can start with a free trial of 7 days, once per account. You give your card to start it, and nothing is charged during it. When it ends, the full price of the period you chose is charged, unless you cancelled before. If you cancel during the trial, nothing is charged, so there is nothing to refund.
+
 ## 2. Cancel within 3 days
 
-You can cancel within 3 days of your first payment for a plan. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
+You can cancel within 3 days of your first payment for a plan. After a free trial, the 3 days count from the first charge, made when the trial ends. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
 
 ## 3. After 3 days
 

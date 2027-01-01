@@ -78,6 +78,7 @@ import { usesPlugin } from "../app/label";
 import { reviewModeSide, reviewSignInConfig } from "../publishing/review-mode";
 import { reviewUser } from "./test-token";
 import { screensConfig } from "../studio/screens";
+import { trialEnded } from "../license/trial-ended";
 
 /**
  * The hosted API: the app contract's configuration, sign-in, account,
@@ -240,11 +241,12 @@ export function ownerContact(app: App): { name: string; whatsapp: string | null;
   return { name: app.appName?.trim() || "This app", whatsapp: hostedSettings(app).supportWhatsapp, email: app.supportEmail };
 }
 
-/** The app is paused (its plan isn't active, or the owner's account is suspended): the owner can bring it back. */
-export function pausedError(app: App, suspended: boolean): HostedResult {
+/** The app is paused (its plan isn't active, or the owner's account is suspended): the owner can bring it back. 320 `trial` when what ended is a free trial, never paid for. */
+async function pausedError({ store, app, suspended, now, platformUrl }: HostedContext): Promise<HostedResult> {
   const contact = ownerContact(app);
   const owner = app.appName?.trim() || "the app's owner";
-  return error(503, suspended ? "account_suspended" : "license_inactive", `${contact.name} is paused right now. Please contact ${owner} to bring it back.`, { contact });
+  const trial = suspended ? null : await trialEnded(store, app, await store.getLicenseForApp(app.clientId, app.id), now, platformUrl);
+  return error(503, suspended ? "account_suspended" : "license_inactive", `${contact.name} is paused right now. Please contact ${owner} to bring it back.`, { contact, ...(trial ? { trial } : {}) });
 }
 
 /** 13.2 A new user past the plan's limit. */
@@ -354,7 +356,7 @@ async function route(ctx: HostedContext, req: HostedRequest): Promise<HostedResu
   // 17 The owner's preview works before activation and after the plan ended; real users see the app paused.
   // 68 Except what a signed-in person needs to delete their account (store rules): renewing the session, signing out, DELETE /me.
   const paused = ctx.suspended || (!ctx.active && !ctx.preview);
-  if (paused && !OPEN_WHILE_PAUSED.has(route)) return pausedError(ctx.app, Boolean(ctx.suspended));
+  if (paused && !OPEN_WHILE_PAUSED.has(route)) return pausedError(ctx);
   switch (route) {
     case "GET /config":
       return signInOnly ? signInConfig(ctx, req) : config(ctx, req);
@@ -570,7 +572,7 @@ async function offerInStore(ctx: HostedContext, req: HostedRequest, result: Host
 // 77 Chat
 
 async function chatRequest(ctx: HostedContext, req: HostedRequest): Promise<HostedResult> {
-  if (ctx.suspended || (!ctx.active && !ctx.preview)) return pausedError(ctx.app, Boolean(ctx.suspended));
+  if (ctx.suspended || (!ctx.active && !ctx.preview)) return pausedError(ctx);
   let member: ChatMember | null = null;
   const kind = chatSessionKind(ctx.app);
   if (kind === "access_token" && (ctx.app.backend === "hosted" || signsForOwnApi(ctx))) {
@@ -583,7 +585,7 @@ async function chatRequest(ctx: HostedContext, req: HostedRequest): Promise<Host
 }
 
 async function billingRequest(ctx: HostedContext, req: HostedRequest): Promise<HostedResult> {
-  if (ctx.suspended || (!ctx.active && !ctx.preview)) return pausedError(ctx.app, Boolean(ctx.suspended));
+  if (ctx.suspended || (!ctx.active && !ctx.preview)) return pausedError(ctx);
   if (!ctx.billing) return error(403, "feature_disabled", "This app doesn't sell in the app.");
   let account: { source: "hosted" | "wordpress"; id: string } | null = null;
   if (ctx.app.backend === "hosted" || signsForOwnApi(ctx)) {

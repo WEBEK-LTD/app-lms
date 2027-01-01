@@ -91,7 +91,7 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
 });
 
 test("291.2 the pricing page shows dollars for everyone, Egypt included, and each visitor chooses their currency", async ({ browser }) => {
-  const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" }, locale: "en-US" });
+  const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" }, locale: "en-EG" });
   const response = await egypt.goto("/pricing");
   // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, 294.8 one copy for every country, per signed-in cookie,
   // 285 and per search, filter and pricing period (`CACHE_VARY_QUERY`).
@@ -103,6 +103,7 @@ test("291.2 the pricing page shows dollars for everyone, Egypt included, and eac
   await expect(cards.locator('[data-plan="growth"]')).toContainText(/\$30\s*\/ year/);
   await expect(cards.locator('[data-plan="pro"]')).toContainText("On request");
   const picker = egypt.locator("[data-currency-picker]").first();
+  await expect(picker.getByRole("combobox")).toHaveValue("USD");
   await expect(picker).toContainText("Charged in US dollars. Stripe can show the amount in your currency at checkout.");
   expect((await egypt.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"USD"');
   // 291.10 Pounds chosen: the dollars at the day's rate, "about", like any currency (never the team's own pounds), and remembered.
@@ -116,10 +117,10 @@ test("291.2 the pricing page shows dollars for everyone, Egypt included, and eac
   await expect(cards.locator('[data-plan="growth"]')).toContainText(/about\s*EGP\s1,455/);
   await egypt.close();
 
-  // A browser in Germany starts on euros, "about", at the day's rate (when the rates are saved).
+  // 325 A browser in Germany starts on dollars too, as the one in Egypt did.
   const germany = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "DE" }, locale: "de-DE" });
   await germany.goto("/pricing");
-  await expect(germany.locator("[data-currency-picker]").first().getByRole("combobox")).toHaveValue("EUR");
+  await expect(germany.locator("[data-currency-picker]").first().getByRole("combobox")).toHaveValue("USD");
   await germany.close();
 });
 

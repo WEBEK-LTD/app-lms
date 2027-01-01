@@ -1866,6 +1866,7 @@ class PageFormField {
     required this.label,
     this.required = false,
     this.options = const [],
+    this.optionLabels = const {},
   });
 
   /// Null without a usable id, a kind this app knows or a label; a choice
@@ -1881,17 +1882,28 @@ class PageFormField {
         label.trim().isEmpty) {
       return null;
     }
+    final given = stringList(json, 'options');
     final options = <String>{
-      for (final option in stringList(json, 'options'))
+      for (final option in given)
         if (option.trim().isNotEmpty) option,
     }.toList();
     if (kind == FormFieldKind.choice && options.isEmpty) return null;
+    // 318.5 One for each option, in the same order; a list that isn't says
+    // nothing about which is which.
+    final labels = json['option_labels'];
     return PageFormField(
       id: id,
       kind: kind,
       label: label,
       required: boolOr(json, 'required', false),
       options: kind == FormFieldKind.choice ? options : const [],
+      optionLabels: {
+        if (kind == FormFieldKind.choice &&
+            labels is List &&
+            labels.length == given.length)
+          for (final (i, label) in labels.indexed)
+            if (label is String && label.trim().isNotEmpty) given[i]: label,
+      },
     );
   }
 
@@ -1904,8 +1916,16 @@ class PageFormField {
   final String label;
   final bool required;
 
-  /// The choices of a [FormFieldKind.choice] field.
+  /// The choices of a [FormFieldKind.choice] field, in the app's main
+  /// language: what is sent, as the server checks an answer against them.
   final List<String> options;
+
+  /// 318.5 What an option reads in the person's language, where it has words
+  /// of its own there.
+  final Map<String, String> optionLabels;
+
+  /// 318.5 [option] as the person reads it.
+  String labelOf(String option) => optionLabels[option] ?? option;
 
   /// What needs a change in [answer], checked as the server checks it; null
   /// when it can be sent (an empty answer to a field that isn't required is

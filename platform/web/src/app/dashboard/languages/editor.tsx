@@ -24,7 +24,7 @@ function whereIn(where: string, known: (english: string) => string): string {
   return where
     .split(" › ")
     .map((part) => {
-      const entry = part.match(/^(Slide|Link|Quote|Question|Person|Number) (\d+) (.+)$/);
+      const entry = part.match(/^(Slide|Link|Quote|Question|Person|Number|Field) (\d+) (.+)$/);
       return entry ? `${known(entry[1]!)} ${entry[2]} ${known(entry[3]!)}` : known(part);
     })
     .join(" › ");
@@ -58,6 +58,7 @@ export function LanguagesEditor({
   savedAt,
   previewHref,
   previewDraft,
+  studioOnly = false,
   stats,
   plan,
 }: {
@@ -74,6 +75,8 @@ export function LanguagesEditor({
   previewHref: string;
   /** The preview shows the draft (hosted apps); otherwise only what's published. */
   previewDraft: boolean;
+  /** 323 Studio is all this account sees. */
+  studioOnly?: boolean;
   /** 132.137 The hero's numbers: languages in the app, those fully translated, the texts left. */
   stats: { inApp: number; translated: number; toTranslate: number };
   plan: { name: string; languages: number | null; upgrade: { id: Plan; name: string } | null };
@@ -418,7 +421,7 @@ export function LanguagesEditor({
           <ProgressBar value={summary?.done ?? 0} max={summary?.total ?? rows.length} label={t("languages.progressLabel", { language: lang.name })} tone={summary && summary.done >= summary.total ? "success" : "accent"} />
           <p className="m-0 text-sm text-(--sp-muted)">
             {lang.isDefault
-              ? t("languages.isDefault", { language: lang.name })
+              ? t(studioOnly ? "languages.isDefaultStudio" : "languages.isDefault", { language: lang.name })
               : lang.builtIn
                 ? t("languages.builtIn", { language: lang.name, default: defaultName })
                 : languages.default === "en"

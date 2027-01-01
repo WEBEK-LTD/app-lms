@@ -1,0 +1,53 @@
+name: Publish plugins
+
+# 324 Publishes our WordPress plugins and theme from the code on main: builds each zip and sends it to
+# the platform, where it becomes a release in Admin > App & plugin versions. Published, customers'
+# websites are offered it on their next check, and the dashboard's Plugins & themes page gives it.
+#
+# Run by hand, on main, once the owner has said to release: Actions > Publish plugins > Run workflow.
+# There is no password: GitHub signs a token for the run, and the platform takes it only from this
+# file on main, run by hand on GitHub's own machines (platform/web/src/lib/releases/workflow.ts).
+
+on:
+  workflow_dispatch:
+    inputs:
+      products:
+        description: 'What to publish, in order: yallapp, yalla_lms, yalla_theme, yalla_exams (commas between)'
+        required: true
+        type: string
+      draft:
+        description: 'Send as a draft only; the team publishes it in the admin'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+
+jobs:
+  send:
+    name: Build and send
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Build and send
+        env:
+          PRODUCTS: ${{ inputs.products }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          options=()
+          if [ "$DRAFT" = "true" ]; then options+=(--draft); fi
+          python3 build/scripts/plugin_release.py send "$PRODUCTS" "${options[@]}"

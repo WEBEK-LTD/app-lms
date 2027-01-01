@@ -575,6 +575,8 @@ function parseTranslations(ctx: Context, where: string, value: unknown, fields: 
   return Object.keys(out).length ? out : undefined;
 }
 
+/** A choice's longest words, in any language. */
+const FORM_OPTION_CHARS = 80;
 const PHONE = /^\+?[0-9][0-9 ()-]{5,22}$/;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[A-Za-z]{2,}$/;
 const CLOCK = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
@@ -592,6 +594,24 @@ function parseEntries<T>(ctx: Context, at: string, value: unknown, what: { one: 
 function entryTranslations<L extends EntryList>(ctx: Context, where: string, list: L, value: unknown): { translations?: Translations } {
   const translations = parseTranslations(ctx, where, value, TRANSLATABLE_ENTRIES[list], ENTRY_TEXT_LIMITS[list] as Record<string, number>);
   return translations ? { translations } : {};
+}
+
+/** 318.5 A choice's options in other languages (`FormField.option_translations`): only of the options it has. */
+function parseOptionTranslations(ctx: Context, where: string, value: unknown, options: readonly string[] | null): { option_translations?: Translations } {
+  const v = record(value);
+  if (!v || !options) return {};
+  const out: Translations = {};
+  for (const [lang, texts] of Object.entries(v)) {
+    const t = record(texts);
+    if (!isLanguageCode(lang) || lang === ctx.languages.default || !t) continue;
+    const kept = options.flatMap((option) => {
+      const text = Object.hasOwn(t, option) && typeof t[option] === "string" ? t[option].trim() : "";
+      if (text.length > FORM_OPTION_CHARS) ctx.c.fail(where, `the ${lang} text of a choice can have at most ${FORM_OPTION_CHARS} characters.`);
+      return text ? [[option, text.slice(0, FORM_OPTION_CHARS)] as const] : [];
+    });
+    if (kept.length) out[lang] = Object.fromEntries(kept);
+  }
+  return Object.keys(out).length ? { option_translations: out } : {};
 }
 
 /** 33 A rounded coordinate, or null; out of range fails. */
@@ -831,11 +851,11 @@ function parseMoreBlock(ctx: Context, at: string, type: string, v: Record<string
           const raw = Array.isArray(field.options) ? field.options : [];
           options = raw.map((o) => (typeof o === "string" ? o.trim() : "")).filter(Boolean).slice(0, 10);
           if (options.length < 2 || raw.length > 10) c.fail(where, "give 2 to 10 choices.");
-          if (options.some((o) => o.length > 80)) c.fail(where, "a choice can have at most 80 characters.");
+          if (options.some((o) => o.length > FORM_OPTION_CHARS)) c.fail(where, `a choice can have at most ${FORM_OPTION_CHARS} characters.`);
           if (new Set(options).size !== options.length) c.fail(where, "each choice can be given once.");
         }
         const out: FormField = { id, kind, label: c.text(where, field.label, L.fields.label, "a question"), required: field.required === true, options };
-        return { ...out, ...entryTranslations(ctx, where, "fields", field.translations) };
+        return { ...out, ...entryTranslations(ctx, where, "fields", field.translations), ...parseOptionTranslations(ctx, where, field.option_translations, options) };
       });
       block.submit_label = c.optionalText(at, v.submit_label, T("submit_label"), "The button text");
       block.success_text = c.optionalText(at, v.success_text, T("success_text"), "The text after sending");
@@ -2252,8 +2272,11 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
           options = list.map((o) => (typeof o === "string" ? o.trim() : "")).filter(Boolean).slice(0, 10);
           if (options.length < 2 || list.length > 10) c.fail(at, "give 2 to 10 choices.");
         }
-        return [{ id: fid, kind, label: c.text(at, field?.label, 80, "a question"), required: field?.required === true, options }];
+        const own: FormField = { id: fid, kind, label: c.text(at, field?.label, 80, "a question"), required: field?.required === true, options };
+        // 318.5 The question and its choices in the app's other languages, as a list's entries have theirs.
+        return [{ ...own, ...entryTranslations(ctx, at, "fields", field?.translations), ...parseOptionTranslations(ctx, at, field?.option_translations, options) }];
       });
+      const formTexts = parseTranslations(ctx, where, f.translations, TRANSLATABLE.studioForm, { submit_label: 40, success_text: 200 });
       node.form = {
         fields,
         send_to: send ?? "email",
@@ -2261,6 +2284,7 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         success_text: c.optionalText(where, f.success_text, 200, "The text after sending") || null,
         // 210 A custom-order request: kept as the shop's request (by email too, so it is sent the same way).
         ...(f.request === "custom_order" && (send ?? "email") === "email" ? { request: "custom_order" as const } : {}),
+        ...(formTexts ? { translations: formTexts } : {}),
       };
       break;
     }

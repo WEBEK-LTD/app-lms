@@ -616,7 +616,7 @@ export function kitCustomCard(ctx: SectionContext, l: KitLook, o: { title: Secti
 
 /** The custom-order request: the `form` element as a custom-order request (kept as the shop's request; emailed too). */
 export function kitCustomForm(ctx: SectionContext, l: KitLook, o: { fields: readonly { kind: FormField["kind"]; label: SectionWord; required?: boolean; options?: readonly SectionWord[] }[]; submit: SectionWord; success: SectionWord }): StudioNode {
-  // The form is written in the project's main language, as the editor's forms are.
+  // 318.5 In the project's main language; `translating` adds Studio's others, its choices' too.
   const t = { submit: ctx.w(o.submit), success: ctx.w(o.success) };
   const fields: FormField[] = o.fields.map((f, i) => ({ id: `f${i + 1}`, kind: f.kind, label: ctx.w(f.label), required: Boolean(f.required), options: f.options ? f.options.map((w) => ctx.w(w)) : null }));
   return {

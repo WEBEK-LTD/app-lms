@@ -50,6 +50,8 @@ tags:
     description: Signing keys kept between builds, and the client's store keys.
   - name: Screenshots
     description: 139 Store screenshots made from each client's app.
+  - name: Releases
+    description: 324 Our WordPress plugins and theme, sent by the Publish plugins workflow.
 
 paths:
   /builds/queue:
@@ -349,15 +351,133 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+  /releases:
+    post:
+      tags: [Releases]
+      operationId: openRelease
+      summary: Open a release upload
+      description: |
+        324 Our own workflow (`.github/workflows/plugin-release.yml`,
+        `build/scripts/plugin_release.py`) sends a plugin's or the theme's zip,
+        built from main. Answers `upload` with the parts to send, or
+        `published`/`draft` when this version is there already with the same
+        file (a draft is published when `publish` is true). The same version
+        with another file is refused.
+      security:
+        - githubRun: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReleaseFields' }
+      responses:
+        '200':
+          description: The version is there already, with this file
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReleaseMade' }
+        '201':
+          description: Send the parts, then finish
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, id, parts, part_bytes]
+                properties:
+                  status: { type: string, const: upload }
+                  id: { type: string, format: uuid }
+                  parts: { type: integer, minimum: 1 }
+                  part_bytes: { type: integer, description: Every part but the last has exactly this many bytes. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/ReleaseRefused' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /releases/{id}/{index}:
+    put:
+      tags: [Releases]
+      operationId: putReleasePart
+      summary: Send one part of a release's zip
+      description: Only the run that opened the upload can send its parts, within the hour.
+      security:
+        - githubRun: []
+      parameters:
+        - $ref: '#/components/parameters/ReleaseUploadId'
+        - name: index
+          in: path
+          required: true
+          description: The part's number, from 0.
+          schema: { type: integer, minimum: 0 }
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: Kept
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, index]
+                properties:
+                  status: { type: string, const: stored }
+                  index: { type: integer }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/ReleaseRefused' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /releases/{id}:
+    post:
+      tags: [Releases]
+      operationId: finishRelease
+      summary: Finish a release upload
+      description: |
+        Joins the parts and checks them (size, SHA-256, the product's folder,
+        the version in its main file), then makes the release, as the form in
+        Admin › App & plugin versions does.
+      security:
+        - githubRun: []
+      parameters:
+        - $ref: '#/components/parameters/ReleaseUploadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReleaseFields' }
+      responses:
+        '201':
+          description: The release
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReleaseMade' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/ReleaseRefused' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
 components:
   securitySchemes:
+    githubRun:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >-
+        The token GitHub signs for the run (OpenID Connect), made for
+        `https://yallapp.com.tr/api/v1/releases`. Taken only from plugin-release.yml on main,
+        run by hand on GitHub's own machines (`lib/releases/workflow.ts`).
     bearerAuth:
       type: http
       scheme: bearer
       description: The BUILD_PIPELINE_TOKEN set in the platform's environment.
 
   parameters:
+    ReleaseUploadId:
+      name: id
+      in: path
+      required: true
+      description: 324 The release upload's ID.
+      schema: { type: string, format: uuid }
     BuildId:
       name: id
       in: path
@@ -372,6 +492,11 @@ components:
       schema: { $ref: '#/components/schemas/ScreenshotRunId' }
 
   responses:
+    ReleaseRefused:
+      description: 324 The version exists with another file, or what was sent doesn't match what was announced.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
     BadRequest:
       description: The request is invalid.
       content:
@@ -411,6 +536,25 @@ components:
           schema: { $ref: '#/components/schemas/Error' }
 
   schemas:
+    ReleaseFields:
+      type: object
+      required: [product, version, requires_wp, requires_php, tested_wp, changelog, publish]
+      properties:
+        product: { type: string, enum: [yallapp, yalla_lms, yalla_theme, yalla_exams] }
+        version: { type: string, description: As in the product's main file. }
+        requires_wp: { type: string }
+        requires_php: { type: string }
+        tested_wp: { type: string }
+        changelog: { type: string, maxLength: 20000, description: 'Plain text; lines starting with "- " become a list in WordPress.' }
+        publish: { type: boolean, description: 'True: sites are offered it on their next check. False: a draft.' }
+        size: { type: integer, minimum: 1, description: "The zip's bytes, at most 30 MB." }
+        sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+    ReleaseMade:
+      type: object
+      required: [status, release_id]
+      properties:
+        status: { type: string, enum: [published, draft] }
+        release_id: { type: string, format: uuid }
     Error:
       type: object
       required: [code, message]

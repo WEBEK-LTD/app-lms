@@ -123,18 +123,19 @@ describe("281 the header and footer as documents", () => {
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+  // 320 The home and FAQ pages again on 30 December 2026: React's ids after the free trial's place under the plans, and the refund's 3 days counted from the first charge; the FAQ's then for how plans are paid, with PayPal not named while it's off.
   const BEFORE: Record<string, string> = {
-    "home-en": "7627a884998db9959238aa1db7157023720a823108e1692aa370b6cd78eeb4a4",
-    "home-ar": "fcd21b9e7a74b40e16b5ce207241fb97668b4b24208a23d0618d5c34c47559f0",
-    "home-tr": "fc63d79ca6d2e2968ab865f012be85f76a5e9214f2034fcc45a2be7cae177221",
-    "features-en": "6b61917b041e1dc019cc065de53fb4321e18db0f07f4579401905b6c57e8aeef",
-    "features-ar": "0258e4fdaa2bc7005c817c4bcca98f19898729d8b2ca240809423bde8624cc5a",
-    "features-tr": "20c561089dbb9262169e51f638b6034f837a7fda66a0bf2e420ab3e892a6a968",
-    "faq-en": "4c08ac9703edf01ae897b7e08892c019e18fd3286b0bb5f6ada8b2600710a83f",
-    "faq-ar": "cbd371ed24d0e21966f21cdca026a4a1cf6fd429adeb516bc244a8efaf2d6a70",
-    "faq-tr": "a0bd2a4fef65d12f3bcf516d4045236b76acbf086db90bee9764bbb48bcf3387",
+    "home-en": "4681fe3fead1b69c1cb3193633dffe942b801c48b5d1f6965b7c0f490b29e0a6",
+    "home-ar": "21f0a11b46d5b8480ceae128e5573708d51b235a0090a2698fc1988521f1175d",
+    "home-tr": "007704e91f5e6e5a83bb52b629dfee5b6b41cb6f71122eaed0fb45c361ceec24",
+    "features-en": "a382652ad5b8b5835d0e610a395761e801f7451493ed0039ff09611513c28aa8",
+    "features-ar": "a87f6e62abb00bd03bc90d7da02ef2f3457ad18b023182b7a0e71938e168c725",
+    "features-tr": "004a3197e023abc588dcbab5b099e020d1b2ac96d202456a153c0f65528ae554",
+    "faq-en": "8ee667350d82446d8e5a06e92487cebe475409cd16f0512f04b73353faeb642d",
+    "faq-ar": "054751bb00d2d4f9de20562e6d7b4e5af75441afbb5afed954856db891dffb0e",
+    "faq-tr": "a994fd780d9ae577185b163a081fabdf125606c38a436e28f2ab54c3960c3d35",
     // The root's "page not found": the short footer.
-    notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
+    notFound: "119e4f27907cbc52775fc303f5b806abe60da97683bbc03f5d4665a73d54d54d",
   };
   const pages = async () => {
     const out: Record<string, string> = {};

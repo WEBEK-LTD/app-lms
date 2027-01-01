@@ -7,19 +7,49 @@
  * plan includes them (Business) or an add-on gives Yalla LMS.
  */
 
-/** What the licence API is asked about (`product` in /licenses/{activate,check,deactivate}); 251 Yalla Exams too. */
-export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams";
-export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams"];
+/** What the licence API is asked about (`product` in /licenses/{activate,check,deactivate}); 251 Yalla Exams and 321 Yalla Seasons too. */
+export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store";
+export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store"];
 
 /** What can be bought: one product, or the bundle (251 its products are the team's choice, DEFAULT_BUNDLE until then). */
 export type YallaItem = YallaProduct | "bundle";
-export const YALLA_ITEMS: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "yalla_exams", "bundle"];
+export const YALLA_ITEMS: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "bundle"];
 
 /** 251 What the bundle gives until the team chooses (Admin › Yalla LMS & theme): Yalla LMS and the theme, as in 238. */
 export const DEFAULT_BUNDLE: readonly YallaProduct[] = ["yalla_lms", "yalla_theme"];
 
 export function isYallaProduct(value: unknown): value is YallaProduct {
-  return value === "yalla_lms" || value === "yalla_theme" || value === "yalla_exams";
+  return value === "yalla_lms" || value === "yalla_theme" || value === "yalla_exams" || value === "yalla_seasons" || value === "yalla_editor" || value === "yalla_store";
+}
+
+/**
+ * 321 Products that come with others: Yalla Seasons with any of them, Yalla
+ * Editor with the Yalla theme (which has it inside; the plugin is for its
+ * holder's other theme). They have no price of their own until the team
+ * sets one; then they are sold alone too, once released. Yalla Store is
+ * here with nothing to come with: it waits for its price the same way.
+ */
+export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
+  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store"],
+  yalla_editor: ["yalla_theme"],
+  yalla_store: [],
+};
+
+/** 321 Whether a product comes with one of these. */
+export function comesWith(product: YallaItem, products: readonly YallaProduct[]): boolean {
+  return product !== "bundle" && (COMES_WITH[product] ?? []).some((p) => products.includes(p));
+}
+
+/**
+ * 321 What an account has of a product (`holdings`: bought, or included by
+ * its plan): for one that comes with others, the holding that runs longest,
+ * its own or one of theirs. Every other product: its own holding.
+ */
+export function holdingOf<T extends { until: Date } | { activeUntil: Date }>(holdings: Partial<Record<YallaProduct, T>>, product: YallaProduct): T | undefined {
+  const others = COMES_WITH[product];
+  if (!others) return holdings[product];
+  const end = (h: T) => ("until" in h ? h.until : h.activeUntil).getTime();
+  return [product, ...others].map((p) => holdings[p]).reduce<T | undefined>((best, h) => (h && (!best || end(h) > end(best)) ? h : best), undefined);
 }
 
 export function isYallaItem(value: unknown): value is YallaItem {
@@ -31,6 +61,9 @@ export const YALLA_ITEM_NAMES: Record<YallaItem, string> = {
   yalla_lms: "Yalla LMS",
   yalla_theme: "Yalla theme",
   yalla_exams: "Yalla Exams",
+  yalla_seasons: "Yalla Seasons",
+  yalla_editor: "Yalla Editor",
+  yalla_store: "Yalla Store",
   bundle: "Yalla LMS and the Yalla theme",
 };
 
@@ -92,7 +125,7 @@ export interface YallaCodeSite {
 /** 251 Binding a site for a product: bound now, already there, or no room (no new site, or no room for the product). */
 export type YallaSiteBind = "bound" | "already" | "no_site_room" | "no_product_room";
 
-/** 251 A download from Dashboard › Downloads and codes, kept for the team. */
+/** 251 A download from Dashboard › Plugins & themes, kept for the team. */
 export interface YallaDownload {
   id: string;
   clientId: string;

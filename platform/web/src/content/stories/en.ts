@@ -552,7 +552,7 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Courier app",
           title: "Jobs, steps and the cash to collect",
-          text: "Couriers work in their own app under the company's name, or in the courier mode of the main app.",
+          text: "Couriers work in their own app under the company's name, or in Yallapp Courier, Yallapp's app for couriers.",
           features: [
             ["On and off duty", "One switch; only couriers on duty get waiting jobs."],
             ["My jobs", "Their jobs, the ones waiting to be taken, and the ones done."],

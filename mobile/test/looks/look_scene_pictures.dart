@@ -21,6 +21,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/modules/shared/pages/looks/dye_bath.dart';
+import 'package:yallapp/modules/shared/pages/looks/look_face.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 
@@ -168,8 +169,10 @@ void main() {
                           scene: scene,
                           page: page,
                           dark: dark,
-                          face: (node['font'] as Map)['family'] as String,
-                          textFace: face,
+                          face: LookFace(
+                            (node['font'] as Map)['family'] as String,
+                          ),
+                          textFace: LookFace(face),
                           title: node['text'] as String?,
                           button: node['title'] as String?,
                           height: scene == 'hero' ? (own ? 643 : 752) : null,

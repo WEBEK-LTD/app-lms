@@ -1,5 +1,10 @@
 # Yalla LMS changelog
 
+## 1.4.19
+
+- **Sample content for the Fluent template** (Yalla theme 1.6.0), in English and Arabic: a language school with seven courses, six teachers, a check at the end of the B1 course, a marked essay, a learning path, three articles, and the About and Questions pages. Its photos are downloaded from Yallapp during the import, as for the other templates.
+- The letter in the logo mark, the tick on finished lessons and the certificate page's main buttons take the ink that reads on the site's brand colour (white on a dark blue, for example) instead of always black.
+
 ## 1.4.18
 
 - **Activation screen fits laptop screens.** The activation code field was pushed above the top of the screen when the purchase offers were shown under it (at 1366×768 and on phones), so it could only be seen by zooming out. The right side now starts at the top and scrolls when it is taller than the screen, and is centred only when it fits. Shorter screens get tighter spacing, and on phones the code field shows the whole format.

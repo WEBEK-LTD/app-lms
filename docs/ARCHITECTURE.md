@@ -458,7 +458,7 @@ mobile/
     on by default for courses managed in Yallapp; on WordPress null leaves the
     plugin's "Allow offline downloads", sent as `LicenseStatus.offline_downloads`).
 
-  Changing plans (License & plugin, `#change-plan`): an upgrade is paid by
+  Changing plans (License & plan, `#change-plan`): an upgrade is paid by
   card and starts at once; the days left on the old plan are credited at
   their value (list prices in the same currency; otherwise one for one). A
   lower plan never loses days: chosen without paying it is scheduled
@@ -604,7 +604,7 @@ mobile/
 - Plans paid by card (`plan_payments`): when Yallapp's account with the
   chosen provider is set (37 iyzico, Kashier or Fawaterk; only plans
   priced in a currency it takes) and a plan has a card price, pending clients see "Pay by card" on the
-  waiting page and active clients on License & plugin, for the current app
+  waiting page and active clients on License & plan, for the current app
   (pending, active or expired). The client
   picks a plan and gives a billing city and address; iyzico's page takes the
   card into Yallapp's merchant account. iyzico calls back to
@@ -1676,7 +1676,7 @@ API and in Yallapp Business. The admin stays as it was (Yallapp's team).
   client's own user is the **Owner**: everything. A **Manager** has every
   area and the app's settings (`settings`: setup, pages, languages, builds,
   publishing, app sign-in, protection, stability) but not what is the
-  owner's (`billing`: License & plugin, Yallapp's plans, storage packs,
+  owner's (`billing`: License & plan, Yallapp's plans, storage packs,
   receipts, and where a shop's or charity's money goes; `team`; `apps`:
   adding or deleting apps, an app's type and content source). **Staff** have
   only the areas the owner ticked (`orders`, `bookings`, `events`,
@@ -1981,6 +1981,18 @@ active and the app's own license hasn't reached `expires_at`.
   not signed in asks the owner (the Contact button); our team can delete an
   app user from the client's page in the admin. `/delete-account` (Phase 66)
   is for Yallapp accounts.
+- **A free trial that is over** (Phase 320): the same stop, and the same
+  answers with `trial` added (`TrialEnded`: when the app stopped, and the
+  page its owner chooses a plan on) while nothing was ever paid for the app
+  (`trialEnded`, `lib/license/trial-ended.ts`). The hosted API adds it to its
+  503; a WordPress site gets it in its license status and passes it on
+  (plugin 0.4.64, `License_Client::trial_of`). An Android app put on the
+  phone from its file, all a trial gives, then says that the free trial has
+  ended, opens the page in the phone's browser ("Choose a plan") and asks
+  again when the person is back. An iPhone, an app that came from a store
+  and a company in Yallapp Courier show the common paused screen
+  (`_saysTrial`, `core/gate/gate_view.dart`): people who use a published app
+  never read of Yallapp, plans or payment.
 - **What stays**: the dashboard and Yallapp Business stay readable and
   editable for an expired app, as before (uploads to Media and notifications
   wait for the plan); nothing is deleted.
@@ -2318,7 +2330,7 @@ platform, its own API):
   its next check, 403 `license_inactive` for layouts, media links and
   sign-in codes, and no plugin updates. Moving the app back to WordPress
   makes the same activation work again;
-- the dashboard page is **Plan** (not License & plugin) and shows no key;
+- the dashboard page is **Plan** (not License & plan) and shows no key;
   its notices don't mention the key or the plugin;
 - the activation email is `app_activated` (English, Arabic, Turkish): the
   app, plan and end date and the next step, without the key. The admin's
@@ -2373,7 +2385,10 @@ platform, its own API):
 - **What is charged.** Dollars, through Yallapp's own Stripe or PayPal
   account (platform settings `stripe` and `paypal`, secrets encrypted), and
   pounds through Kashier or Fawaterk where the team offers them
-  (`chargeCurrencyFor`, lib/billing/prices.ts). Nothing is made in Stripe's
+  (`chargeCurrencyFor`, lib/billing/prices.ts). 325 Every price on our
+  pages opens in dollars, wherever the visitor is; they may choose another
+  currency to look at, and Stripe's page may show them theirs (Adaptive
+  Pricing). Nothing is made in Stripe's
   or PayPal's dashboards beforehand: a payment carries what is bought.
 - **What renews.** A period of 1, 6, 12, 24 or 36 months paid by card is a
   Stripe subscription; 1 or 12 months with PayPal a PayPal one (`renewsBy`,
@@ -2413,6 +2428,27 @@ platform, its own API):
   past the paid period (`RENEWAL_GRACE_DAYS`), once and not added up: a
   gateway charges on the period's last day or some hours later, and tries a
   declined card again, while the app goes on working.
+- **The free trial (320, migration `0222`).** An account's first plan by
+  Stripe starts free for the team's days (`planTrial`, Admin › Plans › Free
+  trial; lib/billing/trial.ts). The trial is a plan payment of its own, paid
+  with 0 and marked `trial_days`; its subscription keeps the plan's price,
+  and what Stripe charges at the trial's end, or when the client starts the
+  plan early, is a renewal of it that gives the whole period from that
+  moment. Once per account: the store's `startPlanTrial` looks again, with
+  the account locked, when the trial's page is completed, and a second one's
+  subscription is stopped before it charges. Until the first charge
+  `trialHolds` keeps the app from the stores, every file but the Android APK
+  and a plan's licence codes closed, and nothing counts the trial as a
+  payment (`listPlanPayments({ trial })`).
+- **A trial has no grace (320.8).** The app stops when the trial is over, until
+  it's paid: at that minute when it was cancelled (`endTrial` in
+  lib/billing/subscriptions.ts, wherever the stop came from), and at once when
+  the first charge is declined, with an email of its own (`trial_unpaid`).
+  Stripe charges about an hour after the trial's end, so while nothing was
+  heard the license runs `TRIAL_CHARGE_HOURS` (12) past it and the hourly
+  check asks. A charge heard in those hours counts from the trial's end; one
+  paid after the app stopped gives its whole period from that day. A plan in
+  its trial isn't moved to another account or app.
 - **Stopping.** `stopRenewals` asks the gateway to stop at the end of the
   paid period, and never fails what asked for it: the client's button, a
   deleted, moved or suspended app or account, a plan paid another way or
@@ -2470,7 +2506,8 @@ that work:
 - **Updates from Yallapp (76.6).** `License_Client` adds a newer release to
   WordPress's update list (`pre_set_site_transient_update_plugins`) and to
   "View version details" (`plugins_api`) from `GET /api/v1/plugin/update`
-  (Admin › Plugin releases), only while the plan is active: the platform
+  (Admin › App & plugin versions; 324 sent there from main by the Publish
+  plugins workflow, `build/README.md`), only while the plan is active: the platform
   answers 204 otherwise and the plugin doesn't ask. The answer is cached for
   12 hours (`yallapp_release`) and dropped with every license check. 0.4.8
   to 0.4.17 had no updater, so those sites install 0.4.18 by hand once.
@@ -3723,6 +3760,17 @@ hands them to `HostedContext.onFormAnswers` (the route emails the
 business); the plugin has its own `Form_Answers`. Answers to the chat are
 sent by the app itself as a chat message.
 
+318.5 A form speaks the app's languages: each field has `translations`
+(its label) and a `choice` field `option_translations`, by the option's own
+words and not its place, so options moved or taken away in the editor keep
+theirs; a Studio form's `translations` hold its button and the text after
+sending. The app is sent `options` in the main language, always, with
+`option_labels` beside them for what a person reads: the answer sent is the
+option itself, so the server checks it as before and the shop reads it in
+its own language. An app older than that shows the options. Studio's
+templates bring the words (`translating`, `lib/studio/demo-templates.ts`);
+an owner changes them on the dashboard's Translations page, choices too.
+
 ### One definition per block (83.1)
 
 Each block type has one definition in `lib/pages/blocks.ts`
@@ -3819,7 +3867,11 @@ without a new build. The app renders whatever the API sends.
   (hosted API, and the layout the plugin pulls, from plugin 0.4.19), never
   stored. The app (`lib/core/theme/fonts`) downloads them once, keeps them
   in its support folder and registers them with `FontLoader`; the web
-  preview lets the browser keep them. The dashboard's font picker
+  preview lets the browser keep them. 318.5 A widget that paints words
+  itself (`TextPainter`, the clothes looks' scenes) gets nothing from the
+  theme: it names the fonts behind the look's as well (`LookFace`,
+  `modules/shared/pages/looks/look_face.dart`), or Arabic letters are
+  empty boxes until the font is there. The dashboard's font picker
   (`components/font-picker.tsx`) searches `GET /api/v1/fonts` and draws
   each name in its own font as it scrolls into view. 97.2 The owner's own
   fonts (`own_fonts`, `lib/fonts/own.ts`): TrueType or OpenType files they
@@ -4428,5 +4480,10 @@ Where the documentation lives, for whoever brings it up to date next:
   of the plan and of buying away.
 - **The contract in the app** (`lib/contracts/in-app.ts`):
   `contracts.app_shown_at` starts the week and is cleared by the signature.
+  Everyone with a plan running gets one by itself (`lib/contracts/auto.ts`):
+  the setting `contractsStart` keeps when Yallapp's details were first there,
+  the queue sends a day after it, and `clients.contract_choice`
+  (`not_needed`) keeps an account out, as `signsWithYallapp` does an agency's
+  client and the demo account.
 - **The watch** (`lib/owner/watch.ts`): a token of its own (`yh1.`), its orders
   read and moved by the phone's handlers.

@@ -10,6 +10,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { appPlan } from "@/lib/entitlements";
 import { formatStorage } from "@/lib/plans";
+import { planFamilyFor } from "@/lib/regular-editor";
 import { addonTotals } from "@/lib/addons/effects";
 import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
@@ -42,7 +43,7 @@ const TASK_KEY = { new: "addons.taskNew", in_progress: "addons.taskInProgress", 
  * renewal on the Plan page).
  */
 export default async function AddonsPage({ searchParams }: PageProps<"/dashboard/addons">) {
-  const { app, client, license, user } = await requireClient("billing");
+  const { app, apps, client, license, user } = await requireClient("billing");
   const support = await supportContact();
   const text = await dashboardText();
   const { t, lang } = text;
@@ -56,7 +57,8 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   const renewals = app && owned.length ? renewalRows(shownSubscriptions(await store.listYallappSubscriptions({ clientId: client.id, appId: app.id, limit: 50 }), now), { license, addons: owned }, now) : [];
   const plan = license ? await appPlan(store, license, now) : null;
   const plans = await getPlans(store);
-  const family = app?.section === "studio" ? "studio" : "regular";
+  // 323 Before the first app, Studio's for an account that makes Studio projects only.
+  const family = await planFamilyFor(store, { client, app, apps });
   // 92.6b A client under an active agency buys add-ons from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
   const agencyPay = `${licensePath(app)}#agency-pay`;

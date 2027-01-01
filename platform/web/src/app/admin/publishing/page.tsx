@@ -5,7 +5,6 @@ import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
 import { Badge, btn, formatDate, formatDateTime } from "@/components/ui";
 import { appLabel } from "@/lib/app/label";
-import { appPlanActive } from "@/lib/license/status";
 import { appTypeName } from "@/lib/app/kinds";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -22,7 +21,7 @@ import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { encryptionKey } from "@/lib/env";
 import { REJECTION_GUIDELINE } from "@/lib/publishing/review";
 import { REJECTION_REASONS, type CourierHubSetting, type PublishingStore, type App, type Client, type PublishingEvent, type PublishingRequest, type User } from "@/lib/data/types";
-import { publishingTeamEmail } from "@/lib/publishing/service";
+import { publishingTeamEmail, reachesTeam } from "@/lib/publishing/service";
 import { accountCounts, appAccountId, readAccounts } from "@/lib/publishing/accounts";
 import { ACCOUNT_STEP_TEXT, accountSteps } from "@/lib/publishing/account-steps";
 import type { Build, PublishingAccount } from "@/lib/data/types";
@@ -85,9 +84,9 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   ]);
   const appsPerAccount = accountCounts(everyApp);
   const accountOf = (app: App | null) => (app ? (accounts.find((a) => a.id === appAccountId(app)) ?? null) : null);
-  // 187 Which requests' apps have a paid plan running now; the others wait for it, apart from the queue.
+  // 187 Which requests' apps have a paid plan running now; the others wait for it, apart from the queue (320 so do those in a free trial).
   const now = new Date();
-  const paidApps = new Set((await Promise.all(all.map(async (r) => ((await appPlanActive(store, { id: r.appId, clientId: r.clientId }, now)) ? r.appId : null)))).filter((id): id is string => id !== null));
+  const paidApps = new Set((await Promise.all(all.map(async (r) => ((await reachesTeam(store, { id: r.appId, clientId: r.clientId }, now)) ? r.appId : null)))).filter((id): id is string => id !== null));
   const waiting = (r: PublishingRequest) => !paidApps.has(r.appId) && !isLiveEverywhere(r);
   const inProgress = (r: PublishingRequest) => !isLiveEverywhere(r) && !waiting(r);
   // 283.11 The versions that need the team's hands on Google Play, the longest waiting first.

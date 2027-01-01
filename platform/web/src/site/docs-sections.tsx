@@ -18,6 +18,7 @@ import { DASHBOARD_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/m
 import { screenAltFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
+import { siteRegularOpen } from "@/lib/studio-only";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
@@ -88,9 +89,16 @@ export function DocsStart({ lang, w }: PageSectionProps) {
   );
 }
 
-/** Every article by its group, with the titles as edited in the admin. */
+/** The regular editor's own guide. */
+const REGULAR_GUIDE = "/docs/pages-and-look";
+
+/**
+ * Every article by its group, with the titles as edited in the admin. 323 While the regular editor isn't offered,
+ * without its own guide: its customers find it in the menu, the search and their dashboard.
+ */
 export async function DocsGroups({ lang }: PageSectionProps) {
-  const groups = await docsNavGroups(lang);
+  const [all, regular] = await Promise.all([docsNavGroups(lang), siteRegularOpen()]);
+  const groups = regular ? all : all.map((group) => ({ ...group, links: group.links.filter((link) => link.href !== localePath(lang, REGULAR_GUIDE)) }));
   return groups.map((group) => (
     <section key={group.section} aria-labelledby={`docs-${group.section}`} className="flex flex-col gap-3 rounded-[20px] border border-line bg-white p-5 sm:p-7">
       <h2 id={`docs-${group.section}`} className="m-0 flex items-center gap-2.5 text-xl font-bold">

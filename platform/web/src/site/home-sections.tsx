@@ -3,6 +3,7 @@ import { cache } from "react";
 import Link from "next/link";
 import { plansForSale } from "@/lib/plans";
 import { StudioPlansBand } from "./studio-plans-band";
+import { cardTrial, TrialNote } from "./trial";
 import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { brandCaps } from "@/components/brand-caps";
@@ -14,6 +15,8 @@ import { APP_STORES } from "@/lib/stores";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { visitorPriceView } from "@/lib/billing/display";
+import { siteTrial } from "@/lib/site-trial";
+import { siteTexts } from "@/lib/studio-only";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getSiteContent } from "@/lib/content/get";
@@ -40,6 +43,10 @@ import { BusinessAppSection } from "./business-app";
  * sections (src/site/editor), their texts changed where the team changed
  * them. `w` gives a field's text as it shows (in the editor, marked for
  * editing in place), `v` the plain text.
+ *
+ * 323 While the regular editor is closed to new customers
+ * (lib/studio-only.ts): Yallapp Studio's plans alone, and its apps' screens
+ * in place of the regular apps'.
  */
 
 export interface HomeSectionProps {
@@ -67,6 +74,8 @@ const FAN: { screen: AppScreen; x: number; y: number; z: number; r: number }[] =
   { screen: "store-home", x: 115, y: 10, z: -60, r: 5 },
   { screen: "academy-home", x: 230, y: 40, z: -160, r: 11 },
 ];
+/** 323 The fan's regular demos, each with a Studio demo of its kind in its place. */
+const STUDIO_FAN: Partial<Record<AppScreen, AppScreen>> = { "store-home": "clothes-sig-c-home", "academy-home": "rawaq-home" };
 
 /** The notices the hero's cards take turns showing: the demos' own apps (their names and colours), and "your store". */
 function heroNotices(lang: Lang): HeroNotice[] {
@@ -87,12 +96,12 @@ export const homeData = cache(async (lang: Lang) => {
   // 32 The same plans as the pricing page.
   const store = await getStore();
   // 52 Prices in the visitor's currency: 291.2 dollars as rendered, converted in the browser.
-  const [all, view] = await Promise.all([effectivePlans(store), visitorPriceView(store)]);
-  // 133 The plans for sale, in the team's order.
-  const plans = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
+  const [all, view, trial, { open }] = await Promise.all([effectivePlans(store), visitorPriceView(store), siteTrial(), siteTexts(lang)]);
+  // 133 The plans for sale, in the team's order; 323 none while they aren't offered.
+  const plans = open ? plansForSale(all, "regular").map((plan) => planFor(lang, plan)) : [];
   // 103R Yallapp Studio's own plans under the regular ones: the ones the team offers.
   const studioPlans = plansForSale(all, "studio").map((plan) => planFor(lang, plan));
-  return { contact, view, plans, studioPlans };
+  return { open, contact, view, plans, studioPlans, trial };
 });
 
 /**
@@ -101,8 +110,7 @@ export const homeData = cache(async (lang: Lang) => {
  * (with its translations) and the site's own words.
  */
 export const homeWords = cache(async (lang: Lang): Promise<Record<string, Record<string, string>>> => {
-  const [text, band] = await Promise.all([getSiteContent("home", lang), getSiteContent("contact-band", lang)]);
-  const m = messagesFor(lang);
+  const [text, band, { m }] = await Promise.all([getSiteContent("home", lang), getSiteContent("contact-band", lang), siteTexts(lang)]);
   const h = m.home;
   const s = m.studio;
   const b = m.businessApp;
@@ -129,7 +137,8 @@ const optional = (props: HomeSectionProps, field: string) => (props.v(field) ? p
 
 /** The hero: a stage in the site's theme (Ivory light, Midnight dark), the title with its turning word, and a fan of real app screens (home-motion.tsx, globals.css). */
 export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
-  const { contact } = await homeData(lang);
+  const { contact, open } = await homeData(lang);
+  const fan = open ? FAN : FAN.map((phone) => ({ ...phone, screen: STUDIO_FAN[phone.screen] ?? phone.screen }));
   // The words take turns only in the title they were written for: the default title, or one edited with its words.
   const page = contentPage("home")!;
   const defaults = lang === "en" ? page.defaults : { ...page.defaults, ...translatedDefaults(page, lang) };
@@ -154,23 +163,26 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
             <span aria-hidden="true" className="hero-ping relative h-[22px] w-[22px] flex-none rounded-full bg-ember" />
             {w("badge")}
           </span>
-          <h1
-            id="hero-title"
-            className="hero-title m-0 font-extrabold text-balance text-midnight"
-            style={titleParts ? ({ "--hero-chars": Math.max(...titleParts.words.map((word) => word.length), 10) } as CSSProperties) : undefined}
-          >
-            {titleParts ? (
-              <>
-                <span className="sr-only">{title}</span>
-                <span aria-hidden="true">
-                  {titleParts.lead} <RotatingWord words={titleParts.words} />
-                  <span className="block">{titleParts.rest}</span>
-                </span>
-              </>
-            ) : (
-              w("title")
-            )}
-          </h1>
+          {titleParts ? (
+            <>
+              {/* 322 One sentence for screen readers and search engines, with the words people search for (the team's own title as it is); the title with its turning word is drawn beside it, for the eye only. */}
+              <h1 id="hero-title" className="sr-only">
+                {title === defaults.title ? h.heroHeading : title}
+              </h1>
+              <div
+                aria-hidden="true"
+                className="hero-title m-0 font-extrabold text-balance text-midnight"
+                style={{ "--hero-chars": Math.max(...titleParts.words.map((word) => word.length), 10) } as CSSProperties}
+              >
+                {titleParts.lead} <RotatingWord words={titleParts.words} />
+                <span className="block">{titleParts.rest}</span>
+              </div>
+            </>
+          ) : (
+            <h1 id="hero-title" className="hero-title m-0 font-extrabold text-balance text-midnight">
+              {w("title")}
+            </h1>
+          )}
           <p className="m-0 max-w-[34em] text-[17px] leading-[1.7] text-ink-4 sm:text-[19px]">{w("intro")}</p>
           <div className="flex flex-wrap gap-3">
             <WhatsAppLink
@@ -195,7 +207,7 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           </div>
         </div>
         <HeroStage notices={notices} label={h.appsGroup}>
-          {FAN.map((phone) => ({ ...phone, screen: screenFor(phone.screen, lang) })).map((phone, index) => (
+          {fan.map((phone) => ({ ...phone, screen: screenFor(phone.screen, lang) })).map((phone, index) => (
             <div
               key={phone.screen}
               className="hero-phone"
@@ -237,13 +249,13 @@ export function HomeWorksWith({ lang, w }: HomeSectionProps) {
   );
 }
 
-export function HomeSolutions(props: HomeSectionProps) {
+export async function HomeSolutions(props: HomeSectionProps) {
   const { lang, w } = props;
-  const m = messagesFor(lang);
+  const { m, say } = await siteTexts(lang);
   const s = m.studio;
   const lp = (path: string) => localePath(lang, path);
   const alt = screenAltFor(lang);
-  const solutions = solutionsFor(lang);
+  const solutions = say(solutionsFor(lang));
   // The home's Studio kinds (lib/studio/home-kinds.ts), each with its main look's pictures.
   const cards: Partial<Record<string, { name: string; line: string }>> = m.home.studioCards;
   const studioKinds = HOME_STUDIO_KINDS.flatMap(({ id, look }) => {
@@ -382,22 +394,32 @@ export function HomeStudio({ lang, w }: HomeSectionProps) {
   );
 }
 
-export function HomeFeatures(props: HomeSectionProps) {
+export async function HomeFeatures(props: HomeSectionProps) {
   const { lang, w } = props;
-  const h = messagesFor(lang).home;
+  const { open, m, say } = await siteTexts(lang);
+  const h = m.home;
   const lp = (path: string) => localePath(lang, path);
   const alt = screenAltFor(lang);
-  const features = featureGroupsFor(lang)
+  const features = say(featureGroupsFor(lang))
     .flatMap((g) => g.features)
     .slice(0, 6);
   /** The looks a client can pick, shown side by side. */
-  const looks = [
+  const regularLooks = [
     { screen: "store-home", caption: h.lookClassic },
     { screen: "store-home-bold", caption: h.lookBold },
     { screen: "store-home-minimal", caption: h.lookMinimal },
     { screen: "academy-home-dark", caption: h.lookDark },
     { screen: "academy-home-ar", caption: h.lookArabic },
   ] as const;
+  /** 323 Studio's own, each a kind of app in one of its designs. */
+  const studioLooks = [
+    { screen: "clothes-sig-c-home", caption: m.nav.storyClothes },
+    { screen: "premium-home", caption: m.nav.storyAcademy },
+    { screen: "furniture-sig-c-home", caption: m.nav.storyFurniture },
+    { screen: "school-sig-a-home-dark", caption: h.lookDark },
+    { screen: "showroom-raya-home-ar", caption: h.lookArabic },
+  ] as const;
+  const looks = open ? regularLooks : studioLooks;
   return (
     <Section>
       <SectionTitle title={w("title")} text={optional(props, "text")} />
@@ -453,22 +475,26 @@ export function HomeIntegrations(props: HomeSectionProps) {
   );
 }
 
-export function HomeDashboard(props: HomeSectionProps) {
+export async function HomeDashboard(props: HomeSectionProps) {
   const { lang, w } = props;
-  const h = messagesFor(lang).home;
+  const { open, m } = await siteTexts(lang);
+  const h = m.home;
   const alt = screenAltFor(lang);
+  // 323 A Studio project's own dashboard while the regular editor isn't offered.
+  const screen = open ? "dashboard-pages" : "studio-project";
   const bold = { b: (chunk: string) => <b className="text-midnight">{chunk}</b> };
   return (
     <Section>
       <SectionTitle title={w("title")} text={optional(props, "text")} />
-      <BrowserFrame screen="dashboard-pages" lang={lang} path={DASHBOARD_PATHS["dashboard-pages"]} alt={alt["dashboard-pages"]} />
+      <BrowserFrame screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]" data-reveal-group="">
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
+          {/* 323 These two pictures are of the regular apps' dashboard, its menu and plan in sight. */}
+          {open ? <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} /> : null}
           <p className="m-0 text-[15px] text-ink-4">{richText(h.setup, bold)}</p>
         </div>
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
+          {open ? <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} /> : null}
           <p className="m-0 text-[15px] text-ink-4">{richText(h.builds, bold)}</p>
         </div>
       </div>
@@ -491,10 +517,10 @@ export function HomeCompare(props: HomeSectionProps) {
   );
 }
 
-export function HomeSteps({ lang, w }: HomeSectionProps) {
-  const m = messagesFor(lang);
+export async function HomeSteps({ lang, w }: HomeSectionProps) {
+  const { m, say } = await siteTexts(lang);
   const lp = (path: string) => localePath(lang, path);
-  const steps = stepsFor(lang);
+  const steps = say(stepsFor(lang));
   return (
     <Section>
       <SectionTitle title={w("title")} />
@@ -531,21 +557,24 @@ export function HomeSteps({ lang, w }: HomeSectionProps) {
 
 /** 205 Studio's own plans as on the pricing page: compact cards on its night band; Studio's first, the owner's rule for every page with prices. */
 export async function HomeStudioPlans({ lang, w }: HomeSectionProps) {
-  const { studioPlans, view, contact } = await homeData(lang);
-  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
+  const { studioPlans, view, contact, trial } = await homeData(lang);
+  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} trial={trial} label={(await siteTexts(lang)).m.studio.plansTitle} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
 }
 
+/** The regular apps' plans; 323 nothing while they aren't offered: Studio's band says its own (HomeStudioPlans). */
 export async function HomePlans(props: HomeSectionProps) {
   const { lang, w } = props;
-  const { plans, view } = await homeData(lang);
+  const { open, plans, view, trial } = await homeData(lang);
+  if (!open) return null;
   const lp = (path: string) => localePath(lang, path);
   return (
     <Section tinted id="plans">
       <SectionTitle title={w("title")} text={optional(props, "text")} />
       {/* The plans' limits count up as they come into view (StoryEffects). */}
       <div data-reveal="">
-        <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} />
+        <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} trialOf={cardTrial(trial, view, lang, "m-0 -mt-3 text-[14px] leading-snug font-semibold text-ink-2")} />
       </div>
+      <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="m-0 max-w-[860px] text-[15px] leading-relaxed text-ink-4" />
       <div data-currency-note="" className="text-ink-4">
         <CurrencyNote lang={lang} />
       </div>

@@ -72,6 +72,7 @@ const str = (formData: FormData, name: string) => String(formData.get(name) ?? "
 
 const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   yallaProducts: "Yalla LMS & theme prices and discounts",
+  planTrial: "the free trial",
   otp: "sign-in codes",
   smtp: "email server",
   iyzico: "Yallapp's iyzico account",
@@ -775,8 +776,8 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
   const errors: Record<string, string> = { ...texts.errors, ...limits.errors };
   const pages = readLimit(values.studioPages!);
   if (pages === undefined || (pages !== null && (pages < 1 || pages > 20))) errors.studioPages = "Enter 1 to 20 pages, or leave it empty for no limit.";
-  // Offered with its own name only.
-  if (offered && !errors.name && texts.texts.name === PLAN_INFO[plan].name) errors.name = "Give the plan its own name before offering it.";
+  // Offered with its own name only; 323.7 the plan we offer ourselves (Studio App Real Estate) has one from the start.
+  if (offered && !errors.name && texts.texts.name === PLAN_INFO[plan].name && !PLAN_INFO[plan].offered) errors.name = "Give the plan its own name before offering it.";
   if (Object.keys(errors).length) return { errors, values, message: "Check the fields marked below. Nothing was saved." };
 
   // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.

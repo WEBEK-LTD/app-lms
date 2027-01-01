@@ -181,6 +181,29 @@ make them.
   the pages, the languages), only when what shows changed; once a month for
   the content; or with Make again.
 
+## Publishing our plugins and theme (324)
+
+`.github/workflows/plugin-release.yml` (Actions › Publish plugins) builds the
+Yallapp plugin, Yalla LMS, the Yalla theme or Yalla Exams from main and sends
+it to the platform, where it becomes a release in Admin › App & plugin
+versions, as if its zip had been uploaded there. Name the products in the
+order they should come out (`yalla_lms,yalla_theme`: the theme's sample
+content is in Yalla LMS). Run it only once the owner has said to release:
+published, customers' websites are offered the new version on their next
+check. "Draft" leaves the last step to the team in the admin.
+
+- The version, what it needs and its change notes come from the product's own
+  files (`python3 build/scripts/plugin_release.py check` lists them); a version
+  without notes isn't sent.
+- What the version needs from the site (a new file it downloads, a new
+  address) must be live first: publish the site, then the plugin.
+- A version sent again with the same file changes nothing; with another file
+  it's refused: raise the version.
+- No password: GitHub signs a token for each run, and the platform takes it
+  only from this file on main, run by hand on GitHub's own machines
+  (`platform/web/src/lib/releases/workflow.ts`). Each release is in the audit
+  log with who ran it.
+
 ## What clients do once
 
 Clients who chose "Publish it for me" (dashboard › Publishing) do none of

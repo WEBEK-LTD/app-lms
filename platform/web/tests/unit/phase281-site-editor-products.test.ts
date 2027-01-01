@@ -187,24 +187,25 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * downloads and designer; the designer's new ids made the same), and the pages around them that share
  * their code. A later change to a page's own content changes these on purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 320 Yallapp Studio's page again on 30 December 2026: only React's ids, after the free trial's place under the plans.
  * 302 The developers page counts one more endpoint, the courier's days.
  * 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 312 And Nakhla School's look D among the school's: its only change.
  * 313 The Studio demos page shows the flower shop's looks C to F too, under its "More looks".
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  "yallapp-studio": { en: "e6f5e8e2b9fb9621e32ea5f9ec0112496d9e89489aed5cbce67589973b546abd", ar: "2530aed8a15be39d6eded3a7f4602d0b168b523e5a546e57a495cd9d2e1d9b67", tr: "9a57e3b37692943c2f5b19b69c0a5c0de2a17601dd736a6f66177b90eac76c3e" },
-  "yallapp-courier": { en: "bd6969b44acba3fb5be9c99d79737bc8b82b7ee9f67128c357e24b98a722dc1e", ar: "0e427180a71a496ec11f14b8a03992e5e7ca2d2953630ea60952261ee82386f5", tr: "054cfee4fa799c4a7f3d49e52abe173a3f922a2456289acecacf276d707c1e62" },
-  "yallapp-community": { en: "031d6b74f9ac6faf439244ec4042f3308fde41980d9c7e03c01c168ed8daaf38", ar: "ada76f42397c28bed7154c7ca8f5fd0e66326ec1d059d2fc5533a64e4cc0bea9", tr: "123640ef59e1591dd86b2956ededf96b9194a8a9f7df4239685cf2094af76d3c" },
-  demo: { en: "c84e6d4e2b4a09ef4a4ed5a8dc6469cfa5c3253e2c2e5895f51e9b44921d9842", ar: "04ba2bdf717ecde0c9941cee72adb92480f3395be1367d52232bef4c333fd134", tr: "d3e603cb1e387ad54a48f4c695d9091bad8cc39fc2c50c9403dae367799f6a6f" },
-  "demo-studio": { en: "3828f2307e0b7c739f10335580976f58348ffe39c0a85edd5eb50134cff6ef65", ar: "1dda2e4303f1195f46edeb90c235597e4eb1b87e3fde1bfcb3f9eeb35a4399c7", tr: "95a86f1007ac875c3fd9709cfc7862ca9824ad9b77c5eb13cbaa2b05b2a16417" },
-  designers: { en: "9ddf8be46d85bc32ece94eaf7ee13ff48fc0eb581f8cc72377e61880bb68f475", ar: "ba18fd63254b950740d120a975d2d6649da5b8767c5f3172c88569f697cbfb6c", tr: "4850b6e94db65ab264210b6c5eb201857ef0675916a100d2427e86f1dcfb704b" },
-  developers: { en: "a439605eda7dabe86cc71e457e3bc58cad3034421872715acbb91e505394e9c5", ar: "44d94f745db7f45585f434e67b177b91ca0e6e9c4cc7ca8ed803bf9949bc884a", tr: "27724a2b9e8ac00a5961b3257174533cdb442c0ce18041c78df14b9234a70cf2" },
-  compare: { en: "ed2be326686199b63a1b7ae9d06046654edc6d42739c05bc527ba0d62bf91c4f", ar: "cd314f06a96a8ebc5e8de21c02561c84728c259b934b111507e29559aedc8750", tr: "740d4a0a5d89a92f613329c8b48d672f73348e510e8d813bd3e475f03b1c18ff" },
-  "demo-unavailable": { en: "b6ced8caa5cfa29c63df711e9691a8c954402b5c774892466d336d1ede5c7237", ar: "1a4b9fd00bc873eb751c6fd9ba786be273c24a5ff997b35e2e83f80b4d773e46", tr: "793b6b09cb95c455085332609f1f30866e19bbb2a8917d9a0bb741fe19ec619c" },
-  "demo-studio-unavailable": { en: "7e4d44565f849e362223366273759a9b0c00858cee897f492f0a699f5aa6ca6e", ar: "849d51b7f2f85558e93a2fd05c001518b87ffa05de6a4b2edc2c05c8f6dd1d45", tr: "deb544904aa318d29e84017ef89596f3ac6c979e8779c5d55f979388b70a0b23" },
-  "compare-one": { en: "d467b4abeca0d3af76b88f5f1769fa14eeb2414e8750401b9be48316a80c26dc", ar: "a9b65eaedf021d01dcd892e6c44b57568d78db455d74f54436d489464a05b835", tr: "c14e5976466311dffd05fe2b6c373c03208f5efe3517a49889e53c2aa509c21a" },
-  "compare-duo": { en: "4ba922ca992d530510391aeaa0c32d8ddee4ada1452f0fc3bb1b4a380d9b8078", ar: "8670682fcbc2a9af474b34e369b7e96cb26cb38fe911b643478559519df61d0a", tr: "6559c6b11a4ba97540b74220de40a64dc1f1b90f6829a985811eceaa3bbeb11d" },
+  "yallapp-studio": { en: "f5e7f44093df4254cc5f32c9417dc242ba9727050f35d1169b446688bb11eea0", ar: "fc34172dffd0a92fbee10f556756c83a0f0e38706a5002735f362d34b2205ac7", tr: "f7759ea42cc0b4cd27913c21b8f1d4536b248fe95822c46fe98b5adb57175b97" },
+  "yallapp-courier": { en: "faa72f3622d69bff5167734fdc1f9112e6da1b698deefb87790b3f91affba3e1", ar: "600b6b4ea4a8dd968a4e8d4d763d2d759aa590155b0f755fa72cc1b84cd550ee", tr: "74b331786bff59ad18cb2d8ca152c7c93eda9bfc5531b75d54bf2958c7320e10" },
+  "yallapp-community": { en: "4b7a76e4dfdaf672e4d96824c677e33cdeef552e458d032db27e084ed6f86a92", ar: "e03678949265205e41f39e31748d87c06a73baf76188f8ed374c36d85aecadd7", tr: "71848d5b47263658f16e2ae02c8891b3fa3f2d735c3133ea067fa62cba247710" },
+  demo: { en: "84baaaa604dde7b61669a4476fe222fafb2533a150c61e61a033716db1671d55", ar: "3fab0742b3526fb8409b5bbe3d14c5e57d4c08a56a6a497490966fa7e35d5f98", tr: "ed7a4252664093cb68d8315e2c289a9a00f2f8e64e7b3cdae49416e345ffab9b" },
+  "demo-studio": { en: "7fd454767ce820b460c18b925c433f7eed8fd4f1a9e39af08833f68d72ce03c7", ar: "efd60411f8b5620027d52f7d59cfbaf5cbf2ea3411ded450034a828dbc80130d", tr: "f7d5211e13d9e65cd1eabfd4990c2ae4eae198415727c784c22ff6d93a1c546f" },
+  designers: { en: "7170150b146e4c18346860736d3db1157d7bc0d78ca4b7279ae5cc6d498689cb", ar: "1d05b7a85fc5613cf84d65cf13fc8fc565d3f9599c324929f79f79eb64091fae", tr: "3c7e8d9b83b969db518f0b58c135b27ad0cc14349acec9a8f802b2f6cf27f0f9" },
+  developers: { en: "937290dd31c7b38bab456df97a048c1bb7c0c4321f1b6faf9df7566e3dddd8ee", ar: "cf5f6b9961fcf997305eee0a58335a61a6c9eabcba786b85ab1d64db38fa2f02", tr: "e8d2898aec8e81ebf70c9ff1936ccdf081de3a34862ecefb4a46ca7fcf65c705" },
+  compare: { en: "adf90074f83ca91cce94ba01db5ceb44250585ce266e80ccd574ee94259c49bd", ar: "c395ada1aae39a8b327acfff4a0ddb01f06c9089520a59277e5c3623ee5860c8", tr: "e51d09904df531a37ca6ebc715ffdfb19877d0ed03a49d67ce5a4d7ec16ee4aa" },
+  "demo-unavailable": { en: "b0abf6b945d5ea40b5a08e30da5a0565bb4b6d9870a7e392c186bfa398d36355", ar: "52a44c91e1cd1db5da779b67c3cebf1859ac4ca3b0294b75ef483ef0d8b62853", tr: "9c8a16beab17c4dc1f44aebf28cd10b0eb498abcdb20bd6a10b89391940db527" },
+  "demo-studio-unavailable": { en: "0e8f1c5dcff906362f9f7d598affd6516e913baa2c9fc318e8c21dbf17b7a322", ar: "d055f468c9b12149476fd485bbdcdb78f4640c5f5c7752e27e4d87e25f61f217", tr: "c9ef832821e7f364d67e9d1d0ddd463c1702e5ac6ec9f2a67e6cf532e2d28230" },
+  "compare-one": { en: "930ed5b5801d010e6ca9c885f5690b56c4d175258d4abae6ce9670d16b5d0db3", ar: "f598464eea43b9f7b8b9fb42d6fc70081042356af71057bbe6f94fc47624860e", tr: "e0f3a953603b177b558da167debb2ab91f5acc499aa3f0244372bcb869e8e814" },
+  "compare-duo": { en: "13b5a2cb3f4a2d495e8b7939f3280e40325104bcfaa6f8ea55648fcf82b417a4", ar: "2fe75b6553fee457dc199eb709e9d09b277330649d2d2107444f1669e182a6b3", tr: "69842c6c804bc5bd0b7031abed4866357a2567a01f5f5187d536a95c903b9726" },
 };
 
 /** Text as React writes it in HTML. */

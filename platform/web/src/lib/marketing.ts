@@ -766,7 +766,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
   {
     kind: "academy",
     summary: "Courses, lessons, quizzes, progress and certificates.",
-    audience: "Online academies, training centres, coaches and schools.",
+    audience: "Online academies, training centres, coaches and schools that want a course app in their own name.",
     screens: ["academy-home", "academy-course", "academy-lesson"],
     sources: [
       "WordPress with Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash",
@@ -817,11 +817,29 @@ const SOLUTION_COPY: SolutionCopy[] = [
       { href: "/docs/thinkific", label: "Connect Thinkific" },
       { href: "/docs/courses", label: "Courses without a website" },
     ],
+    faq: [
+      {
+        q: "How do I turn my online courses into a mobile app?",
+        a: "Choose the Academy type and connect what you use: the Yallapp plugin for Tutor LMS, LearnDash, LearnPress and the other course plugins on WordPress, or an API key for Teachable or Thinkific. Your courses, lessons and students' progress show in an app with your academy's name.",
+      },
+      {
+        q: "Can I have a course app without a website?",
+        a: "Yes. Add your courses, sections, lessons and quizzes on the dashboard's Courses page. A lesson's video comes from your Media library, YouTube, Vimeo or a video file's address, and students who finish a course get a certificate when you turn it on.",
+      },
+      {
+        q: "Are my video lessons protected?",
+        a: "Uploaded videos play from links that expire, with a watermark of the student's number. Screenshots and screen recording are blocked on Android; on iPhone the video hides while the screen is recorded.",
+      },
+      {
+        q: "Can students buy courses in the app?",
+        a: "Yes. With in-app purchases, on the plans that include them (see the Pricing page), they buy your paid courses through Google Play and the App Store. Without them, paid courses are bought on Android only, as Apple's rules require. Free courses take one tap on both.",
+      },
+    ],
   },
   {
     kind: "store",
     summary: "Products, cart, checkout and orders.",
-    audience: "Shops, florists, boutiques and brands that sell physical or digital products.",
+    audience: "Online shops, florists, boutiques and brands that want their own mobile app for physical or digital products.",
     screens: ["store-home", "store-product", "store-cart"],
     sources: [
       "WordPress with WooCommerce",
@@ -882,11 +900,29 @@ const SOLUTION_COPY: SolutionCopy[] = [
       { href: "/docs/delivery-and-offers", label: "Delivery days, gifts and flash sales" },
       { href: "/docs/card-payments", label: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal" },
     ],
+    faq: [
+      {
+        q: "How do I make a mobile app for my online store?",
+        a: "Create your account, start a Store project and connect your shop as its content source: WooCommerce with the Yallapp plugin, or Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla or Zid. Add your name, icon and colors, then build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
+      },
+      {
+        q: "Does my WooCommerce or Shopify store stay as it is?",
+        a: "Yes. You keep running it where you do today, and the app reads its products, prices and stock live. Customers pay on your store's own checkout.",
+      },
+      {
+        q: "Can I have a store app without a website?",
+        a: "Yes. Start your project without a website, then add your products, photos, prices and stock in its dashboard. Customers pay by card on a secure page of your provider: iyzico, Kashier, Fawaterk, Stripe or PayPal. Each paid order reaches you by email and on the Orders page.",
+      },
+      {
+        q: "Can customers follow their orders in the app?",
+        a: "They see their orders in the app. With WooCommerce, or products managed in Yallapp, they also get a notification when an order is completed or cancelled, and when its tracking is added.",
+      },
+    ],
   },
   {
     kind: "restaurant",
     summary: "A menu with options, pickup or delivery, and order tracking.",
-    audience: "Restaurants, cafés, bakeries and kitchens that take orders for pickup or delivery.",
+    audience: "Restaurants, cafés, bakeries and kitchens that want their own branded ordering app, for pickup or delivery.",
     screens: ["restaurant-menu", "restaurant-dish", "restaurant-order"],
     sources: [
       "No website: the menu, opening hours, pickup and delivery managed in the Yallapp dashboard",
@@ -931,6 +967,24 @@ const SOLUTION_COPY: SolutionCopy[] = [
     docs: [
       { href: "/docs/restaurants", label: "Restaurants and cafés: menu, delivery, kitchen" },
       { href: "/docs/card-payments", label: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal" },
+    ],
+    faq: [
+      {
+        q: "How do I get an ordering app for my restaurant?",
+        a: "Create your account and start a Restaurant & café project; you don't need a website. Add your dishes with their options and prices, set your opening hours, pickup and delivery, and build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
+      },
+      {
+        q: "Can customers order pickup and delivery from the same app?",
+        a: "Yes, as you set them: pickup with your address, and delivery with its fee, a minimum order and the districts or postcodes you deliver to. When you're closed, the app says when you open, and can take orders for later.",
+      },
+      {
+        q: "How do orders reach the kitchen?",
+        a: "Paid orders appear on the Kitchen page with what was chosen, pickup or delivery, the time and the address, and you get an email for each one. One button moves an order on: preparing, ready, out for delivery, completed. The customer gets a notification at each step.",
+      },
+      {
+        q: "How do customers pay, and where does the money go?",
+        a: "By card, on a secure page of your provider: iyzico, Kashier, Fawaterk, Stripe or PayPal, on Android and iPhone. The money goes straight into your own payment account.",
+      },
     ],
   },
   {
@@ -1329,7 +1383,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
     kind: "delivery",
     pageName: "Delivery",
     summary: "Parcels sent, tracked live and delivered, with an app for your couriers.",
-    audience: "Delivery and courier companies, and shops that deliver their own orders.",
+    audience: "Courier, shipping and delivery companies, and shops that deliver their own orders.",
     // 130.49 Sahm Express as it is now, its Signature look A: the home, the parcel on its way and the courier's job.
     screens: ["sahm-home", "sahm-tracking", "sahm-job"],
     sources: ["No website: services, prices, couriers and shipments managed in Yallapp Studio"],
@@ -1381,12 +1435,16 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
     ],
     faq: [
       {
+        q: "How does a courier tracking app work?",
+        a: "The customer sends a parcel in your app, and a courier takes the job in theirs. While the parcel is on the way and the courier has the job open, the customer follows it on the map, with a notification at every step. You run the shipments, couriers and prices from one dashboard. It comes on the plans that include delivery: see the Pricing page.",
+      },
+      {
         q: "Do my couriers need an app of their own?",
         a: "No. They can use Yallapp Courier, Yallapp's app for the couriers of every company on Yallapp, or a courier app built under your company's name. You choose in Delivery settings, under Where couriers work.",
       },
       {
         q: "When can couriers download Yallapp Courier?",
-        a: "Yallapp Courier is on Google Play now, and it's coming to the App Store. Until then, couriers with an iPhone can work in the courier mode of your own app.",
+        a: "Yallapp Courier is on Google Play now, and it's coming to the App Store. Until then, couriers with an iPhone can use a courier app built under your company's name.",
       },
       {
         q: "Does the customer see the courier all the time?",
@@ -1571,7 +1629,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
     kind: "rides",
     pageName: "Ride and taxi",
     summary: "Riders ask for a ride on the map, drivers take it, and both follow it live.",
-    audience: "Ride hailing and taxi companies.",
+    audience: "Taxi and ride hailing companies that want an app in their own name.",
     // 130.49 Masar Rides and Lamha Taxi as they are now, their Signature looks A.
     screens: ["masar-home", "lamha-home", "lamha-ride"],
     sources: ["No website: vehicle types, fares, drivers and rides managed in Yallapp Studio"],
@@ -1621,6 +1679,10 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       { href: "/docs/yallapp-studio", label: "Yallapp Studio" },
     ],
     faq: [
+      {
+        q: "How do I get a white-label taxi app for my company?",
+        a: "You make it in Yallapp Studio, with your company's name, icon and colors: one app for your riders and a separate one for your drivers. Set your vehicle types, fares and areas, approve your drivers, then build both apps. It comes on the plans that include rides: see the Pricing page.",
+      },
       {
         q: "Do drivers use a separate app?",
         a: "Yes. Your drivers have their own app under your company's name, with their offers, rides and earnings.",
@@ -1697,6 +1759,10 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       { href: "/docs/yallapp-studio", label: "Yallapp Studio" },
     ],
     faq: [
+      {
+        q: "Can my school have its own app for parents?",
+        a: "Yes, in your school's name. Parents follow each child's timetable, homework, grades, attendance, fees and bus, students see their own day, and teachers and staff work in a staff app. It comes on the plans that include schools: see the Pricing page.",
+      },
       {
         q: "Can parents with several children use one account?",
         a: "Yes. A parent switches between their children in the app and sees each child's day.",
@@ -2749,7 +2815,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "I use WordPress. What do I install?",
-        a: "The Yallapp plugin, from your dashboard's **License & plugin** page. It finds your LMS, WooCommerce or booking plugin and connects them to your app. We send the sign-in codes on WhatsApp, with your app's name. See [Install the WordPress plugin](/docs/wordpress-plugin).",
+        a: "The Yallapp plugin, from your dashboard's **License & plan** page. It finds your LMS, WooCommerce or booking plugin and connects them to your app. We send the sign-in codes on WhatsApp, with your app's name. See [Install the WordPress plugin](/docs/wordpress-plugin).",
       },
       {
         q: "Can people sign in with their email address?",
@@ -2878,7 +2944,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. Your plan starts as soon as the payment is confirmed; your account is open from the day you sign up.",
+        a: "When a price is shown, in your dashboard: by card through Stripe, in US dollars. You can also arrange payment with our team on WhatsApp. Your plan starts as soon as the payment is confirmed; your account is open from the day you sign up.",
       },
       {
         q: "Who do I pay?",
@@ -2902,7 +2968,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "What happens when my plan ends?",
-        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.",
+        a: "A plan paid by card renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.",
       },
       {
         q: "Can I leave Yallapp and keep my app?",
@@ -2914,7 +2980,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can I cancel?",
-        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your first plan payment for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
+        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your first plan charge for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
       },
     ],
   },

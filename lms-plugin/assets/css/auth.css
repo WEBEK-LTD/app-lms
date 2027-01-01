@@ -25,7 +25,7 @@ html[dir=rtl] .yl-auth-page,.yl-auth-page:lang(ar){font-family:var(--yl-font-ar,
 .yl-auth-art>*{position:relative;z-index:1}
 .yl-auth-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.04em}
 .yl-auth-logo img{max-height:40px;width:auto}
-.yl-auth-logo .m{width:34px;height:34px;border-radius:calc(9px*var(--yl-k,1));background:var(--brand);color:#06140e;display:grid;place-items:center;font-size:18px}
+.yl-auth-logo .m{width:34px;height:34px;border-radius:calc(9px*var(--yl-k,1));background:var(--brand);color:var(--yl-brand-ink,#06140e);display:grid;place-items:center;font-size:18px}
 .yl-auth-quote h1{font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-.045em;margin:0 0 12px;max-width:560px;color:#fff}
 .yl-auth-quote p{color:rgba(255,255,255,.72);font-size:17px;margin:0;max-width:480px}
 .yl-auth-side{display:flex;align-items:center;justify-content:center;min-width:0;padding:56px 24px;position:relative;background:var(--bg)}

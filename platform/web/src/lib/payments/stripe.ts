@@ -38,11 +38,14 @@ export interface StripeKeys {
 export class StripeError extends PaymentError {
   /** 148 Stripe refused the amount as under the least it charges (its `amount_too_small`, or our own check). */
   readonly tooSmall: boolean;
+  /** 320 The card couldn't be charged, and nothing changed at Stripe (HTTP 402). */
+  readonly declined: boolean;
 
-  constructor(message: string, options: { unreachable?: boolean; tooSmall?: boolean } = {}) {
+  constructor(message: string, options: { unreachable?: boolean; tooSmall?: boolean; declined?: boolean } = {}) {
     super(message, options);
     this.name = "StripeError";
     this.tooSmall = options.tooSmall ?? false;
+    this.declined = options.declined ?? false;
   }
 }
 
@@ -265,9 +268,10 @@ export interface StripeSessionRequest {
    * nothing is made in Stripe's Dashboard beforehand. Stripe renews at most
    * every 3 years. 298 `after`: what each period after the first one costs,
    * when the first is lowered by a coupon of ours (`coupon`: its code, which
-   * Stripe's page names).
+   * Stripe's page names). 320 `trialDays`: the card is taken now and nothing is
+   * charged; the first period (at `amountCents`) is, when these days are over.
    */
-  recurring?: { interval: "month" | "year"; intervalCount: number; after?: { amountCents: number; coupon: string } | null } | null;
+  recurring?: { interval: "month" | "year"; intervalCount: number; after?: { amountCents: number; coupon: string } | null; trialDays?: number | null } | null;
 }
 
 /** A Checkout Session started: its ID (to read it back), and its page (hosted) or its secret for Stripe.js (144 embedded). */
@@ -276,6 +280,8 @@ export interface StripeSessionStarted {
   url: string | null;
   clientSecret: string | null;
   expiresAt: Date;
+  /** 320 Whether it starts with the free trial asked for: not when what is paid can't be renewed (no coupon to be had), so it's paid now. */
+  trial?: boolean;
 }
 
 /**
@@ -283,9 +289,13 @@ export interface StripeSessionStarted {
  * at Stripe that takes it off once: made for this one payment, used once, and
  * over a day after its page. Checkout then shows both prices, and Stripe
  * charges each renewal in full by itself. Null when the key may not make one:
- * a restricted key needs "Coupons: Write" of its own beside Checkout's.
+ * a restricted key needs "Coupons: Write" of its own beside Checkout's. 320
+ * After a free trial it's for the month the subscription starts in: "once"
+ * could be spent on the trial's own invoice of 0. The trial is shorter than
+ * that month and the shortest period isn't (trial.ts MAX_TRIAL_DAYS), so it
+ * lowers the first charge alone.
  */
-async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string }, options: Options): Promise<string | null> {
+async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string; trial: boolean }, options: Options): Promise<string | null> {
   const { status, json } = await call(
     keys,
     "POST",
@@ -294,7 +304,7 @@ async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; cur
       name: request.coupon.slice(0, 40),
       amount_off: request.off,
       currency: request.currency.toLowerCase(),
-      duration: "once",
+      ...(request.trial ? { duration: "repeating", duration_in_months: 1 } : { duration: "once" }),
       max_redemptions: 1,
       redeem_by: Math.floor(request.until.getTime() / 1000) + 24 * 3600,
       metadata: { reference: request.reference },
@@ -326,11 +336,13 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
   if (every && (every.intervalCount < 1 || (every.interval === "year" ? every.intervalCount > 3 : every.intervalCount > 36))) {
     throw new StripeError("Stripe renews a subscription at most every 3 years.");
   }
+  // 320 Free for these days first: the card is always asked for, and a subscription left without one ends with them.
+  const trialDays = every?.trialDays ?? 0;
   // 298 Lowered for its first period: the line is what each period costs, and a coupon takes the rest off once.
   const after = every?.after && every.after.amountCents > request.amountCents ? every.after : null;
   const full = after ? stripeAmount(after.amountCents, request.currency) : unitAmount;
   if (full === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
-  const discount = after ? await firstPeriodDiscount(keys, { off: full - unitAmount, currency: request.currency, coupon: after.coupon, reference: request.reference, until: expiresAt, key: `${request.reference}-${now}-coupon` }, options) : null;
+  const discount = after ? await firstPeriodDiscount(keys, { off: full - unitAmount, currency: request.currency, coupon: after.coupon, reference: request.reference, until: expiresAt, key: `${request.reference}-${now}-coupon`, trial: trialDays > 0 }, options) : null;
   // No coupon to be had: the lowered period is sold on its own, never renewed at a price Stripe's page doesn't show.
   const recurring = after && !discount ? null : every;
   const { status, json } = await openCheckoutSession(
@@ -344,7 +356,14 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
       metadata: { reference: request.reference },
       // 291.4 A subscription keeps the reference too: each renewal's invoice is traced back to the payment that started it.
       ...(recurring
-        ? { subscription_data: { metadata: { reference: request.reference }, description: request.description.slice(0, 500) } }
+        ? {
+            subscription_data: {
+              metadata: { reference: request.reference },
+              description: request.description.slice(0, 500),
+              ...(trialDays > 0 ? { trial_period_days: trialDays, trial_settings: { end_behavior: { missing_payment_method: "cancel" } } } : {}),
+            },
+            ...(trialDays > 0 ? { payment_method_collection: "always" } : {}),
+          }
         : { payment_intent_data: { metadata: { reference: request.reference }, description: request.description.slice(0, 500) } }),
       line_items: [
         {
@@ -370,11 +389,13 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
     const tooSmall = text(record(json?.error)?.code) === "amount_too_small";
     throw new StripeError(errorOf(json, "Stripe couldn't start the payment."), { tooSmall });
   }
-  return { sessionId: id, url: request.embedded ? null : url, clientSecret: request.embedded ? clientSecret : null, expiresAt };
+  return { sessionId: id, url: request.embedded ? null : url, clientSecret: request.embedded ? clientSecret : null, expiresAt, ...(recurring && trialDays > 0 ? { trial: true } : {}) };
 }
 
 export interface StripePayment {
   paid: boolean;
+  /** 320 Complete with nothing to pay: a subscription's free trial. Only a payment of ours that is one may take it for done. */
+  nothingDue?: boolean;
   /** Our reference, as we gave it. */
   reference: string | null;
   amountCents: number | null;
@@ -400,6 +421,7 @@ export async function getStripeSession(keys: StripeKeys, sessionId: string, opti
   const total = source ? source.amount_total : json.amount_total;
   return {
     paid: json.payment_status === "paid" && json.status === "complete",
+    ...(json.payment_status === "no_payment_required" && json.status === "complete" ? { nothingDue: true } : {}),
     reference: text(json.client_reference_id) ?? text(record(json.metadata)?.reference),
     // 132.32 Back from Stripe's units to cents.
     amountCents: typeof total === "number" && currency ? centsFromStripe(total, currency) : null,

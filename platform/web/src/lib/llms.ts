@@ -1,11 +1,14 @@
 import "server-only";
+import { BLOG_POSTS, blogPath } from "@/content/blog";
 import { DOCS } from "@/content/docs";
 import { LOCALIZED } from "@/content/localized";
+import { STUDIO_ONLY_LLMS } from "@/content/studio-only";
 import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { COMPANY, COMPANY_PLACE, companyNotice } from "./company";
 import { STUDIO_SOLUTIONS } from "./marketing";
 import { allSolutionsFor } from "./marketing-lang";
+import { studioOnlyContent, textsFor } from "./studio-only";
 import { storyCopyFor } from "@/content/stories";
 import { STORY_IDS, storyPath } from "@/site/story/types";
 
@@ -40,6 +43,8 @@ interface Copy {
     solutions: string;
     studio: string;
     docs: string;
+    /** 322 The blog's articles: the questions people ask before they make an app. */
+    blog: string;
     company: string;
     other: string;
   };
@@ -58,7 +63,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "Yallapp Studio is for projects that need more: delivery companies, with Yallapp Courier for their couriers (on Google Play, and coming to the App Store), food delivery from many restaurants, rides and taxis on a live map, academies with many teachers, schools and universities.",
       `The ${COMPANY.name} team is in ${COMPANY_PLACE}. ${companyNotice("en")}`,
     ],
-    sections: { main: "Main pages", solutions: "Apps by kind of business", studio: "Yallapp Studio projects", docs: "Guides", company: "Company and policies", other: "Other languages" },
+    sections: { main: "Main pages", solutions: "Apps by kind of business", studio: "Yallapp Studio projects", docs: "Guides", blog: "Articles", company: "Company and policies", other: "Other languages" },
     pages: {
       "/": ["Home", "what Yallapp is and how it works"],
       "/features": ["Features", "what every app includes"],
@@ -92,7 +97,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "أما Yallapp Studio فللمشاريع التي تحتاج إلى أكثر: شركات التوصيل مع تطبيق Yallapp Courier لمناديبها (متاح على Google Play، وقريبًا على App Store)، وتوصيل الطعام من مطاعم كثيرة، والمشاوير وسيارات الأجرة على خريطة حيّة، والأكاديميات متعددة المدرسين، والمدارس، والجامعات.",
       `فريق ${COMPANY.name} في القاهرة، مصر. ${companyNotice("ar")}`,
     ],
-    sections: { main: "الصفحات الرئيسية", solutions: "التطبيقات حسب نوع النشاط", studio: "مشاريع Yallapp Studio", docs: "الأدلة", company: "الشركة والسياسات", other: "لغات أخرى" },
+    sections: { main: "الصفحات الرئيسية", solutions: "التطبيقات حسب نوع النشاط", studio: "مشاريع Yallapp Studio", docs: "الأدلة", blog: "المقالات", company: "الشركة والسياسات", other: "لغات أخرى" },
     pages: {
       "/": ["الرئيسية", "ما هو Yallapp وكيف يعمل"],
       "/features": ["المزايا", "ما يتضمنه كل تطبيق"],
@@ -132,17 +137,27 @@ function item(title: string, url: string, note: string): string {
   return `- [${clean(title)}](${url})${note ? `: ${clean(note)}` : ""}`;
 }
 
-/** /llms.txt's text in English or Arabic, with every link on `base` (siteUrl()). */
-export function llmsText(lang: LlmsLang, base: string): string {
+/** 323 The file's words while the regular editor is closed to new customers: Studio is what makes every app. */
+function studioOnlyCopy(lang: LlmsLang): Copy {
   const copy = COPY[lang];
+  const said = STUDIO_ONLY_LLMS[lang];
+  const [what, content, , team] = copy.intro;
+  return { ...copy, intro: [what!, content!, said.studio, team!], pages: { ...copy.pages, "/compare": [copy.pages["/compare"]![0], said.compare] } };
+}
+
+/** /llms.txt's text in English or Arabic, with every link on `base` (siteUrl()). 323 `regular`: whether the regular editor is offered (lib/studio-only.ts). */
+export function llmsText(lang: LlmsLang, base: string, regular = true): string {
+  const copy = regular ? COPY[lang] : studioOnlyCopy(lang);
+  const { say } = textsFor(lang, regular);
   const url = (path: string) => `${base}${localePath(lang, path) === "/" ? "/" : localePath(lang, path)}`;
   const page = (path: string) => item(copy.pages[path]![0], url(path), copy.pages[path]![1]);
   const studioIds = new Set(STUDIO_SOLUTIONS.map((s) => s.id));
-  const solutions = allSolutionsFor(lang);
+  const solutions = say(allSolutionsFor(lang));
   const docTitle = (slug: string) => {
     const doc = DOCS.find((d) => d.slug === slug)!;
     const t = lang === "en" ? null : LOCALIZED[lang].docs[doc.key];
-    return { title: t?.title ?? doc.title, description: t?.description ?? doc.description };
+    const said = { title: t?.title ?? doc.title, description: t?.description ?? doc.description };
+    return regular ? said : { ...said, ...studioOnlyContent(doc.key, t ? lang : "en", said) };
   };
   const other: LlmsLang = lang === "en" ? "ar" : "en";
   const solutionItem = (s: (typeof solutions)[number]) => item((lang === "en" && EN_TITLES[s.id]) || s.appsTitle, url(`/solutions/${s.id}`), s.summary);
@@ -166,7 +181,7 @@ export function llmsText(lang: LlmsLang, base: string): string {
     ...solutions.filter((s) => studioIds.has(s.id)).map(solutionItem),
     // The Studio story pages: a day with each bundle, every part explained.
     ...STORY_IDS.map((id) => {
-      const story = storyCopyFor(lang).stories[id];
+      const story = say(storyCopyFor(lang).stories[id]);
       return item(`${story.navName}: ${story.title}`, url(storyPath(id)), story.summary);
     }),
     "",
@@ -177,6 +192,7 @@ export function llmsText(lang: LlmsLang, base: string): string {
       return item(d.title, url(`/docs/${slug}`), d.description);
     }),
     "",
+    ...(BLOG_POSTS.length ? [`## ${copy.sections.blog}`, "", ...BLOG_POSTS.map((p) => item(p.text[lang].title, url(blogPath(p.slug)), p.text[lang].description)), ""] : []),
     `## ${copy.sections.company}`,
     "",
     ...COMPANY_PAGES.map(page),
@@ -189,8 +205,8 @@ export function llmsText(lang: LlmsLang, base: string): string {
 }
 
 /** The response for a /llms.txt route: plain text, kept for a day. */
-export function llmsResponse(lang: LlmsLang, base: string): Response {
-  return new Response(llmsText(lang, base), {
+export function llmsResponse(lang: LlmsLang, base: string, regular = true): Response {
+  return new Response(llmsText(lang, base, regular), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",

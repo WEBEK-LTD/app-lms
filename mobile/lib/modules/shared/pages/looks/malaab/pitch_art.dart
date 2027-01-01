@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../dye_bath.dart';
+import '../look_face.dart';
 
 /// 311 What the look Malaab is painted with.
 abstract final class Pitch {
@@ -26,7 +27,7 @@ abstract final class Pitch {
   static const digits = 'Handjet';
 
   static TextStyle led(
-    String text, {
+    LookFace text, {
     required double size,
     Color color = ink,
     bool glow = false,
@@ -34,7 +35,7 @@ abstract final class Pitch {
     TextDecoration? decoration,
   }) => TextStyle(
     fontFamily: digits,
-    fontFamilyFallback: [text],
+    fontFamilyFallback: [text.family, ...text.fallback],
     fontSize: size,
     height: 1.15,
     fontWeight: weight,
@@ -332,7 +333,7 @@ class SlantButton extends StatelessWidget {
   });
 
   final String label;
-  final String face;
+  final LookFace face;
   final VoidCallback onTap;
 
   @override
@@ -358,7 +359,8 @@ class SlantButton extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: face,
+                  fontFamily: face.family,
+                  fontFamilyFallback: face.fallback,
                   fontSize: 16.5,
                   height: 1.3,
                   fontWeight: FontWeight.w700,

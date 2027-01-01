@@ -130,6 +130,8 @@ export interface StudioEditorProps {
   /** 174.5 The store's facts the template's placeholders stand for, as the app fills them. */
   placeholderFacts?: StoreFacts;
   studioOnPlan: boolean;
+  /** 323 Studio is all this account sees: no other editor is named. */
+  studioOnly?: boolean;
   /** 174.4 The plan leaves motion out of what the app gets: the plans that have it, and where plans are chosen. */
   motionOff?: { plans: string[]; href: string } | null;
   /** 103R.7 The project's type: its own templates and sections come first. */
@@ -1990,7 +1992,7 @@ export function StudioEditor(props: StudioEditorProps) {
                 {studio ? (
                   <StudioView page={studio} lang={editLang} defaultLang={def} dark={dark} signedIn={signedIn} look={look} pickable={props.pickable} market={props.market} editing={editing} words={words} learningWords={learningWords} liveWords={liveWords} schoolWords={{ ...schoolWords, date: greeting.date }} greeting={greeting} tablet={device === "tablet"} screenPart={screenPart} premiumWords={premiumWords} commerceWords={commerceWords} quickAdd={quickAdd} />
                 ) : page ? (
-                  <StartPage title={pageTitle(page)} regular={page.blocks.length > 0} onPick={applyTemplate} templates={kindTemplates} dark={dark} />
+                  <StartPage title={pageTitle(page)} regular={page.blocks.length > 0} studioOnly={props.studioOnly === true} onPick={applyTemplate} templates={kindTemplates} dark={dark} />
                 ) : null}
                 {/* 248 A page with nothing on it yet says how to fill it; drops go through it to the page. */}
                 {studio && !studio.body.children?.length ? (
@@ -2296,7 +2298,7 @@ function ShareLink({ url, label, done }: { url: string; label: string; done: str
 }
 
 /** A page that isn't designed in Studio yet: how it starts. */
-function StartPage({ title, regular, onPick, templates, dark }: { title: string; regular: boolean; onPick: (id: string) => void; templates: readonly TemplateInfo[]; dark: boolean }) {
+function StartPage({ title, regular, studioOnly, onPick, templates, dark }: { title: string; regular: boolean; studioOnly: boolean; onPick: (id: string) => void; templates: readonly TemplateInfo[]; dark: boolean }) {
   const t = useDashT();
   const rtl = useDashLang() === "ar";
   // 132.70 It is drawn on the phone's screen: in the screen's light or dark (the canvas switch), never Studio's own theme.
@@ -2312,7 +2314,7 @@ function StartPage({ title, regular, onPick, templates, dark }: { title: string;
       </p>
       {regular ? (
         <p className="m-0 rounded-xl px-3 py-2 text-xs" style={{ background: dark ? "#26233A" : "#F4EFE6", color: muted }}>
-          {t("studio.regularPage", { page: title })}
+          {t(studioOnly ? "studio.blocksPage" : "studio.regularPage", { page: title })}
         </p>
       ) : null}
       <div className="grid grid-cols-2 gap-2">

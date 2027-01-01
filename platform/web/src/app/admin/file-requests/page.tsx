@@ -7,6 +7,7 @@ import { FILE_OPEN_DAYS, requestedFileName } from "@/lib/builds/file-requests";
 import { getStore } from "@/lib/data";
 import type { FileRequest, FileRequestStatus } from "@/lib/data/types";
 import { isLifetimeEnd } from "@/lib/billing/periods";
+import { appTrial } from "@/lib/billing/trial";
 import { effectivePlans } from "@/lib/entitlements";
 import { appPlanActive } from "@/lib/license/status";
 import { planName } from "@/lib/plans";
@@ -42,11 +43,11 @@ export default async function FileRequestsPage({ searchParams }: PageProps<"/adm
   const [listed, mayAnswer, plans] = await Promise.all([store.listFileRequests(tab === "all" ? [] : [tab], 200), adminCan("builds.manage"), effectivePlans(store)]);
   // Oldest first while they wait, so nobody is forgotten.
   const requests = tab === "pending" ? [...listed].reverse() : listed;
-  const apps = new Map<string, { name: string; plan: { active: boolean; name: string | null; until: Date | null } }>();
+  const apps = new Map<string, { name: string; plan: { active: boolean; trial: boolean; name: string | null; until: Date | null } }>();
   for (const id of new Set(requests.map((r) => r.appId))) {
     const app = await store.getAppById(id);
     const license = app ? await store.getLicenseForApp(app.clientId, app.id) : null;
-    apps.set(id, { name: appLabel(app), plan: { active: app ? await appPlanActive(store, app, now) : false, name: license?.plan ? planName(license.plan, plans) : null, until: license?.expiresAt ?? null } });
+    apps.set(id, { name: appLabel(app), plan: { active: app ? await appPlanActive(store, app, now) : false, trial: app ? (await appTrial(store, app)) !== null : false, name: license?.plan ? planName(license.plan, plans) : null, until: license?.expiresAt ?? null } });
   }
   const state = (r: FileRequest) =>
     r.status === "approved" && r.openUntil
@@ -112,7 +113,7 @@ export default async function FileRequestsPage({ searchParams }: PageProps<"/adm
               <div className="flex flex-wrap gap-2">
                 <Badge tone={STATUS_TONE[request.status]}>{STATUS_LABEL[request.status]}</Badge>
                 <Badge tone={app.plan.active ? "success" : "danger"}>
-                  {app.plan.active ? `Plan: ${app.plan.name ?? "active"}${app.plan.until ? (isLifetimeEnd(app.plan.until) ? ", for life" : `, until ${formatDate(app.plan.until)}`) : ""}` : "No running plan"}
+                  {app.plan.active ? `${app.plan.trial ? "Free trial" : "Plan"}: ${app.plan.name ?? "active"}${app.plan.until ? (isLifetimeEnd(app.plan.until) ? ", for life" : `, until ${formatDate(app.plan.until)}`) : ""}` : "No running plan"}
                 </Badge>
               </div>
             </div>

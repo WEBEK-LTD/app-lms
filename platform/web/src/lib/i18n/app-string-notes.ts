@@ -6088,6 +6088,15 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "أشكال محل الورد: جملة الهدية، والكارت اللي بيتكتب لوحده، والوردة اللي بتتلف.",
     tr: "Çiçekçinin görünümleri: hediye cümlesi, kendi kendine yazılan kart ve çevrilen çiçek.",
   },
+  "320 In an Android app installed from its file, once its owner's free trial of Yallapp is over: the app stops until they choose a plan.": {
+    en: "In an Android app installed from its file, once the free trial is over: the app stops until its owner chooses a plan.",
+    ar: "في تطبيق أندرويد المثبَّت من ملفه، بعد انتهاء الفترة التجريبية المجانية: يتوقف التطبيق حتى يختار مالكه باقة.",
+    tr: "Dosyasından yüklenen Android uygulamasında, ücretsiz deneme bitince: sahibi bir paket seçene kadar uygulama durur.",
+  },
+  "Opens the page where the app's owner chooses a plan, in the phone's browser.": {
+    ar: "يفتح الصفحة التي يختار فيها مالك التطبيق باقة، في متصفح الهاتف.",
+    tr: "Uygulama sahibinin paket seçtiği sayfayı telefonun tarayıcısında açar.",
+  },
 };
 
 /** A developer's description without the app's code names: "… lib/core/x.dart uses it …", "(vertical_wording.dart)", a leading roadmap number. */

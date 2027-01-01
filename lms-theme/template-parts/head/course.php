@@ -11,7 +11,7 @@ $yalla_cid       = (int) $args['course'];
 $yalla_c         = yalla_theme_course( $yalla_cid );
 $yalla_st        = yalla_theme_course_state( $yalla_cid );
 $yalla_f         = $yalla_st['feature'];
-$yalla_noir      = 'noir' === yalla_theme_style();
+$yalla_noir      = 'noir' === yalla_theme_base_style();
 $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Courses\Video::has( $yalla_st['s']['intro_video'] );
 ?>
 <div class="yl-wrap yl-chero">
@@ -91,7 +91,9 @@ $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Course
 		</div>
 		<?php get_template_part( 'template-parts/course/buy', null, array( 'id' => $yalla_cid ) ); ?>
 	</div>
-	<?php if ( $yalla_noir ) : ?>
+	<?php if ( yalla_fl_active() ) : ?>
+		<?php yalla_fl_course_tiles( $yalla_c ); ?>
+	<?php elseif ( $yalla_noir ) : ?>
 	<dl class="yl-stats is-tiles yl-cstats">
 		<div class="yl-tile"><dt><?php esc_html_e( 'Student rating', 'yalla' ); ?></dt><dd><?php echo $yalla_c['reviews'] ? esc_html( yalla_theme_num( $yalla_c['rating'], 1 ) ) . '<small>/ 5</small>' . yalla_theme_stars( $yalla_c['rating'], 15 ) : esc_html__( 'New', 'yalla' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts. ?></dd></div>
 		<div class="yl-tile"><dt><?php esc_html_e( 'Total enrolled', 'yalla' ); ?></dt><dd><?php echo esc_html( yalla_theme_num( $yalla_c['students'] ) ); ?></dd></div>

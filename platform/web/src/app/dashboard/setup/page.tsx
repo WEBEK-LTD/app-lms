@@ -52,6 +52,7 @@ import { isStudioProject, studioPathFor } from "@/lib/studio/section";
 import { chosenProjectDesign, projectDesignId, projectTemplateLayout, projectTemplatePicture, projectTemplatesFor } from "@/lib/studio/project-templates";
 import { appWords } from "@/lib/studio/app-words";
 import { wordsLangOf } from "@/lib/app/start-language";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import type { DashKey } from "@/i18n/dashboard";
 import { apnsKeyApplies, savedApnsKey } from "@/lib/integrations/apns-key";
 
@@ -105,6 +106,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
   const { t, k, lang } = await dashboardText();
   const name = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   const store = await getStore();
+  // 323 An account that makes Studio projects only: no other editor or plan is named.
+  const studioOnly = !(await mayUseRegularEditor(store, client, apps));
   const plans = plansIn(lang, await getPlans(store));
   // 13.1 The app's plan as it is now, with the team's edits and switches.
   const effective = plansIn(lang, await effectivePlans(store));
@@ -262,6 +265,7 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
       {step === "website" && !contextCan(context, "apps") ? <OwnerOnly id="h-website-owner" title={k(STEP_LABEL.website)} /> : null}
       {step === "website" && contextCan(context, "apps") ? (
         <WebsiteStep
+          studioOnly={studioOnly}
           hostedWithoutSource={app.backend === "hosted" && !app.connector}
           hidden={(["wordpress", "custom_api", "setup_requested", "shopify", "catalog"] as const).filter(
             (b) => !offered(b === "catalog" ? noWebsiteFor(app.appType) : b),
@@ -272,7 +276,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
           pluginVersion={activation?.pluginVersion ?? null}
           site={activation && pluginState === "connected" ? siteMatch(app, activation) : null}
           backend={
-            app.backend === "hosted" ? (app.connector?.kind === "shopify" ? "shopify" : app.connector?.kind === "platform" ? "platform" : "catalog") : app.backend
+            // 323 A project started from a website on Shopify or another platform: that one is chosen already, until the step is saved.
+            !app.websiteDoneAt && (query.source === "shopify" || query.source === "platform") ? query.source : app.backend === "hosted" ? (app.connector?.kind === "shopify" ? "shopify" : app.connector?.kind === "platform" ? "platform" : "catalog") : app.backend
           }
           platforms={await Promise.all(
             platformDefinitions()
@@ -324,6 +329,7 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
       ) : null}
       {step === "branding" ? (
         <BrandingStep
+          studioOnly={studioOnly}
           values={{
             appName: app.appName ?? "",
             shortName: app.shortName ?? "",

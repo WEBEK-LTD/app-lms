@@ -7,6 +7,8 @@ import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/modules/lms/courses/community_widgets.dart'
     show StarRow;
+import 'package:yallapp/modules/shared/pages/studio_page.dart'
+    show StudioNodeView;
 import 'package:yallapp/modules/store/data/cart_controller.dart';
 import 'package:yallapp/modules/store/screens/cart_screen.dart';
 
@@ -296,6 +298,86 @@ void main() {
     expect(app.container.read(cartProvider).single.quantity, 2);
     expect(tester.takeException(), isNull);
     app.container.dispose();
+  });
+
+  // 318.5 Specifications the product hasn't and reviews nobody wrote drew an
+  // empty card, with the space before it.
+  testWidgets('a card whose elements have nothing to show isn\'t there, nor '
+      'its heading and its space', (tester) async {
+    Map<String, dynamic> card(String id, List<Map<String, dynamic>> children) =>
+        node(id, 'column', {
+          'background': '#FFFFFF',
+          'radius': 18,
+          'padding': {'top': 16, 'end': 16, 'bottom': 16, 'start': 16},
+          'margin': {'top': 12},
+          'children': children,
+        });
+    Map<String, dynamic> words(String id, String text) =>
+        node(id, 'text', {'text': text});
+    final nodes = [
+      words('first', 'Above the cards'),
+      card('specs-card', [
+        words('specs-title', 'What it is made of'),
+        node('specs', 'product_specs'),
+      ]),
+      card('reviews-card', [node('reviews', 'product_reviews')]),
+      card('both-card', [
+        node('both', 'row', {
+          'children': [
+            node('icon', 'icon', {'icon': 'star'}),
+            words('both-title', 'What people say'),
+          ],
+        }),
+        node('reviews-2', 'product_reviews'),
+      ]),
+      // More than a heading: the owner's own words stay.
+      card('own-card', [
+        words('own-1', 'Handmade in Izmir'),
+        words('own-2', 'Wash by hand'),
+        node('reviews-3', 'product_reviews'),
+      ]),
+      words('last', 'Below the cards'),
+    ];
+    Finder box(String id) =>
+        find.byWidgetPredicate((w) => w is StudioNodeView && w.node.id == id);
+
+    for (final full in [false, true]) {
+      final app = await open(
+        tester,
+        nodes: nodes,
+        more: {
+          if (!full) ...{
+            'specs': <Object>[],
+            'rating': null,
+            'rating_count': 0,
+          },
+        },
+      );
+      app.container.read(appRouterProvider).push(Paths.product(30));
+      await TestApp.settle(tester, 20);
+      expect(find.text('Above the cards'), findsOneWidget);
+      expect(find.text('Below the cards'), findsOneWidget);
+      expect(find.text('Handmade in Izmir'), findsOneWidget);
+      final there = full ? findsOneWidget : findsNothing;
+      expect(find.text('What it is made of'), there);
+      expect(find.text('Satin'), there);
+      expect(find.text('What people say'), there);
+      if (!full) {
+        for (final id in ['specs-card', 'reviews-card', 'both-card']) {
+          if (box(id).evaluate().isNotEmpty) {
+            expect(tester.getSize(box(id)).height, 0, reason: id);
+          }
+        }
+        // The one card between the two texts, its margin once.
+        final gap =
+            tester.getTopLeft(find.text('Handmade in Izmir')).dy -
+            tester.getBottomLeft(find.text('Above the cards')).dy;
+        expect(gap, closeTo(12 + 16, 4));
+      }
+      expect(tester.takeException(), isNull);
+      app.container.dispose();
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('a size gone can\'t be chosen; in Arabic, the app\'s words', (

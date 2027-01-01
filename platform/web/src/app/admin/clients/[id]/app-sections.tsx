@@ -29,6 +29,7 @@ import { loadReport, rangeFrom } from "@/lib/analytics/report";
 import { appZone } from "@/lib/analytics/zone";
 import { siteMatch } from "@/lib/app/site-match";
 import { ActivateForm } from "../../forms";
+import { contractTick } from "@/lib/contracts/auto";
 import { AppSwitchesForm, ClientNotificationForm, ConnectionCheckForm, ReviewModeForm, WordpressReadyForm } from "./forms";
 import { reviewCodeWho, reviewSignInKind } from "@/lib/publishing/review-account";
 import {
@@ -165,6 +166,8 @@ export async function PlanCard({
                     from={from}
                     family={app?.section === "studio" ? "studio" : "regular"}
                     shown={plansShown(app?.section === "studio" ? "studio" : "regular", shownPlans, license?.plan)}
+                    // Not asked when the payments can't be read: the plan can still be given.
+                    contract={await contractTick(store, client).catch(() => null)}
                   />
                 </div>
               ) : null}

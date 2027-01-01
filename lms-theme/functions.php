@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_THEME_VERSION', '1.5.5' );
+define( 'YALLA_THEME_VERSION', '1.6.0' );
 define( 'YALLA_THEME_DIR', trailingslashit( get_template_directory() ) );
 define( 'YALLA_THEME_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -31,6 +31,7 @@ require YALLA_THEME_DIR . 'inc/starter.php';
 require YALLA_THEME_DIR . 'inc/templates.php';
 require YALLA_THEME_DIR . 'inc/translations-fill.php';
 require YALLA_THEME_DIR . 'yalla-academy/load.php';
+require YALLA_THEME_DIR . 'yalla-fluent/load.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require YALLA_THEME_DIR . 'inc/woocommerce.php';

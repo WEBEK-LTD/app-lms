@@ -158,6 +158,7 @@ import {
   mysqlTable,
   primaryKey,
   text,
+  smallint,
   tinyint,
   uniqueIndex,
   varchar,
@@ -338,6 +339,8 @@ export const clients = mysqlTable(
     teamNote: text("team_note"),
     // 92 The agency the client came through; null: Yallapp's own client.
     agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
+    // 317.13 The account has no contract to sign (a free or a test account), as the team said; null: as everyone.
+    contractChoice: varchar("contract_choice", { length: 12 }).$type<"not_needed">(),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
@@ -640,7 +643,7 @@ export const pluginReleases = mysqlTable(
   {
     id: id("id").primaryKey(),
     /** 237 The plugin the release is of: the Yallapp plugin, or Yalla LMS. */
-    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams">().notNull().default("yallapp"),
+    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store">().notNull().default("yallapp"),
     version: varchar("version", { length: 32 }).notNull(),
     changelog: text("changelog").notNull(),
     requiresWp: varchar("requires_wp", { length: 16 }).notNull(),
@@ -1139,6 +1142,8 @@ export const planPayments = mysqlTable(
     undeliveredSince: time("undelivered_since"),
     // 291.12 When its time was added to the app's license or add-on, in the same transaction (once, however often it's delivered).
     givenAt: time("given_at"),
+    // 320 A free trial's own payment: how many days it starts with, nothing paid (null: any other payment).
+    trialDays: smallint("trial_days"),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
@@ -3711,7 +3716,7 @@ export const yallaCodeSites = mysqlTable(
   (t) => [primaryKey({ columns: [t.codeId, t.product, t.siteUrl] })],
 );
 
-/** 251 Downloads from Dashboard › Downloads and codes (a signed link valid 5 minutes, for one account and one file). */
+/** 251 Downloads from Dashboard › Plugins & themes (a signed link valid 5 minutes, for one account and one file). */
 export const yallaDownloads = mysqlTable(
   "yalla_downloads",
   {

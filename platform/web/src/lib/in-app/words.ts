@@ -26,7 +26,7 @@ const WORDS: readonly (readonly [string, string, string])[] = [
   ["Deleted apps", "التطبيقات المحذوفة", "Silinen uygulamalar"],
   ["Money", "الأموال", "Para"],
   ["Plans", "الباقات", "Planlar"],
-  ["Add-ons", "الإضافات", "Eklentiler"],
+  ["Add-ons", "زوّد باقتك", "Paket ekleri"],
   ["Yalla LMS & theme", "Yalla LMS والقالب", "Yalla LMS ve tema"],
   ["Payments", "المدفوعات", "Ödemeler"],
   ["Invoices", "الفواتير", "Faturalar"],

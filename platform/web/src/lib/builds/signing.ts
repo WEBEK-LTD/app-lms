@@ -89,14 +89,17 @@ export function isBuilding(build: Build): boolean {
  * to every build (138 every plan: the client's own stores, uploaded with
  * their keys). 102.2 The reviewers' sign-in (`appReview` builds it) goes
  * only to builds that upload ("We publish for you"), with the App Store
- * Connect key.
+ * Connect key. 320 `held`: the app's free trial keeps it from the stores, so
+ * no Android store's key goes out (the pipeline uploads to the Galaxy Store,
+ * AppGallery and GetApps whenever it has one); the iPhone app is still signed.
  */
 export function buildSecrets(
   app: App,
   key: Buffer,
-  options: { ios?: boolean; autoPublish?: boolean; appReview?: (app: App, key: Buffer) => AppReviewSecret | null } = {},
+  options: { ios?: boolean; autoPublish?: boolean; held?: boolean; appReview?: (app: App, key: Buffer) => AppReviewSecret | null } = {},
 ): BuildSecrets {
   const uploads = options.autoPublish === true;
+  const held = options.held === true;
   const appStoreConnect =
     options.ios !== false && app.ascPrivateKeyEncrypted && app.ascIssuerId && app.ascKeyId
       ? {
@@ -112,12 +115,12 @@ export function buildSecrets(
     ios_distribution: app.iosDistributionEncrypted
       ? (JSON.parse(decrypt(app.iosDistributionEncrypted, key, keyContext.iosDistribution(app.id))) as IosDistribution)
       : null,
-    google_play: app.googlePlayKeyEncrypted
+    google_play: !held && app.googlePlayKeyEncrypted
       ? { service_account_json: decrypt(app.googlePlayKeyEncrypted, key, keyContext.googlePlay(app.id)) }
       : null,
     app_store_connect: appStoreConnect,
     galaxy_store:
-      app.galaxyKeyEncrypted && app.galaxyContentId && app.galaxyServiceAccountId
+      !held && app.galaxyKeyEncrypted && app.galaxyContentId && app.galaxyServiceAccountId
         ? {
             content_id: app.galaxyContentId,
             service_account_id: app.galaxyServiceAccountId,
@@ -125,7 +128,7 @@ export function buildSecrets(
           }
         : null,
     huawei_appgallery:
-      app.huaweiClientSecretEncrypted && app.huaweiClientId && app.huaweiAppId
+      !held && app.huaweiClientSecretEncrypted && app.huaweiClientId && app.huaweiAppId
         ? {
             app_id: app.huaweiAppId,
             client_id: app.huaweiClientId,
@@ -133,7 +136,7 @@ export function buildSecrets(
           }
         : null,
     xiaomi_getapps:
-      app.xiaomiPasswordEncrypted && app.xiaomiUserName && app.xiaomiCertificate
+      !held && app.xiaomiPasswordEncrypted && app.xiaomiUserName && app.xiaomiCertificate
         ? {
             user_name: app.xiaomiUserName,
             password: decrypt(app.xiaomiPasswordEncrypted, key, keyContext.xiaomi(app.id)),

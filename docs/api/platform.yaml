@@ -33,6 +33,10 @@ info:
     - When a plan ends, the platform's frequent job (every 5 minutes) asks the
       site to check at once (`POST /license/refresh`), once per end date, so
       the site hears of it within minutes instead of at its next check.
+    - Roadmap 320. When what ended is the app's free trial, never paid for,
+      the status also carries `trial`. From plugin 0.4.64 the site passes it
+      on in its 503 `license_inactive`, so the app says that its owner
+      chooses a plan (docs/api/openapi.yaml, `TrialEnded`).
     - A deleted app (roadmap 73): once the owner deletes the app in the
       Yallapp dashboard, its license is gone for the plugin at once:
       `/licenses/activate`, `/licenses/check`, `/licenses/media`,
@@ -250,7 +254,7 @@ paths:
                 site_url: { type: string, format: uri }
                 product:
                   type: string
-                  enum: [yalla_lms, yalla_theme, yalla_exams]
+                  enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store]
                   description: |
                     Roadmap 238. With a `YLMS-` code: an account's own code
                     used on this site lets it go, for every product
@@ -387,7 +391,10 @@ paths:
         Yalla LMS & theme); until the team saves a plan's rules, exactly as
         in 238. Yalla Exams (`yalla_exams`) is listed once it has a published
         release; the bundle gives the products the team chose (Yalla LMS and
-        the theme until then) and is listed while each of them is.
+        the theme until then) and is listed while each of them is. Roadmap
+        321. Yalla Seasons (`yalla_seasons`) comes with any other product and
+        Yalla Editor (`yalla_editor`) with the theme; each is listed, to be
+        bought on its own, once it has a release and a price.
       parameters:
         - name: license_key
           in: query
@@ -429,6 +436,96 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/PluginRelease' }
         '204': { description: 'Up to date, or no active Yalla Exams on this site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /plugin/yalla-seasons/info:
+    get:
+      tags: [Updates]
+      operationId: getYallaSeasonsUpdate
+      summary: Get the latest Yalla Seasons version
+      description: Roadmap 321. Yalla Seasons' update check, answered like /plugin/yalla-lms/info, for a site whose code has Yalla Seasons (it comes with any other Yalla product, or a purchase of its own). Returns 204 when the site has the latest release, the code doesn't have Yalla Seasons on this site, or the caller is rate-limited. The download link is signed and expires after a day.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          description: A `YLMS-` code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: true
+          description: The installed Yalla Seasons version; a pre-release suffix is ignored.
+          schema: { type: string, example: 1.0.0 }
+      responses:
+        '200':
+          description: A newer version is available
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PluginRelease' }
+        '204': { description: 'Up to date, or no active Yalla Seasons on this site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /plugin/yalla-editor/info:
+    get:
+      tags: [Updates]
+      operationId: getYallaEditorUpdate
+      summary: Get the latest Yalla Editor version
+      description: Roadmap 321. Yalla Editor' update check, answered like /plugin/yalla-lms/info, for a site whose code has Yalla Editor (it comes with the Yalla theme, or a purchase of its own). Returns 204 when the site has the latest release, the code doesn't have Yalla Editor on this site, or the caller is rate-limited. The download link is signed and expires after a day.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          description: A `YLMS-` code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: true
+          description: The installed Yalla Editor version; a pre-release suffix is ignored.
+          schema: { type: string, example: 1.0.0 }
+      responses:
+        '200':
+          description: A newer version is available
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PluginRelease' }
+        '204': { description: 'Up to date, or no active Yalla Editor on this site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /plugin/yalla-store/info:
+    get:
+      tags: [Updates]
+      operationId: getYallaStoreUpdate
+      summary: Get the latest Yalla Store version
+      description: Roadmap 321. Yalla Store's update check, answered like /plugin/yalla-lms/info, for a site whose code has Yalla Store. Returns 204 when the site has the latest release, the code doesn't have Yalla Store on this site, or the caller is rate-limited. The download link is signed and expires after a day.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          description: A `YLMS-` code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: true
+          description: The installed Yalla Store version; a pre-release suffix is ignored.
+          schema: { type: string, example: 1.0.0 }
+      responses:
+        '200':
+          description: A newer version is available
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PluginRelease' }
+        '204': { description: 'Up to date, or no active Yalla Store on this site' }
         '400': { $ref: '#/components/responses/BadRequest' }
 
   /plugin/yalla-exams/offer:
@@ -731,7 +828,7 @@ paths:
                     lines:
                       type: array
                       minItems: 1
-                      maxItems: 50
+                      maxItems: 70
                       items:
                         type: object
                         required: [product_id, quantity, name, unit_amount, total_amount]
@@ -1699,10 +1796,10 @@ components:
         license_key: { type: string, description: 'The license key; with `product: yalla_lms`, the app''s Yalla LMS code (YLMS-…).', example: YALL-7K2D-9QWE-4MNB }
         product:
           type: string
-          enum: [yalla_lms, yalla_theme, yalla_exams]
+          enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store]
           description: |
             Roadmap 237. Set by the Yalla LMS plugin (`yalla_lms`), 238 the
-            Yalla theme (`yalla_theme`) and 251 Yalla Exams (`yalla_exams`), with a `YLMS-` code as `license_key`;
+            Yalla theme (`yalla_theme`), 251 Yalla Exams (`yalla_exams`) and 321 Yalla Seasons (`yalla_seasons`) and Yalla Editor (`yalla_editor`) and Yalla Store (`yalla_store`), with a `YLMS-` code as `license_key`;
             left out by the Yallapp plugin. Two kinds of code: an app's code
             (its license key by another name), which never takes the
             license's site; and 238 an account's own code, bought without a
@@ -1972,8 +2069,8 @@ components:
           description: "Roadmap 237/238/251. With a `product`, when active: where the code has the product from: its plan (251 the plan's rule for the product, Admin › Yalla LMS & theme; until saved, its features `yalla_lms`, `yalla_theme`: Business has both), an add-on, or a purchase (Dashboard › Downloads and codes: a year, a month or for good, as the team sets each item; `expires_at` is null for good). A product the code never had answers 403 `license_not_for_site`; one it had answers `expired`."
         products:
           type: array
-          description: Roadmap 238. With a `product`, every product the code has now (whatever was asked); 251 a bundle code lists each product of its bundle.
-          items: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams] }
+          description: Roadmap 238. With a `product`, every product the code has now (whatever was asked); 251 a bundle code lists each product of its bundle. 321 Yalla Seasons comes with any of them and Yalla Editor with the theme, listed that way only when it is the product asked about.
+          items: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store] }
         plan: { type: [string, 'null'], enum: [starter, growth, pro, business, null], description: "The app's plan. Plans before Phase 13 were starter and pro; the old Starter became Growth." }
         features:
           type: array
@@ -2006,7 +2103,7 @@ components:
             `market`: food apps grown into marketplaces (the hosted API
             only). Unknown values are
             ignored.
-          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market, travel, studio_motion, studio_templates, yalla_lms, yalla_theme, yalla_exams] }
+          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market, travel, studio_motion, studio_templates, yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store] }
         chat:
           type: [object, 'null']
           description: |
@@ -2243,6 +2340,20 @@ components:
             `active` and the platform can't be reached. Roadmap 238: with a
             `product`, when that product ends (its plan's end, or the bought
             year's).
+        trial:
+          type: [object, 'null']
+          description: |
+            Roadmap 320. With `status: expired` only: what ended is the app's
+            free trial and nothing was ever paid for it, so the app works
+            again once its owner chooses a plan and pays. Null for every other
+            plan that ended and for an agency's client. The plugin (0.4.64 and
+            later) serves it as the app API's `Error.trial` while the app is
+            paused (docs/api/openapi.yaml); an older one serves the paused
+            answer without it. Missing on older platforms.
+          required: [ended_at, plan_url]
+          properties:
+            ended_at: { type: string, format: date-time, description: When the app stopped (`expires_at`). }
+            plan_url: { type: string, format: uri, description: The page where the owner chooses the app's plan in the Yallapp dashboard (https)., example: 'https://yallapp.com.tr/dashboard/open/8f7c1a52-3f0e-4a55-9d3b-2f6f0a1c9b10?to=license' }
         checked_at: { type: string, format: date-time }
         message: { type: [string, 'null'], description: Shown to the site admin. }
 
@@ -2256,13 +2367,13 @@ components:
         items:
           type: array
           minItems: 2
-          maxItems: 4
+          maxItems: 5
           items:
             type: object
             additionalProperties: false
             required: [product, owned, included, price, discount, final, buy_url]
             properties:
-              product: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, bundle] }
+              product: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, bundle] }
               owned: { type: boolean, description: 'Bought and running (the bundle: both).' }
               included: { type: boolean, description: 'Included by the plan, or an add-on (the bundle: both).' }
               price:
@@ -2446,10 +2557,13 @@ components:
         lists (`slides`, `links`, `quotes`, `questions`, `people`, `stats`,
         99.4 `cards`, `images`, `fields`)
         carry their own `translations`, like blocks; the plugin applies them
-        and removes them. It drops entries whose action it can't follow
-        (quick links), actions it can't follow elsewhere, and a countdown that
-        has ended without an `ended_text`. A block type the plugin doesn't
-        know is left out, never sent unchecked.
+        and removes them. 318.5 A `choice` field of a form also has
+        `option_translations` (a language, then the option's own words, then
+        what they read there): the plugin leaves `options` as they are and
+        sends `option_labels` (`FormField` in the app API). It drops entries
+        whose action it can't follow (quick links), actions it can't follow
+        elsewhere, and a countdown that has ended without an `ended_text`. A
+        block type the plugin doesn't know is left out, never sent unchecked.
       required: [id, type, visibility]
       additionalProperties: true
       properties:

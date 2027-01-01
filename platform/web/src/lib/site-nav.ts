@@ -27,6 +27,8 @@ export type SitePage =
   // 299.5 The comparisons and the Community's page, in the Resources list; the regular apps beside Studio, in Studio's.
   | "compare"
   | "community"
+  // 322 The blog and its articles, in the Resources list.
+  | "blog"
   | "duo"
   | "contact"
   | "studio-demo"
@@ -123,6 +125,7 @@ export const STUDIO_LINKS: SiteLink[] = [
 export const RESOURCE_LINKS: SiteLink[] = [
   { id: "docs", href: "/docs", label: "Docs", description: "Step-by-step guides", icon: "menu_book" },
   { id: "faq", href: "/faq", label: "FAQ", description: "Questions, answered", icon: "help" },
+  { id: "blog", href: "/blog", label: "Blog", description: "How to get an app for your business", icon: "edit_note" },
   { id: "compare", href: "/compare", label: "Compare", description: "Yallapp beside other app builders", icon: "compare_arrows" },
   { id: "community", href: "/yallapp-community", label: "Community", description: "Ask, answer and share ideas", icon: "forum" },
   { id: "developers", href: "/developers", label: "API reference", description: "For developers", icon: "code" },
@@ -159,8 +162,11 @@ export function activeEntry(current: SitePage | undefined, nav: readonly SiteNav
   return nav.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
 }
 
-/** 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages. */
-export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
+/**
+ * 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages.
+ * 323 `regular`: whether the regular editor is offered (lib/studio-only.ts); else without "Regular or Studio?".
+ */
+export function siteNavFor(lang: Lang, m: Messages["nav"], regular = true): SiteNavEntry[] {
   const label: Record<string, [string, string?]> = {
     home: [m.home],
     product: [m.product],
@@ -197,6 +203,7 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
     how: [m.how, m.howText],
     docs: [m.docs, m.docsText],
     faq: [m.faq, m.faqText],
+    blog: [m.blog, m.blogText],
     compare: [m.compare, m.compareText],
     duo: [m.duo, m.duoText],
     community: [m.community, m.communityText],
@@ -211,7 +218,7 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
   });
   return SITE_NAV.map((entry) =>
     entry.kind === "group"
-      ? { ...entry, label: entry.id === "studio" ? m.studioShort : label[entry.id]![0], items: entry.items.map(link), ...(entry.badge ? { badge: m.newBadge } : {}) }
+      ? { ...entry, label: entry.id === "studio" ? m.studioShort : label[entry.id]![0], items: entry.items.filter((item) => regular || item.id !== "duo").map(link), ...(entry.badge ? { badge: m.newBadge } : {}) }
       : { kind: "link" as const, ...link(entry), ...(entry.badge ? { badge: m.newBadge } : {}) },
   );
 }

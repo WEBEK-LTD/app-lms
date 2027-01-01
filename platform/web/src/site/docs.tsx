@@ -13,6 +13,7 @@ import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
+import { BlogAbout } from "./blog";
 import { DocFrame, DocsFrame } from "./docs-sections";
 import { TemplateBody } from "./page-templates";
 import { ProductPageView } from "./product-frame";
@@ -116,6 +117,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
   return (
     <DocFrame lang={lang} item={article.slug}>
       <TemplateBody page="doc" lang={lang} item={article.slug} flow />
+      <BlogAbout lang={lang} path={`/docs/${article.slug}`} inside />
     </DocFrame>
   );
 }

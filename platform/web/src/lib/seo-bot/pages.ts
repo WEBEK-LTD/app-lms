@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LANGS, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
+import { blogPost } from "@/content/blog";
 import { docBySlug } from "@/content/docs";
 import { COMPETITORS } from "../compare";
 import { getSiteContent } from "../content/get";
@@ -98,6 +99,8 @@ async function builder(lang: Lang, path: string, now: Date): Promise<Built | nul
         return async () => (await import("@/site/designers")).designerMetadata(lang, second);
       case "docs":
         return async () => (await import("@/site/docs")).docMetadata(lang, second);
+      case "blog":
+        return async () => (await import("@/site/blog")).blogPostMetadata(lang, second);
       case "demo":
         return second === "studio" ? async () => (await import("@/site/studio")).studioDemoMetadata(lang) : null;
       default:
@@ -137,6 +140,8 @@ async function builder(lang: Lang, path: string, now: Date): Promise<Built | nul
       return async () => (await import("@/site/templates")).templatesMetadata(lang);
     case "docs":
       return async () => (await import("@/site/docs")).docsMetadata(lang);
+    case "blog":
+      return async () => (await import("@/site/blog")).blogMetadata(lang);
     case "developers":
       return async () => (await import("@/site/docs")).developersMetadata(lang);
     case "faq":
@@ -197,6 +202,11 @@ async function extras(store: DataStore, lang: Lang, path: string): Promise<Extra
       const text = await getSiteContent(article.key, lang);
       const { docSectionName } = await import("@/components/docs-shell");
       return { summary: text.description ?? text.intro ?? null, distinguish: [docSectionName(lang, article.section)], primaryKeyword: text.title ?? null, h1: text.title ?? null };
+    }
+    // 322 An article of the blog: the search it answers.
+    if (first === "blog" && second) {
+      const t = blogPost(second)?.text[lang];
+      return t ? { summary: t.intro, distinguish: [], primaryKeyword: t.keyword, h1: t.title } : none;
     }
     if (first === "templates" && second) {
       const found = await publicTemplate(store, second);

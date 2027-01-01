@@ -207,7 +207,7 @@ function yalla_theme_el_row( array $widgets, $seed ) {
  * @return array<string,array{0:string,1:string,2:array}> key => label, widget, settings.
  */
 function yalla_theme_elementor_sections() {
-	$noir  = 'noir' === yalla_theme_style();
+	$noir  = 'noir' === yalla_theme_base_style();
 	$c     = 'yalla_theme_copy';
 	$why   = array();
 	$faq   = array();

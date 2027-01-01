@@ -486,14 +486,50 @@ export function cellOf(row: Row, id: CompetitorId): Cell {
   return row.them[id] ?? nl;
 }
 
+/*
+ * 323 While the regular editor is closed to new customers (lib/studio-only.ts),
+ * every app is made in Yallapp Studio: the same rows, with what Studio has and
+ * the plans it comes on (its plans' names and prices are the admin's, so none
+ * is named).
+ */
+const ON_ITS_PLANS: L = { en: "On the plans that include it", ar: "في الباقات التي تتضمّنه", tr: "İçeren paketlerde" };
+const ON_EVERY_PLAN: L = { en: "On every plan", ar: "في كل باقة", tr: "Her pakette" };
+const STUDIO_ROWS: Record<string, Partial<Pick<Row, "label" | "yallapp">>> = {
+  appstore: { yallapp: y(ON_ITS_PLANS) },
+  publish: {
+    yallapp: y({
+      en: "To Google Play on every plan, to the App Store on the plans that include it",
+      ar: "على Google Play في كل باقة، وعلى App Store في الباقات التي تتضمّنه",
+      tr: "Her pakette Google Play'e, içeren paketlerde App Store'a",
+    }),
+  },
+  editor: {
+    label: { en: "Page editor", ar: "محرّر الصفحات", tr: "Sayfa düzenleyici" },
+    yallapp: y({ en: "Visual: every element, its size, place and colors", ar: "مرئي: كل عنصر وحجمه ومكانه وألوانه", tr: "Görsel: her öğe, boyutu, yeri ve renkleri" }),
+  },
+  chat: { yallapp: y(ON_EVERY_PLAN) },
+  cards: { yallapp: y(ON_EVERY_PLAN) },
+  "regional-gw": { yallapp: y(ON_EVERY_PLAN) },
+  iap: { yallapp: y(ON_EVERY_PLAN) },
+  loyalty: { yallapp: y(ON_EVERY_PLAN) },
+  roles: { yallapp: yes },
+};
+const REGULAR_TABLE_IN_STUDIO: Category[] = REGULAR_TABLE.map((category) => ({ ...category, rows: category.rows.map((row) => ({ ...row, ...STUDIO_ROWS[row.id] })) }));
+
+/** A table's categories. 323 `regular`: whether the regular editor is offered; else Yallapp's answers are Studio's. */
+export function tableRows(table: "regular" | "studio", regular = true): Category[] {
+  if (table === "studio") return STUDIO_TABLE;
+  return regular ? REGULAR_TABLE : REGULAR_TABLE_IN_STUDIO;
+}
+
 /** The categories of the table(s) a competitor is in, with only the rows that compare (both tables for one in both). */
-export function tablesFor(c: Competitor): { table: "regular" | "studio"; categories: Category[] }[] {
-  return c.tables.map((table) => ({ table, categories: table === "regular" ? REGULAR_TABLE : STUDIO_TABLE }));
+export function tablesFor(c: Competitor, regular = true): { table: "regular" | "studio"; categories: Category[] }[] {
+  return c.tables.map((table) => ({ table, categories: tableRows(table, regular) }));
 }
 
 /** The rows a competitor's page leads with: what Yallapp has and their site doesn't list. 299.9 "With limits" is listed, so it isn't one. */
-export function leadRows(c: Competitor): { id: string; label: L }[] {
-  return tablesFor(c).flatMap(({ categories }) =>
+export function leadRows(c: Competitor, regular = true): { id: string; label: L }[] {
+  return tablesFor(c, regular).flatMap(({ categories }) =>
     categories.flatMap((cat) => cat.rows.filter((row) => row.yallapp.mark === "yes" && cellOf(row, c.id).mark === "notListed").map((row) => ({ id: `${cat.id}-${row.id}`, label: row.label }))),
   );
 }
@@ -504,7 +540,7 @@ export function leadOver(c: Competitor): { ours: number; total: number } {
   return { ours: leadRows(c).length, total };
 }
 
-/** The pages' own words, in every language. */
+/** The pages' own words, in every language. 322 A competitor's page is titled with the search it answers ("AppMySite alternative"). */
 export interface CompareText {
   nav: string;
   eyebrow: string;
@@ -552,9 +588,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "Every feature of Yallapp's regular apps and Yallapp Studio projects next to AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow and Adalo, from their own websites.",
     metaTitle: "Yallapp vs other app builders",
     metaDescription: "Yallapp compared with AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow and Adalo: stores, WordPress, LMS, Arabic, delivery, taxi and schools.",
-    vsTitle: "Yallapp vs {name}",
+    vsTitle: "{name} alternative: Yallapp vs {name}",
     vsIntro: "{what} Here is every Yallapp feature next to what {name}'s own website lists.",
-    vsMetaTitle: "Yallapp vs {name}",
+    vsMetaTitle: "{name} alternative: features side by side",
     vsMetaDescription: "Yallapp vs {name}, feature by feature: app stores, publishing, content sources, Arabic and Turkish, payments, chat, analytics and Studio projects.",
     regular: "Regular apps",
     regularText: "Apps for a business, from its website, a platform or no website at all.",
@@ -590,9 +626,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "كل ميزة في تطبيقات Yallapp العادية ومشاريع Yallapp Studio بجانب AppMySite وMobiLoud وAppy Pie وGoodBarber وFlutterFlow وAdalo، من مواقعهم نفسها.",
     metaTitle: "Yallapp مقارنةً بمنشئي التطبيقات الآخرين",
     metaDescription: "مقارنة Yallapp بـ AppMySite وMobiLoud وAppy Pie وGoodBarber وFlutterFlow وAdalo: المتاجر وWordPress والتعليم والعربية والتوصيل والتاكسي والمدارس.",
-    vsTitle: "Yallapp مقابل {name}",
+    vsTitle: "بديل {name}: مقارنة بين Yallapp و{name}",
     vsIntro: "{what} هذه كل ميزة في Yallapp بجانب ما يذكره موقع {name} نفسه.",
-    vsMetaTitle: "Yallapp مقابل {name}",
+    vsMetaTitle: "بديل {name}: مقارنة ميزة بميزة",
     vsMetaDescription: "Yallapp مقابل {name} ميزةً بميزة: متاجر التطبيقات والنشر ومصادر المحتوى والعربية والتركية والدفع والمحادثة والتحليلات ومشاريع Studio.",
     regular: "التطبيقات العادية",
     regularText: "تطبيقات لنشاط تجاري، من موقعه أو منصة أو بلا موقع.",
@@ -628,9 +664,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "Yallapp'in normal uygulamalarının ve Yallapp Studio projelerinin tüm özellikleri; AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow ve Adalo'nun kendi siteleriyle yan yana.",
     metaTitle: "Yallapp ve diğer uygulama oluşturucular",
     metaDescription: "Yallapp; AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow ve Adalo ile: mağazalar, WordPress, LMS, Arapça, teslimat, taksi ve okullar.",
-    vsTitle: "Yallapp ve {name}",
+    vsTitle: "{name} alternatifi: Yallapp ve {name}",
     vsIntro: "{what} Yallapp'in her özelliği, {name} sitesinin kendi listesiyle yan yana.",
-    vsMetaTitle: "Yallapp ve {name}",
+    vsMetaTitle: "{name} alternatifi: özellik karşılaştırması",
     vsMetaDescription: "Yallapp ve {name}, özellik özellik: uygulama mağazaları, yayın, içerik kaynakları, Arapça ve Türkçe, ödeme, sohbet, analiz ve Studio projeleri.",
     regular: "Normal uygulamalar",
     regularText: "Bir işletme için; web sitesinden, bir platformdan ya da sitesiz uygulamalar.",
@@ -815,6 +851,7 @@ export const DUO_TEXT: Record<Lang, { title: string; intro: string; metaTitle: s
 
 /** The address of the regular apps and Studio comparison: /compare/regular-vs-studio. */
 export const DUO_SLUG = "regular-vs-studio";
+export const DUO_PATH = `/compare/${DUO_SLUG}`;
 
 /** Every /compare/<name> page: one per competitor, and regular apps vs Studio. */
 export function compareParams(): { name: string }[] {

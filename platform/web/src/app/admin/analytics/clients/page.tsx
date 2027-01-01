@@ -5,6 +5,7 @@ import { formatDate } from "@/components/ui";
 import { CLIENT_STATE, clientsReport, readClients, type GroupRow } from "@/lib/admin/business/clients";
 import { shareOf, shareText } from "@/lib/admin/business/common";
 import { requireAdmin } from "@/lib/auth/session";
+import { planTrial } from "@/lib/billing/trial";
 import { getStore } from "@/lib/data";
 import { count, dayLabel, percent, periodFrom, periodQuery } from "@/lib/site-analytics/period";
 import { Cut, Note, OverTime, RankPanel, Rhythm } from "../business";
@@ -25,6 +26,7 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
   const period = periodFrom(params, now);
   const r = clientsReport(await readClients({ store, period, now }), period, now);
   const state = Object.fromEntries(r.states.map((s) => [s.key, s.count])) as Record<keyof typeof CLIENT_STATE, number>;
+  const trial = await planTrial(store);
   const step = (key: string) => r.steps.find((s) => s.key === key)!;
   const groups = (rows: GroupRow[]) => rows.map((x) => ({ key: x.key, name: x.name, value: x.clients, cells: [`${count(x.ready)} · ${percent(x.ready, x.clients)}`, `${count(x.paid)} · ${percent(x.paid, x.clients)}`] }));
   const columns = ["A build worked", "Paid"];
@@ -48,7 +50,7 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
         <Tile label="New accounts" value={count(r.signUps)} icon="how_to_reg" now={r.signUps} before={r.signUpsBefore} period={period} hint={r.fromAgencies.now ? `${count(r.fromAgencies.now)} of them agencies' clients` : undefined} />
         <Tile label="New accounts that paid" value={count(step("paid").now)} icon="payments" now={step("paid").now} before={step("paid").before} period={period} hint={r.signUps ? `${percent(step("paid").now, r.signUps)} of the new accounts, so far` : undefined} />
         <Tile label="Accounts now" value={count(r.total)} icon="groups" hint="All, whenever they were made" />
-        <Tile label="With a plan running now" value={count(state.paying + state.given)} icon="verified" hint={`${count(state.paying)} paid for, ${count(state.given)} never paid`} />
+        <Tile label="With a plan running now" value={count(state.paying + state.trial + state.given)} icon="verified" hint={`${count(state.paying)} paid for, ${state.trial ? `${count(state.trial)} on the free trial, ` : ""}${count(state.given)} never paid`} />
         {r.kept ? (
           <>
             <Tile label="Got a plan" value={count(r.kept.gained)} icon="trending_up" now={r.kept.gained} before={r.kept.before?.gained ?? null} period={period} hint="Accounts with one running at the end and none at the start" />
@@ -102,7 +104,11 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
       </Pair>
 
       <Pair>
-        <Panel id="states" title="Every account, now" text="Yallapp has no trial: an account builds for free and needs a plan to publish.">
+        <Panel id="states" title="Every account, now" text={
+            trial.days
+              ? `An account builds for free and needs a plan to publish. Its first plan by Stripe starts with ${trial.days === 1 ? "a free day" : `${trial.days} free days`}, once, and is charged when they end.`
+              : "The free trial is off: an account builds for free and needs a plan to publish."
+          }>
           <RankTable
             caption="Every account, now"
             first="State"

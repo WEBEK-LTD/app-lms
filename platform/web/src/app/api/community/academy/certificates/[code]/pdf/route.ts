@@ -18,7 +18,14 @@ export async function GET(request: Request, { params }: RouteContext<"/api/commu
     const c = await certificate({ store: deps.store.qa.academy, tenant: "yallapp", now: deps.now, memberName: async () => null }, code);
     const lang = certificateLanguage(new URL(request.url).searchParams.get("lang"), request.headers.get("accept-language"));
     const pdf = await renderCertificatePdf({ lang, academy: "Yallapp Academy", name: c.memberName, course: c.courseTitle, completedAt: new Date(c.issuedAt), code: c.code, signer: null, verifyUrl: certificateLinks(deps.siteUrl, deps.yallappUrl, c.code).verifyUrl, accent: "#FF5A1F", logo: null });
-    return new Response(new Uint8Array(pdf), { headers: { "content-type": "application/pdf", "content-disposition": `inline; filename="yallapp-certificate-${c.code}.pdf"`, "cache-control": "public, max-age=3600" } });
+    return new Response(new Uint8Array(pdf), {
+      headers: {
+        "content-type": "application/pdf",
+        "content-disposition": `inline; filename="yallapp-certificate-${c.code}.pdf"`,
+        // 317.14 In the browser's language where the address names none, so only the browser keeps it.
+        "cache-control": "private, max-age=3600",
+      },
+    });
   } catch (error) {
     if (error instanceof QaError && error.code === "not_found") return errorResponse(404, "not_found", "There's no such certificate.");
     throw error;

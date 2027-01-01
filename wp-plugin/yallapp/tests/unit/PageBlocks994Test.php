@@ -361,6 +361,55 @@ class PageBlocks994Test extends TestCase {
 		$this->assertArrayNotHasKey( 'translations', $block );
 	}
 
+	/**
+	 * 318.5 A Studio form's texts in the language asked for; its options stay as the owner wrote
+	 * them, for the answer, with what each reads beside them.
+	 */
+	public function test_a_studio_forms_choices_read_in_the_language_and_are_sent_as_the_owner_wrote_them() {
+		$form = array(
+			'send_to'      => 'email',
+			'submit_label' => 'Send request',
+			'success_text' => 'We have it.',
+			'translations' => array( 'ar' => array( 'submit_label' => 'ابعت الطلب' ) ),
+			'fields'       => array(
+				array(
+					'id'                  => 'f1',
+					'kind'                => 'choice',
+					'label'               => 'Which piece?',
+					'required'            => true,
+					'options'             => array( 'Blanket', 'Bag', '36' ),
+					'translations'        => array( 'ar' => array( 'label' => 'أي قطعة؟' ) ),
+					'option_translations' => array(
+						'ar' => array(
+							'Blanket' => 'بطانية',
+							'36'      => 'ستة وثلاثين',
+							'Gone'    => 'راح',
+						),
+					),
+				),
+			),
+		);
+		$shown = $this->fields( 'form', Translator::apply( $form, 'ar' ) );
+		$this->assertSame( 'ابعت الطلب', $shown['submit_label'] );
+		$this->assertSame( 'We have it.', $shown['success_text'] );
+		$this->assertSame(
+			array(
+				'id'            => 'f1',
+				'kind'          => 'choice',
+				'label'         => 'أي قطعة؟',
+				'required'      => true,
+				'options'       => array( 'Blanket', 'Bag', '36' ),
+				'option_labels' => array( 'بطانية', 'Bag', 'ستة وثلاثين' ),
+			),
+			$shown['fields'][0]
+		);
+		foreach ( array( 'en', 'tr' ) as $language ) {
+			$plain = $this->fields( 'form', Translator::apply( $form, $language ) );
+			$this->assertSame( array( 'id', 'kind', 'label', 'required', 'options' ), array_keys( $plain['fields'][0] ) );
+			$this->assertSame( 'Send request', $plain['submit_label'] );
+		}
+	}
+
 	public function test_a_forms_visibility_is_checked_like_the_page() {
 		$this->assertTrue( Block_Resolver::visible_to( 'everyone', 0 ) );
 		$this->assertTrue( Block_Resolver::visible_to( 'signed_in', 7 ) );

@@ -1478,6 +1478,9 @@
   line-height: 1.5;
   color: var(--bf-ink-2);
 }
+.bf-plan-trial {
+  margin: 0;
+}
 .bf-plan-limits,
 .bf-plan-highlights {
   display: flex;

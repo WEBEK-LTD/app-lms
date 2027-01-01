@@ -335,7 +335,8 @@ class _AsliStageState extends State<AsliStage> with LookPics<AsliStage> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: a.textFace,
+                      fontFamily: a.textFace.family,
+                      fontFamilyFallback: a.textFace.fallback,
                       fontSize: 15,
                       height: 1.5,
                       fontWeight: FontWeight.w500,

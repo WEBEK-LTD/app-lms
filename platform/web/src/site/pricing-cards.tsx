@@ -10,9 +10,11 @@ import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import { periodPrices } from "@/lib/billing/period-prices";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { hasFeature, planStores, type PlanInfo, type PriceView } from "@/lib/plans";
+import { trialPeriod, trialText, type SiteTrial } from "@/lib/site-trial";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { richText } from "@/i18n/rich";
 import { studioPlanLine } from "./studio-plan-line";
+import { TrialPrice } from "./trial";
 
 /**
  * 154 The pricing page's plan cards in their Day and night look (pricing.css):
@@ -92,13 +94,14 @@ export function periodHint(lang: Lang, plans: PlanInfo[], view: PriceView, key: 
   return least > 0 && top - least <= 2 ? formatMessage(lang, w.save, { percent: least }) : formatMessage(lang, w.saveUpTo, { percent: top });
 }
 
-/** A card's price for the period chosen (else its main one), per month and the saving, or why it isn't sold for it; on request, how it's agreed. */
-function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceView; lang: Lang; period: PeriodKey | null }) {
+/** A card's price for the period chosen (else its main one), per month and the saving, or why it isn't sold for it; on request, how it's agreed. 320 Then its free trial, when it starts with one. */
+function CardPrice({ plan, view, lang, period, trial }: { plan: PlanInfo; view: PriceView; lang: Lang; period: PeriodKey | null; trial: SiteTrial | null }) {
   const m = messagesFor(lang).plans;
   const shown = planPriceFor(lang, plan, view, period);
   const chosen = period ? periodPrices(plan, view).find((p) => p.key === period) : null;
   // 291.2 In the visitor's currency once they choose one.
   const amounts = planAmounts(plan, view, period);
+  const withTrial = trialPeriod(trial, plan, view, period) !== null;
   return (
     <div className="pr-plan-money">
       <div className="pr-plan-price" data-plan-price="">
@@ -131,17 +134,18 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
             {m.periodLifetime}
           </span>
         </div>
-      ) : (
+      ) : withTrial ? null : (
         <div className="pr-plan-sub" aria-hidden="true">
           {" "}
         </div>
       )}
+      {withTrial ? <TrialPrice trial={trial} plan={plan} view={view} lang={lang} period={period} className="pr-plan-trial" /> : null}
     </div>
   );
 }
 
 /** One compact card. 299.10 `mark`: what it says when it's the plan the page is about ("For this app"); `quiet`: a featured plan beside that one. */
-function PlanCard({ plan, family, view, lang, period, mark, quiet = false, lower = null }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null; mark?: string; quiet?: boolean; /** 299.18 The Studio plan before it. */ lower?: PlanInfo | null }) {
+function PlanCard({ plan, family, view, lang, period, trial = null, mark, quiet = false, lower = null }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null; /** 320 The free trial of an account's first plan, while there is one. */ trial?: SiteTrial | null; mark?: string; quiet?: boolean; /** 299.18 The Studio plan before it. */ lower?: PlanInfo | null }) {
   const m = messagesFor(lang).plans;
   const night = family === "studio";
   const featured = plan.featured === true;
@@ -174,7 +178,7 @@ function PlanCard({ plan, family, view, lang, period, mark, quiet = false, lower
           </p>
         ) : null}
       </div>
-      <CardPrice plan={plan} view={view} lang={lang} period={period} />
+      <CardPrice plan={plan} view={view} lang={lang} period={period} trial={trial} />
       <ul className="pr-plan-list">
         {shown.map((line) => (
           <LineItem key={line.text} line={line} />
@@ -237,25 +241,25 @@ function PlanCard({ plan, family, view, lang, period, mark, quiet = false, lower
         signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
         className={`pr-plan-cta ${mark || (featured && !quiet) ? "is-primary" : ""}`}
       >
-        {formatMessage(lang, m.startWith, { plan: plan.name })}
+        {trial && trialPeriod(trial, plan, view, period) ? trialText(lang, trial, "start", { plan: plan.name }) : formatMessage(lang, m.startWith, { plan: plan.name })}
       </AccountLink>
     </li>
   );
 }
 
 /** The regular apps' plans, on the day. */
-export function RegularPlanCards({ plans, view, lang, period }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null }) {
+export function RegularPlanCards({ plans, view, lang, period, trial = null }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; trial?: SiteTrial | null }) {
   return (
     <ul aria-label={messagesFor(lang).plans.list} data-pricing-plans="" data-currency={view.display} className="pr-grid">
       {plans.map((plan) => (
-        <PlanCard key={plan.id} plan={plan} family="regular" view={view} lang={lang} period={period} />
+        <PlanCard key={plan.id} plan={plan} family="regular" view={view} lang={lang} period={period} trial={trial} />
       ))}
     </ul>
   );
 }
 
 /** Studio's own plans on the night band, or on request; then what every Studio plan has, widened to fill the row. 299.10 `mark`: the plan a story's app needs, marked and first on a phone. */
-export function StudioPlanCards({ plans, view, lang, period, contact, mark }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact; mark?: PlanMark }) {
+export function StudioPlanCards({ plans, view, lang, period, contact, mark, label, trial = null }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact; mark?: PlanMark; /** 323 What the list is called, as the page says it now. */ label?: string; trial?: SiteTrial | null }) {
   const s = messagesFor(lang).studio;
   const wa = (chunk: string): ReactNode => (
     <WhatsAppLink lines={contact.lines}>
@@ -264,9 +268,9 @@ export function StudioPlanCards({ plans, view, lang, period, contact, mark }: { 
   );
   return (
     <div data-studio-plans="">
-      <ul aria-label={s.plansTitle} className="pr-grid">
+      <ul aria-label={label ?? s.plansTitle} className="pr-grid">
         {plans.map((plan, at) => (
-          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} lower={plans[at - 1]} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
+          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} trial={trial} lower={plans[at - 1]} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
         ))}
         {plans.length ? null : (
           <li className="pr-plan pr-on-request" data-studio-on-request="">

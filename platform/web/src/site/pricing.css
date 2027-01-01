@@ -763,6 +763,14 @@
   font-size: 13px;
   color: var(--color-muted);
 }
+/* 320 The free trial, then the price it becomes. */
+.pr-plan-trial {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
 .pr-save {
   font-size: 12px;
   font-weight: 700;
@@ -888,7 +896,12 @@ details[open] > summary .pr-chev {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 46px;
+  /* 320 One line as a rule; a long plan name in a narrow card takes two. */
+  min-height: 46px;
+  padding: 6px 12px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
@@ -916,6 +929,11 @@ details[open] > summary .pr-chev {
 }
 .pr-notes p + p {
   margin-top: 6px;
+}
+.pr-trial-note {
+  max-width: 860px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .pr-studio-apart {
   display: flex;
@@ -970,6 +988,10 @@ details[open] > summary .pr-chev {
 .pr-night-band .pr-stores-line,
 .pr-night-band .pr-notes {
   color: #9a96a6;
+}
+.pr-night-band .pr-plan-trial,
+.pr-night-band .pr-trial-note {
+  color: #ddd8e8;
 }
 .pr-night-band .pr-lnk-u,
 .pr-night-band .pr-lnk-u:hover {
@@ -1663,6 +1685,61 @@ details[open] > summary .pr-chev {
   font-size: 15px;
   line-height: 1.7;
   color: var(--color-ink-4);
+}
+
+/* ===== 323 Yallapp Studio alone, while the regular editor is closed to new customers: one wide card in place of two ===== */
+.pr-products.is-one,
+.pr-about-grid.is-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .is-one .pr-prod {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    min-height: 340px;
+    padding-top: 36px;
+    padding-inline-start: 44px;
+  }
+  .is-one .pr-prod-text {
+    padding-bottom: 36px;
+  }
+  .is-one .pr-prod h2 {
+    font-size: 38px;
+  }
+  .is-one .pr-who {
+    max-width: 440px;
+    font-size: 18px;
+  }
+  .is-one .pr-fan .pr-p1 {
+    top: 46px;
+    inset-inline-end: 238px;
+    width: 170px;
+  }
+  .is-one .pr-fan .pr-p2 {
+    top: 14px;
+    inset-inline-end: 54px;
+    width: 182px;
+  }
+  .is-one .pr-about-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .is-one .pr-media {
+    height: auto;
+    min-height: 440px;
+  }
+  .is-one .pr-editor {
+    top: 48px;
+    inset-inline-start: 32px;
+    width: 82%;
+  }
+  .is-one .pr-media.is-studio .phone {
+    top: 150px;
+    inset-inline-end: 32px;
+    width: 150px;
+  }
+  .is-one .pr-about-body {
+    padding: 36px 40px;
+  }
 }
 
 /* ===== Tablets ===== */

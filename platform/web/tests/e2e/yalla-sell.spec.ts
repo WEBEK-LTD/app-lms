@@ -81,13 +81,13 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
 
   // No plan and no app yet: the Yalla page opens all the same.
   await own.goto("/dashboard/yalla");
-  // 251 The page is "Downloads and codes" now.
-  await expect(own.getByRole("heading", { name: "Downloads and codes", level: 1 })).toBeVisible();
+  // 251 The page is "Plugins & themes" now.
+  await expect(own.getByRole("heading", { name: "Plugins & themes", level: 1 })).toBeVisible();
   await expect(own.getByText("You don't need a Yallapp plan for these.")).toBeVisible();
   const bundle = own.locator('[data-yalla-item="bundle"]');
   // 291.2 In dollars, Egypt included; Kashier charges the pounds, said at the checkout.
   await expect(bundle).toContainText("$400");
-  await expect(own.getByText("Your code appears here after your first purchase.")).toBeVisible();
+  await expect(own.locator("[data-yalla-codes]")).toHaveCount(0);
   await shot(own, "dashboard-before");
 
   await bundle.getByRole("link", { name: "Buy" }).click();
@@ -103,7 +103,7 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
 
   const shown = own.locator("[data-yalla-code]");
   await expect(shown).toHaveText(/^YLMS-••••-••••-[2-9A-Z]{4}$/);
-  await own.getByRole("button", { name: "Show" }).click();
+  await own.locator("[data-yalla-codes]").getByRole("button", { name: "Show" }).click();
   await expect(shown).toHaveText(/^YLMS-[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
   code = (await shown.textContent())!.trim();
   await expect(own.locator('[data-yalla-owned="yalla_lms"]')).toContainText("Yours until");
@@ -133,6 +133,7 @@ test("the site activates the code, checks both products, and another site is ref
 
 test("the owner releases the site, and the team sees the code", async () => {
   await own.goto("/dashboard/yalla");
+  await own.getByRole("button", { name: /Your codes/ }).click();
   const site = own.locator("[data-yalla-site]");
   await expect(site).toContainText(SITE.replace("https://", "").replace(/\/$/, ""));
   await expect(own.getByText("3 of 3 releases left in 30 days")).toBeVisible();
