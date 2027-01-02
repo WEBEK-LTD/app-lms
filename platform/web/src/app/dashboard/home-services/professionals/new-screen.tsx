@@ -1,12 +1,11 @@
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { hsPage, settingsOf } from "@/lib/home-services/access";
 import { townOf } from "@/lib/home-services/samples";
 import { getHomeServicesStore } from "@/lib/home-services/store/server";
 import { hsTiles } from "@/lib/home-services/tiles";
-import { HsPage, NotHs } from "../../parts";
-import { ProForm } from "../form";
+import { HsPage, NotHs } from "../parts";
+import { ProForm } from "./form";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("homeServices.addPro") };

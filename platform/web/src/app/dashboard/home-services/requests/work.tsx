@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { cancelHsOrderAction, giveHsOrderAction } from "@/app/actions/home-services";
 import { useDashT } from "@/components/dashboard-i18n";
-import { SelectField, TextField, useHsAction } from "../../fields";
+import { SelectField, TextField, useHsAction } from "../fields";
 
 /** 331 Giving a waiting request to someone at a price agreed, and ending one. */
 export function GiveOrder({ id, pros }: { id: number; pros: { value: string; label: string }[] }) {

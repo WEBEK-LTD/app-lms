@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { CATALOG_CURRENCIES } from "@/lib/catalog/money";
 import { paymentsSetUp } from "@/lib/catalog/settings";

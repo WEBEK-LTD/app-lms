@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";

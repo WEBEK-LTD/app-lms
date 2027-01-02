@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,9 +11,9 @@ import { getHomeServicesStore } from "@/lib/home-services/store/server";
 import { HS_BUSY } from "@/lib/home-services/types";
 import { orderReference } from "@/lib/home-services/views";
 import { dayAndTime } from "@/lib/realty/words";
-import { Refresher } from "../../../taxi/live/map";
-import { HsMap } from "../../map-view";
-import { Card, Face, HsPage, NotHs, Stars, State } from "../../parts";
+import { Refresher } from "../../taxi/live/map";
+import { HsMap } from "../map-view";
+import { Card, Face, HsPage, NotHs, Stars, State } from "../parts";
 import { GiveOrder, OrderActions } from "./work";
 
 export async function generateMetadata(): Promise<Metadata> {

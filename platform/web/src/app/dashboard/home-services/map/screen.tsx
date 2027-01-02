@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { hsPage, hsPictureUrl } from "@/lib/home-services/access";

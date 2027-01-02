@@ -5,7 +5,7 @@ import { useState } from "react";
 import { deleteHsProAction, setHsProStatusAction } from "@/app/actions/home-services";
 import { useDashT } from "@/components/dashboard-i18n";
 import type { HsProStatus } from "@/lib/home-services/types";
-import { TextField, useHsAction } from "../../fields";
+import { TextField, useHsAction } from "../fields";
 
 /** 331 Welcoming someone who applied, or saying why not. */
 export function ProDecision({ id }: { id: number }) {
