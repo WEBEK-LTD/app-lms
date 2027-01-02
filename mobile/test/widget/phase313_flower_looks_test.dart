@@ -92,6 +92,13 @@ void main() {
                 },
               'store': {
                 ...storeConfigJson(deliveryDate: !plain),
+                // Open every day: the fixture's shop is closed on Sundays, so "Tomorrow" couldn't be chosen on a Saturday.
+                if (!plain)
+                  'delivery_date': {
+                    ...storeConfigJson(deliveryDate: true)['delivery_date']
+                        as Map<String, dynamic>,
+                    'closed_weekdays': <int>[],
+                  },
                 if (cutoff != null)
                   'delivery_date': {
                     'enabled': true,
