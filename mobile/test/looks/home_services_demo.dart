@@ -153,7 +153,7 @@ class _Streets {
 
 /// The town's quarters, by what each is called.
 const _quarters = [
-  ('شارع النصر', 'Al Nasr Street', 520, 900),
+  ('شارع النصر', 'Al Nasr Street', 432, 953),
   ('حي الزهور', 'Al Zohour', 300, 1200),
   ('شارع البحر', 'Sea Street', 850, 700),
   ('الميدان', 'The Square', 330, 800),
@@ -265,7 +265,7 @@ Future<void> main() async {
   for (final (i, id) in (hs.places.keys.toList()..sort()).indexed) {
     hs.places[id] = streets.snap(streets.at(spots[i].$1, spots[i].$2));
   }
-  final door = streets.snap(streets.at(520, 900));
+  final door = streets.snap(streets.at(432, 953));
 
   final osta = await json('data/osta.json');
   final layout = osta['layout'] as Map<String, dynamic>;
