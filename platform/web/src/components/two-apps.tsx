@@ -3,6 +3,7 @@ import { BuildBadge } from "./build-status";
 import { Icon } from "./icon";
 import { Notice } from "./ui";
 import type { DashboardText } from "@/lib/dashboard-lang";
+import { SECOND_APP_WORDS } from "@/lib/delivery/courier-app";
 import type { TwoAppsData } from "@/lib/delivery/two-apps";
 
 /**
@@ -25,11 +26,11 @@ export function TwoApps({
 }) {
   const { t, lang } = text;
   const { role, customers, second, onPlan, before, settingsPath } = data;
-  const driver = role === "driver";
+  const words = SECOND_APP_WORDS[role];
   const cards = [
     {
       key: "customers",
-      title: t(driver ? "builds.ridersApp" : "builds.customersApp"),
+      title: t(words.customers),
       app: customers,
       icon: "person" as const,
       links: [
@@ -40,14 +41,14 @@ export function TwoApps({
     },
     {
       key: role,
-      title: t(driver ? "builds.driversApp" : "builds.couriersApp"),
+      title: t(words.own),
       app: second,
-      icon: driver ? ("local_taxi" as const) : ("two_wheeler" as const),
+      icon: ({ courier: "two_wheeler", driver: "local_taxi", pro: "build" } as const)[role],
       links: [
         { label: t("builds.appNameIcon"), to: href(settingsPath) },
         { label: t("builds.appBuilds"), to: `${href("/dashboard/builds")}#courier-app` },
       ],
-      note: t(driver ? "builds.secondListingDriver" : "builds.secondListingCourier"),
+      note: t(words.listing),
     },
   ];
   return (
@@ -56,7 +57,7 @@ export function TwoApps({
         <h2 id="h-two-apps" className="m-0 text-lg font-bold">
           {t("builds.twoAppsTitle")}
         </h2>
-        <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t(driver ? "builds.twoAppsDriver" : "builds.twoAppsCourier")}</p>
+        <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t(words.both)}</p>
       </div>
       <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
         {cards.map((card) => (
@@ -101,11 +102,11 @@ export function TwoApps({
       </ul>
       {!onPlan ? (
         <Notice tone="warn" icon="info">
-          {t(driver ? "builds.driverOff" : "builds.courierOff")}
+          {t(words.off)}
         </Notice>
       ) : null}
       {before ? (
-        <Notice icon="devices">{t(driver ? "rides.driverAppBefore" : "delivery.courierAppBefore", { name: second.name })}</Notice>
+        <Notice icon="devices">{t(words.before, { name: second.name })}</Notice>
       ) : null}
       <Link href={`${href("/dashboard/publishing")}#h-review`} className="flex items-center gap-1.5 self-start text-sm font-semibold">
         <Icon name="assignment" size={18} />

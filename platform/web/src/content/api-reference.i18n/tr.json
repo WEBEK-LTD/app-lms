@@ -2669,14 +2669,17 @@
   },
   "listHomeServicesPros": {
    "summary": "Ustalar, en yakın olan önce",
+   "description": null,
    "source": "2336463a"
   },
   "getHomeServicesPro": {
    "summary": "Tek bir usta",
+   "description": null,
    "source": "d3c4dcbe"
   },
   "listHomeServicesOrders": {
    "summary": "Taleplerim",
+   "description": null,
    "source": "788c5445"
   },
   "createHomeServicesOrder": {
@@ -2686,6 +2689,7 @@
   },
   "getHomeServicesOrder": {
    "summary": "Taleplerimden biri",
+   "description": null,
    "source": "85152e70"
   },
   "chooseHomeServicesOffer": {
@@ -2705,10 +2709,12 @@
   },
   "rateHomeServicesOrder": {
    "summary": "Ustayı puanlama",
+   "description": null,
    "source": "ba5c79a9"
   },
   "complainHomeServicesOrder": {
    "summary": "Bir işten şikâyet etme",
+   "description": null,
    "source": "e3098a15"
   },
   "askHomeServicesWarranty": {
@@ -2718,10 +2724,12 @@
   },
   "listHomeServicesMessages": {
    "summary": "İki tarafın yazdıkları",
+   "description": null,
    "source": "eab3f529"
   },
   "writeHomeServicesMessage": {
    "summary": "Karşı tarafa yazma",
+   "description": null,
    "source": "4c29ca7c"
   },
   "startHomeServicesUpload": {
@@ -2731,34 +2739,42 @@
   },
   "resumeHomeServicesUpload": {
    "summary": "Fotoğraf göndermeye devam etme",
+   "description": null,
    "source": "45ccf98f"
   },
   "completeHomeServicesUpload": {
    "summary": "Fotoğraf gönderildi",
+   "description": null,
    "source": "c1dc664a"
   },
   "getMyHomeServicesPro": {
    "summary": "Ustalardan biri miyim?",
+   "description": null,
    "source": "1dbbc189"
   },
   "joinHomeServices": {
    "summary": "Ustalara katılma",
+   "description": null,
    "source": "3baa580e"
   },
   "updateMyHomeServicesPro": {
    "summary": "Sayfamı, çalıştığım yeri veya müsait olup olmadığımı değiştirme",
+   "description": null,
    "source": "74457b4b"
   },
   "sendHomeServicesPosition": {
    "summary": "Müşteriye giderken konumum",
+   "description": null,
    "source": "a5c81410"
   },
   "listMyHomeServicesJobs": {
    "summary": "Yakınımdaki talepler ve işlerim",
+   "description": null,
    "source": "0595f0ca"
   },
   "getMyHomeServicesJob": {
    "summary": "Bunlardan biri",
+   "description": null,
    "source": "4ec84556"
   },
   "offerHomeServices": {
@@ -2768,18 +2784,22 @@
   },
   "withdrawHomeServicesOffer": {
    "summary": "Fiyatımı geri çekme",
+   "description": null,
    "source": "00edbd64"
   },
   "passHomeServices": {
    "summary": "Bana uygun değil",
+   "description": null,
    "source": "89aceb1b"
   },
   "moveHomeServicesJob": {
    "summary": "İşi bir sonraki adıma geçirme",
+   "description": null,
    "source": "ba6b10ef"
   },
   "getHomeServicesEarnings": {
    "summary": "Kazancım",
+   "description": null,
    "source": "5ec5cc55"
   }
  }

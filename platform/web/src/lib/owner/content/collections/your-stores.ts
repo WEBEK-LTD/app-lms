@@ -5,7 +5,7 @@ import { appLabel } from "../../../app/label";
 import { kindOf, suggestedCategories, wordsOf } from "../../../app/kinds";
 import { customAppOf } from "../../../custom-apps";
 import type { PublishingStatus } from "../../../data/types";
-import { courierAppNameOf, hasCourierJobs, secondAppRoleOf } from "../../../delivery/courier-app";
+import { courierAppNameOf, hasCourierJobs, SECOND_APP_WORDS, secondAppPeopleOf } from "../../../delivery/courier-app";
 import { reviewNotes } from "../../../delivery/review";
 import { deliverySettingsOf } from "../../../delivery/settings";
 import { usesYallappFirebase } from "../../../firebase/mode";
@@ -351,7 +351,7 @@ const review: Collection = {
     const delivery = hasCourierJobs(app) ? deliverySettingsOf(await store.getDeliverySettings(app.id)) : null;
     const both = delivery ? reviewNotes(app, delivery) : null;
     const school = app.connector?.kind === "school" ? schoolReviewNotes(app, { university: universityOn(app, s.info, await loadUniSettings(store, app.id)) }) : null;
-    const driver = secondAppRoleOf(app) === "driver";
+    const people = SECOND_APP_WORDS[secondAppPeopleOf(app)];
     const listSteps = (key: "publishing.reviewPlaySteps" | "publishing.reviewAppleSteps") => c.t(key).split("|");
     return {
       title: c.t("publishing.reviewTitle"),
@@ -395,8 +395,8 @@ const review: Collection = {
         ...(set && both?.courier && delivery
           ? [
               {
-                title: c.t(driver ? "publishing.reviewDriverTitle" : "publishing.reviewCourierTitle", { name: courierAppNameOf(app, delivery) }),
-                text: c.t(driver ? "publishing.reviewDriverText" : "publishing.reviewCourierText"),
+                title: c.t(people.reviewTitle, { name: courierAppNameOf(app, delivery) }),
+                text: c.t(people.reviewText),
                 facts: [fact(c.t("publishing.reviewDeliveryNotes"), both.courier, "code")],
               },
             ]

@@ -6,6 +6,8 @@ import { mapConfigJson } from "../../delivery/service";
 import { askFor, askWarranty, cancel, choose, mayOffer, moveOn, offerFor, passOn, PRO_STEPS, type HsDeps } from "../../home-services/flow";
 import { nearest, nearestPerService, reaches, working, type Near } from "../../home-services/near";
 import { priceText, tellCustomer, tellPro } from "../../home-services/notify";
+import { isReviewUser } from "../../delivery/review";
+import { reviewJob, reviewPro, reviewRequest, reviewUserId } from "../../home-services/review";
 import { localDayStart } from "../../home-services/report";
 import { hsPayLink } from "../../home-services/payment";
 import type { HomeServicesStore } from "../../home-services/store";
@@ -176,6 +178,12 @@ export class HomeServicesConnector implements Connector {
     return (await hitRateLimit(this.deps.store, rule, `${this.appId}:${user.id}`, now)).allowed ? null : error(429, "too_many_requests", "You've sent a lot in a short time. Please try again in an hour.");
   }
 
+  /** Who takes requests now; 331.6 never the stores' review professional. */
+  private async working(hs: HomeServicesStore): Promise<HsPro[]> {
+    const [pros, reviewer] = await Promise.all([hs.listPros(this.appId, "active"), reviewUserId(this.deps.store, this.deps.app)]);
+    return pros.filter((p) => p.online && (reviewer === null || p.userId !== reviewer));
+  }
+
   // What everyone sees
 
   /** The services, each with its nearest professional, and the nearest of all. Without a place: the best rated, no distance. */
@@ -183,7 +191,7 @@ export class HomeServicesConnector implements Connector {
     const { hs, services, view, settings } = await this.load(request);
     const at = queryPoint(request.query);
     const shown = services.filter((s) => s.active);
-    const ready = (await hs.listPros(this.appId, "active")).filter((p) => p.online && p.services.length > 0);
+    const ready = (await this.working(hs)).filter((p) => p.services.length > 0);
     const near = at ? await nearest(ready, at, this.roads) : byStars(ready).map(unplaced);
     const first = nearestPerService(near, shown.map((s) => s.id));
     return {
@@ -201,7 +209,7 @@ export class HomeServicesConnector implements Connector {
     const { hs, view } = await this.load(request);
     const at = queryPoint(request.query);
     const service = idOf(request.query.get("service_id") ?? undefined);
-    const ready = (await hs.listPros(this.appId, "active")).filter((p) => p.online && (service === null ? p.services.length > 0 : p.services.includes(service)));
+    const ready = (await this.working(hs)).filter((p) => (service === null ? p.services.length > 0 : p.services.includes(service)));
     const near = at ? await nearest(ready, at, this.roads, 200) : byStars(ready).map(unplaced);
     const [page, perPage] = [intParam(request.query, "page", 1, 100), intParam(request.query, "per_page", 30, 50)];
     return {
@@ -316,6 +324,7 @@ export class HomeServicesConnector implements Connector {
       settings,
     );
     if (made === "many") return error(409, "too_many", "You have several requests waiting. Cancel one first.");
+    if (isReviewUser(this.deps.app, user)) return this.one(request, await reviewRequest({ data: this.deps.store, hs, app: this.deps.app, now }, user, made, settings), 201);
     await this.ring(hs, made, service, now);
     await this.news({ kind: "request", order: made, text: `${textIn(service.name, null)}: ${problem}` });
     return this.one(request, made, 201);
@@ -323,7 +332,7 @@ export class HomeServicesConnector implements Connector {
 
   /** The nearest who can take it, and whoever was asked for. */
   private async ring(hs: HomeServicesStore, order: HsOrder, service: HsService, now: Date) {
-    const ready = (await hs.listPros(this.appId, "active")).filter((p) => p.online && (p.userId !== null || p.phone !== null) && p.services.includes(service.id));
+    const ready = (await this.working(hs)).filter((p) => (p.userId !== null || p.phone !== null) && p.services.includes(service.id));
     const asked = ready.find((p) => p.id === order.wantedProId);
     const near = (await nearest(ready, order, undefined, RINGS)).map((n) => n.pro).filter((p) => p.id !== asked?.id);
     // The street only: whose door it is, once the job is theirs.
@@ -498,7 +507,10 @@ export class HomeServicesConnector implements Connector {
   // The professional
 
   private async me(request: Mine): Promise<HsPro | null> {
-    return (await this.deps.services()).proOfUser(this.appId, request.user.id, request.user.phone);
+    const hs = await this.deps.services();
+    const pro = await hs.proOfUser(this.appId, request.user.id, request.user.phone);
+    if (pro || !isReviewUser(this.deps.app, request.user)) return pro;
+    return reviewPro({ data: this.deps.store, hs, app: this.deps.app, now: request.now }, request.user);
   }
 
   private async proMe(request: Mine): Promise<ConnectorResult> {
@@ -601,12 +613,15 @@ export class HomeServicesConnector implements Connector {
     const pro = await this.me(request);
     if (!pro || pro.status !== "active") return notPro();
     const { hs, services, view } = await this.load(request);
+    // 331.6 The stores' reviewers have a job waiting, and theirs reach nobody else.
+    const reviewer = await reviewUserId(this.deps.store, this.deps.app);
+    if (reviewer !== null && pro.userId === reviewer) await reviewJob({ data: this.deps.store, hs, app: this.deps.app, now: request.now }, pro);
     const [open, busy, past] = await Promise.all([
       pro.online ? hs.listOrders({ appId: this.appId, statuses: ["open"], limit: 500 }) : { items: [], total: 0 },
       hs.listOrders({ appId: this.appId, proId: pro.id, statuses: HS_BUSY, limit: 50 }),
       hs.listOrders({ appId: this.appId, proId: pro.id, statuses: ["done", "cancelled"], limit: 30 }),
     ]);
-    const here = open.items.filter((o) => mayOffer(pro, o, (x) => reaches(pro, x), request.now));
+    const here = open.items.filter((o) => (reviewer === null || (o.userId !== reviewer && pro.userId !== reviewer)) && mayOffer(pro, o, (x) => reaches(pro, x), request.now));
     const all = [...here, ...busy.items];
     // From where they work to each request: the same roads, the other way round.
     const roads = all.length > 0 ? await this.roads({ lat: pro.lat, lng: pro.lng }, all.slice(0, 20).map((o) => ({ lat: o.lat, lng: o.lng }))) : null;

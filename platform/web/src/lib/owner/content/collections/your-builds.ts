@@ -13,7 +13,7 @@ import { preflightDeps } from "../../../builds/preflight-env";
 import { liveStoreLinks, storeLinkFor } from "../../../builds/retention";
 import { blocksNext, BUILD_STATUS_LABEL, buildOnly, failureReason, fileDescription, fileUnavailableReason, formatDuration, iphoneOnlyAgain, isStalled, statusExplanation, suggestedVersion } from "../../../builds/view";
 import type { ArtifactKind, Build, BuildStatus, BuildVariant, StageKey, StageStatus } from "../../../data/types";
-import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasCourierJobs, secondAppRoleOf } from "../../../delivery/courier-app";
+import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasCourierJobs, SECOND_APP_WORDS, secondAppPeopleOf, secondAppRoleOf } from "../../../delivery/courier-app";
 import { deliverySettingsOf } from "../../../delivery/settings";
 import { twoAppsOf } from "../../../delivery/two-apps";
 import { ARTIFACT_LABEL, fileLink } from "../../../files";
@@ -113,7 +113,7 @@ async function secondAppsOf(c: Content, desk: Desk): Promise<SecondApp[]> {
   const out: SecondApp[] = [];
   if (delivery && (await twoAppsOf(store, app, desk.s.info))) {
     const role = secondAppRoleOf(app);
-    const k = (key: string) => `builds.${role}${key}` as DashKey;
+    const k = (key: string) => `builds.${secondAppPeopleOf(app)}${key}` as DashKey;
     const at = ids((b) => courierPackageOf(b, role), (b) => courierBundleIdOf(b, role));
     const name = courierAppNameOf(app, delivery);
     const android = await firebaseListsCourierApp(app, preflightDeps(store));
@@ -389,11 +389,11 @@ const builds: Collection = {
         ? [
             {
               title: two ? c.t("builds.twoAppsTitle") : c.t("phonePublish.secondApps"),
-              text: two ? c.t(two.role === "driver" ? "builds.twoAppsDriver" : "builds.twoAppsCourier") : null,
+              text: two ? c.t(SECOND_APP_WORDS[two.role].both) : null,
               lines: [
                 ...(two
                   ? [
-                      line(two.customers.name || appName(c), joined(c, [c.t(two.role === "driver" ? "builds.ridersApp" : "builds.customersApp"), c.t("builds.appIds", { android: two.customers.android, ios: two.customers.ios })]), {
+                      line(two.customers.name || appName(c), joined(c, [c.t(SECOND_APP_WORDS[two.role].customers), c.t("builds.appIds", { android: two.customers.android, ios: two.customers.ios })]), {
                         status: two.customers.latest ? buildStatus(c, two.customers.latest) : null,
                         to: { collection: "store-listing" },
                       }),
@@ -403,7 +403,7 @@ const builds: Collection = {
                 ...(two ? [line(c.t("builds.reviewNotesBoth"), null, { to: { collection: "store-review" } })] : []),
               ],
             },
-            ...(two?.before ? [note(c.t(two.role === "driver" ? "rides.driverAppBefore" : "delivery.courierAppBefore", { name: two.second.name }))] : []),
+            ...(two?.before ? [note(c.t(SECOND_APP_WORDS[two.role].before, { name: two.second.name }))] : []),
           ]
         : []),
       {
@@ -530,7 +530,7 @@ const seconds: Collection = {
         { title: null, lines: x.firebase.map((f) => line(f.text, null, { status: f.ok ? pill(c.t("publishing.ready.stateOk"), "success") : null })) },
         latest ? { title: x.latest, lines: [{ title: c.t("builds.buildTitle", { number: latest.number, version: latest.versionName }), detail: dayTime(c, latest.createdAt), status: buildStatus(c, latest), to: { collection: "app-builds", item: latest.id } }] } : { title: null, text: x.none },
         ...(list.some((b) => b.status === "ready") ? [{ title: x.files, text: c.t("phonePublish.fileSteps"), facts: (["apk", "aab"] as const).map((kind) => fileFact(c, desk, list, kind)) }] : []),
-        ...(x.variant === "courier" ? [{ title: null, text: c.t(secondAppRoleOf(c.app) === "driver" ? "builds.secondListingDriver" : "builds.secondListingCourier") }] : []),
+        ...(x.variant === "courier" ? [{ title: null, text: c.t(SECOND_APP_WORDS[secondAppPeopleOf(c.app)].listing) }] : []),
       ],
     };
   },

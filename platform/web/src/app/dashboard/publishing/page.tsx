@@ -46,7 +46,7 @@ import { StoreLinks } from "./store-links";
 import { TeamInvite } from "./team-invite";
 import { DownloadPageSection } from "./download-page";
 import { PublishingTabs } from "./tabs";
-import { courierAppNameOf, hasCourierJobs, secondAppRoleOf } from "@/lib/delivery/courier-app";
+import { courierAppNameOf, hasCourierJobs, secondAppPeopleOf } from "@/lib/delivery/courier-app";
 import { reviewNotes } from "@/lib/delivery/review";
 import { schoolReviewNotes } from "@/lib/school/review";
 import { loadUniSettings, universityOn } from "@/lib/university/settings";
@@ -143,7 +143,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   // 105.4.7b A school's notes: the one review sign-in and where each role is.
   // 113.9 And whether it is a university.
   const schoolNotes = app.connector?.kind === "school" ? schoolReviewNotes(app, { university: universityOn(app, current, await loadUniSettings(store, app.id)) }) : null;
-  const deliveryNotes = notes && delivery ? { ...notes, courierName: courierAppNameOf(app, delivery), driver: secondAppRoleOf(app) === "driver" } : schoolNotes ? { customer: schoolNotes, courier: null, courierName: "" } : null;
+  const deliveryNotes = notes && delivery ? { ...notes, courierName: courierAppNameOf(app, delivery), people: secondAppPeopleOf(app) } : schoolNotes ? { customer: schoolNotes, courier: null, courierName: "" } : null;
 
   // 41 Every store Yallapp publishes to.
   // 46 Links that open the app: the Play signing fingerprint and the Team ID live on their own page.

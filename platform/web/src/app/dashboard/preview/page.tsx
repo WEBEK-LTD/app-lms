@@ -30,7 +30,7 @@ import { wordpressPluginConnected } from "@/lib/preview/service";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
 import { iphoneRuleOf } from "@/lib/store-billing/access";
 import { isStudioProject } from "@/lib/studio/section";
-import { courierAppNameOf, hasCourierJobs, hasSecondApp, secondAppRoleOf } from "@/lib/delivery/courier-app";
+import { courierAppNameOf, hasCourierJobs, hasSecondApp, SECOND_APP_WORDS, secondAppPeopleOf, secondAppRoleOf } from "@/lib/delivery/courier-app";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { PreviewPanel } from "./panel";
 
@@ -79,13 +79,14 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
   // 112.3 A delivery, food, ride or taxi project: its couriers' (drivers') app too, with its own link.
   const delivery = hasCourierJobs(app) ? deliverySettingsOf(await store.getDeliverySettings(app.id)) : null;
   const role = secondAppRoleOf(app);
+  const words = SECOND_APP_WORDS[secondAppPeopleOf(app)];
   const apps =
     delivery && hasSecondApp(app, delivery)
       ? [
-          { key: "customers", label: t(role === "driver" ? "builds.ridersApp" : "builds.customersApp"), src: path, name: appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app) },
+          { key: "customers", label: t(words.customers), src: path, name: appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app) },
           {
             key: role,
-            label: t(role === "driver" ? "builds.driversApp" : "builds.couriersApp"),
+            label: t(words.own),
             src: previewAppPath(createPreviewToken({ appId: app.id, draft, role }, previewKey(signingSecret()), now)),
             name: courierAppNameOf(app, delivery),
           },

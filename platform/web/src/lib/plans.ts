@@ -172,7 +172,7 @@ export const STUDIO_BASE_FEATURES: readonly PlanFeature[] = ["studio", "push", "
 export const STUDIO_DEFAULT_FEATURES: readonly PlanFeature[] = [...STUDIO_BASE_FEATURES, "courier_app"];
 
 /** 112.3 The project kinds whose couriers or drivers work in the second app (`courier_app`). */
-export const SECOND_APP_KINDS: readonly PlanFeature[] = ["delivery", "food", "market", "rides", "taxi"];
+export const SECOND_APP_KINDS: readonly PlanFeature[] = ["delivery", "food", "market", "rides", "taxi", "home_services"];
 
 /** 103R The features the team ticks for each Studio plan, as the admin's design lists them (138 publishing is in every plan, so not a choice). */
 export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "realty", "home_services", "studio_motion", "studio_templates", "yalla_lms", "yalla_theme"];

@@ -121,6 +121,21 @@ export function reviewNotes(
   const company = (app.appName ?? "").trim() || "the company";
   const signIn = `Sign in with ${login} and the code ${code} (no message is sent to it).`;
   if (app.appType === "rides") return rideReviewNotes(app, settings, company, signIn, secondApp);
+  // 331.6 A home services company: a customer who gets a price at once, and a professional with a job waiting.
+  if (app.appType === "home_services") {
+    return {
+      customer: [
+        `${company} sends plumbers, electricians and other professionals to people's homes. ${signIn}`,
+        "Set an address on the map, choose a service, say what is wrong and send. A price comes at once from a test professional: choose it to see the job's screen. No account is needed to look around. Nothing is charged: the work is paid in cash.",
+      ].join("\n\n"),
+      courier: secondApp
+        ? [
+            `${courierAppNameOf(app, settings)} is for the professionals who work with ${company} only; customers use the ${company} app. ${signIn}`,
+            "This account is a test professional whom customers never see. A sample job is waiting in My jobs (another appears once it is done): tap I'm on my way, I'm at the door, Start the work, then The work is done. The position is shared only while the professional is on the way and the screen is open.",
+          ].join("\n\n")
+        : null,
+    };
+  }
   const food = app.appType === "food";
   const courierSteps = `Turn on duty, open the job, then move it on: Picked up, On the way, Delivered (the position is shared only while ${food ? "an order" : "a parcel"} is on the way, and only while the screen is open).`;
   const customer = [

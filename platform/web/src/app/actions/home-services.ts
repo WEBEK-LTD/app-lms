@@ -3,7 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { paymentsSetUp } from "@/lib/catalog/settings";
+import { getBlobStore } from "@/lib/blobs";
+import { newId } from "@/lib/crypto/tokens";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { courierPlistProblem } from "@/lib/delivery/courier-app";
+import { saveSecondAppIcon } from "@/lib/delivery/second-app-icon";
+import { DELIVERY_LIMITS, deliverySettingsOf } from "@/lib/delivery/settings";
+import { formValues, type FormState } from "@/lib/forms";
 import { hsAction, settingsOf, type HsDesk } from "@/lib/home-services/access";
 import { answerHsComplaint, cancelHsOrder, deleteHsPro, deleteHsService, giveHsOrder, HS_PICTURE_MAX, moveHsPro, moveHsService, recordHsMoney, saveHsPicture, saveHsPro, saveHsService, saveHsSettings, setHsProStatus, type HsDone, type HsOffice } from "@/lib/home-services/office";
 import { getHomeServicesStore } from "@/lib/home-services/store/server";
@@ -77,4 +84,42 @@ export async function recordHsMoneyAction(proId: number, input: unknown): Promis
 export async function saveHsSettingsAction(input: unknown): Promise<HsReply> {
   const desk = await hsAction("settings");
   return done(saveHsSettings(await officeOf(desk), input, paymentsSetUp(desk.app)));
+}
+
+/** The most a GoogleService-Info.plist may weigh. */
+const PLIST_MAX = 64 * 1024;
+
+/** 331.6 The professionals' own app: its name, its icon and its iPhone notifications' file, kept as the drivers' app's are. */
+export async function saveHsAppAction(_: FormState, formData: FormData): Promise<FormState> {
+  const desk = await hsAction("settings");
+  const { app, context } = desk;
+  const store = await getStore();
+  const now = new Date();
+  const values = formValues(formData);
+  const settings = { ...deliverySettingsOf(await store.getDeliverySettings(app.id)) };
+  const name = String(formData.get("proAppName") ?? "").trim();
+  if (name.length > DELIVERY_LIMITS.courierAppName) return { errors: { proAppName: (await dashboardText()).t("homeServices.e_long") }, values };
+  settings.courierAppName = name || null;
+  const icon = await saveSecondAppIcon(store, context.client.id, formData.get("proIcon"), now);
+  if ("error" in icon) return { errors: { proIcon: icon.error }, values };
+  if (icon.assetId) settings.courierIconAssetId = icon.assetId;
+  else if (formData.get("removeProIcon") === "on") settings.courierIconAssetId = null;
+  const plist = formData.get("proFirebaseIos");
+  if (plist && typeof plist !== "string" && plist.size > 0) {
+    if (!app.iosBundleId) return { errors: { proFirebaseIos: "Add your app's bundle ID in Publishing first." }, values };
+    if (plist.size > PLIST_MAX) return { errors: { proFirebaseIos: "This file is too large for a GoogleService-Info.plist." }, values };
+    const data = Buffer.from(await plist.arrayBuffer());
+    const problem = courierPlistProblem(data.toString("utf8"), app.iosBundleId, "driver");
+    if (problem) return { errors: { proFirebaseIos: problem }, values };
+    const id = newId();
+    const blobKey = `assets/${context.client.id}/${id}.plist`;
+    await getBlobStore().put(blobKey, data, "application/xml");
+    await store.createAsset({ id, clientId: context.client.id, kind: "firebase_ios", blobKey, contentType: "application/xml", size: data.length, createdAt: now });
+    settings.courierFirebaseIosAssetId = id;
+  }
+  await store.saveDeliverySettings(app.id, settings, now);
+  await recordStaffChange(context, "Changed the professionals' app");
+  revalidatePath("/dashboard/home-services", "layout");
+  revalidatePath("/studio/project/home-services", "layout");
+  return { ok: true, values };
 }

@@ -64,7 +64,7 @@ export const HOME_SERVICES_DESIGNS: Design[] = [
     id: "home-services-clear",
     kind: "home_services",
     name: "Clear",
-    description: "Black and one blue on white: every service at once, then how it works and what people ask.",
+    description: "Black and one blue on white: every service at once, then the numbers and what people ask.",
     look: { template: "minimal", corners: "round", cards: "flat", font: "Manrope", secondary_color: "#0071E3", theme_mode: "light" },
     tabs,
     pages: [

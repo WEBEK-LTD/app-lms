@@ -1,7 +1,7 @@
 import type { DataStore } from "../data/store";
 import type { App, Build } from "../data/types";
 import { hasFeature, type PlanInfo } from "../plans";
-import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasSecondApp, secondAppRoleOf, workedInCustomersApp, type SecondAppRole } from "./courier-app";
+import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasSecondApp, SECOND_APP_WORDS, secondAppPeopleOf, secondAppRoleOf, workedInCustomersApp, type SecondAppPeople } from "./courier-app";
 import { deliverySettingsOf } from "./settings";
 
 export interface TwoAppsApp {
@@ -13,7 +13,7 @@ export interface TwoAppsApp {
 }
 
 export interface TwoAppsData {
-  role: SecondAppRole;
+  role: SecondAppPeople;
   customers: TwoAppsApp;
   second: TwoAppsApp;
   onPlan: boolean;
@@ -34,8 +34,9 @@ export async function twoAppsOf(store: Pick<DataStore, "getDeliverySettings" | "
   const role = secondAppRoleOf(app);
   const [customers, second] = await Promise.all([store.listBuildsByApp(app.id, 1), store.listBuildsByApp(app.id, 1, "courier")]);
   const name = (app.appName ?? "").trim();
+  const people = secondAppPeopleOf(app);
   return {
-    role,
+    role: people,
     customers: {
       name,
       android: app.androidPackage ?? "—",
@@ -51,7 +52,7 @@ export async function twoAppsOf(store: Pick<DataStore, "getDeliverySettings" | "
       iconUrl: dashboardAsset(settings.courierIconAssetId ?? app.iconAssetId),
     },
     onPlan: hasFeature(plan, "courier_app"),
-    before: workedInCustomersApp(settings, customers.length > 0),
-    settingsPath: role === "driver" ? "/dashboard/ride-settings" : "/dashboard/delivery",
+    before: people !== "pro" && workedInCustomersApp(settings, customers.length > 0),
+    settingsPath: SECOND_APP_WORDS[people].settings,
   };
 }

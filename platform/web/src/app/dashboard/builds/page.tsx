@@ -53,7 +53,7 @@ import { FIRST_SHARES, nextFraction } from "@/lib/publishing/rollout";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
-import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasCourierJobs, secondAppRoleOf } from "@/lib/delivery/courier-app";
+import { courierAppNameOf, courierBundleIdOf, courierPackageOf, hasCourierJobs, SECOND_APP_WORDS, secondAppPeopleOf, secondAppRoleOf } from "@/lib/delivery/courier-app";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { SamplesStoreNotice } from "@/components/samples";
 import { TwoApps } from "@/components/two-apps";
@@ -434,7 +434,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
           firebaseAndroid: await firebaseListsCourierApp(app, preflightDeps(store)),
           firebaseIos: Boolean(delivery.courierFirebaseIosAssetId),
           builds: await store.listBuildsByApp(app.id, 20, "courier"),
-          role: secondAppRoleOf(app),
+          role: secondAppPeopleOf(app),
         }
       : null;
   // 115.16 A marketplace's vendor app, when the owner put its places in an app of their own.
@@ -776,7 +776,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
           status={
             <>
               <span className="text-[13px] font-semibold text-(--sp-muted)">
-                {twoApps ? `${t(twoApps.role === "driver" ? "builds.ridersApp" : "builds.customersApp")} · ` : null}
+                {twoApps ? `${t(SECOND_APP_WORDS[twoApps.role].customers)} · ` : null}
                 {t("builds.latestBuild")}
               </span>
               <BuildPill build={current} text={text} />
@@ -970,7 +970,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
             { store: "android", ok: courier.firebaseAndroid, text: courier.firebaseAndroid ? t(ck("FirebaseAndroidOk")) : t(ck("FirebaseAndroidMissing"), { android: courier.android }) },
             { store: "ios", ok: courier.firebaseIos, text: courier.firebaseIos ? t(ck("FirebaseIosOk")) : t(ck("FirebaseIosMissing")) },
           ]}
-          start={<StartBuildForm courier driver={courier.role === "driver"} suggestedVersion={suggestedVersion(courierCurrent)} disabledReason={disabledReason ?? (!courier.onPlan ? t(ck("Off")) : null)} />}
+          start={<StartBuildForm courier people={courier.role} suggestedVersion={suggestedVersion(courierCurrent)} disabledReason={disabledReason ?? (!courier.onPlan ? t(ck("Off")) : null)} />}
           latest={courierCurrent}
           latestLabel={t(ck("Latest"))}
           none={t(ck("None"))}

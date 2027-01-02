@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { changeRolloutAction, goBackToBuildAction, rebuildBuildAction, retryBuildAction, saveStagedReleaseAction, saveVersionsAction, startBuildAction } from "@/app/actions/dashboard";
 import { FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
+import type { SecondAppPeople } from "@/lib/delivery/courier-app";
 import { initialFormState } from "@/lib/forms";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { DefaultSelect } from "@/components/default-select";
@@ -12,7 +13,7 @@ export function StartBuildForm({
   suggestedVersion,
   disabledReason,
   courier = false,
-  driver = false,
+  people = "courier",
   vendor = false,
   staff = false,
   split = false,
@@ -23,8 +24,8 @@ export function StartBuildForm({
   split?: boolean;
   /** 104.6 Starts a build of the delivery company's courier app. */
   courier?: boolean;
-  /** 105.2 That second app is a ride company's drivers' app. */
-  driver?: boolean;
+  /** 105.2 Whose that second app is: a ride company's drivers', 331.6 a home services company's professionals'. */
+  people?: SecondAppPeople;
   /** 115.16 Starts a build of the marketplace's vendor app. */
   vendor?: boolean;
   /** 116 Starts a build of the school's or academy's staff app. */
@@ -68,7 +69,7 @@ export function StartBuildForm({
           describedBy={disabledReason ? hint : undefined}
           pendingFor={split && !second ? { name: "only", value: null } : undefined}
         >
-          {t(staff ? "builds.staffStart" : vendor ? "builds.vendorStart" : courier ? (driver ? "builds.driverStart" : "builds.courierStart") : "builds.startNew")}
+          {t(staff ? "builds.staffStart" : vendor ? "builds.vendorStart" : courier ? (`builds.${people}Start` as const) : "builds.startNew")}
         </SubmitButton>
       </div>
       {/* 142 One app alone, with the same version: the main button builds both. */}

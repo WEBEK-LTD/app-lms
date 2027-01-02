@@ -2669,14 +2669,17 @@
   },
   "listHomeServicesPros": {
    "summary": "الفنيون، الأقرب أولًا",
+   "description": null,
    "source": "2336463a"
   },
   "getHomeServicesPro": {
    "summary": "فني واحد",
+   "description": null,
    "source": "d3c4dcbe"
   },
   "listHomeServicesOrders": {
    "summary": "طلباتي",
+   "description": null,
    "source": "788c5445"
   },
   "createHomeServicesOrder": {
@@ -2686,6 +2689,7 @@
   },
   "getHomeServicesOrder": {
    "summary": "طلب من طلباتي",
+   "description": null,
    "source": "85152e70"
   },
   "chooseHomeServicesOffer": {
@@ -2705,10 +2709,12 @@
   },
   "rateHomeServicesOrder": {
    "summary": "تقييم الفني",
+   "description": null,
    "source": "ba5c79a9"
   },
   "complainHomeServicesOrder": {
    "summary": "تقديم شكوى على عمل",
+   "description": null,
    "source": "e3098a15"
   },
   "askHomeServicesWarranty": {
@@ -2718,10 +2724,12 @@
   },
   "listHomeServicesMessages": {
    "summary": "ما كتبه الطرفان",
+   "description": null,
    "source": "eab3f529"
   },
   "writeHomeServicesMessage": {
    "summary": "الكتابة إلى الطرف الآخر",
+   "description": null,
    "source": "4c29ca7c"
   },
   "startHomeServicesUpload": {
@@ -2731,34 +2739,42 @@
   },
   "resumeHomeServicesUpload": {
    "summary": "متابعة إرسال صورة",
+   "description": null,
    "source": "45ccf98f"
   },
   "completeHomeServicesUpload": {
    "summary": "اكتمال إرسال الصورة",
+   "description": null,
    "source": "c1dc664a"
   },
   "getMyHomeServicesPro": {
    "summary": "هل أنا أحد الفنيين؟",
+   "description": null,
    "source": "1dbbc189"
   },
   "joinHomeServices": {
    "summary": "الانضمام إلى الفنيين",
+   "description": null,
    "source": "3baa580e"
   },
   "updateMyHomeServicesPro": {
    "summary": "تغيير صفحتي أو مكان عملي أو استقبالي للطلبات",
+   "description": null,
    "source": "74457b4b"
   },
   "sendHomeServicesPosition": {
    "summary": "موقعي وأنا في الطريق إلى العميل",
+   "description": null,
    "source": "a5c81410"
   },
   "listMyHomeServicesJobs": {
    "summary": "الطلبات القريبة مني وأعمالي",
+   "description": null,
    "source": "0595f0ca"
   },
   "getMyHomeServicesJob": {
    "summary": "واحد منها",
+   "description": null,
    "source": "4ec84556"
   },
   "offerHomeServices": {
@@ -2768,18 +2784,22 @@
   },
   "withdrawHomeServicesOffer": {
    "summary": "سحب سعري",
+   "description": null,
    "source": "00edbd64"
   },
   "passHomeServices": {
    "summary": "لا يناسبني",
+   "description": null,
    "source": "89aceb1b"
   },
   "moveHomeServicesJob": {
    "summary": "نقل العمل إلى خطوته التالية",
+   "description": null,
    "source": "ba6b10ef"
   },
   "getHomeServicesEarnings": {
    "summary": "ما كسبته",
+   "description": null,
    "source": "5ec5cc55"
   }
  }

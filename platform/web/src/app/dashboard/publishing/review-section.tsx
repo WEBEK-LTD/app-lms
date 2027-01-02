@@ -5,6 +5,7 @@ import { KitCallout, KitFold, KitSection, KitStatus } from "@/components/studio-
 import { richText } from "@/i18n/rich";
 import type { DashboardText } from "@/lib/dashboard-lang";
 import type { App } from "@/lib/data/types";
+import { SECOND_APP_WORDS, type SecondAppPeople } from "@/lib/delivery/courier-app";
 import { encryptionKey } from "@/lib/env";
 import { reviewAccountPassword, reviewCodeWho, reviewSignInKind } from "@/lib/publishing/review-account";
 import { reviewSignInNotes } from "@/lib/publishing/review-mode";
@@ -26,7 +27,7 @@ export function ReviewSection({
   text: DashboardText;
   managed: boolean;
   /** 104.7 A delivery app's notes for the reviewers, and the courier app's when it has one. */
-  delivery?: { customer: string; courier: string | null; courierName: string; driver?: boolean } | null;
+  delivery?: { customer: string; courier: string | null; courierName: string; people?: SecondAppPeople } | null;
 }) {
   const { t, lang } = text;
   const kind = reviewSignInKind(app);
@@ -99,8 +100,8 @@ export function ReviewSection({
       ) : null}
       {set && delivery?.courier ? (
         <div className="flex flex-col gap-2 rounded-2xl bg-(--sp-soft) p-4 sm:p-5" data-review-copy="courier">
-          <h3 className="m-0 text-base font-bold">{t(delivery.driver ? "publishing.reviewDriverTitle" : "publishing.reviewCourierTitle", { name: delivery.courierName })}</h3>
-          <p className="m-0 text-sm leading-relaxed text-(--sp-muted)">{t(delivery.driver ? "publishing.reviewDriverText" : "publishing.reviewCourierText")}</p>
+          <h3 className="m-0 text-base font-bold">{t(SECOND_APP_WORDS[delivery.people ?? "courier"].reviewTitle, { name: delivery.courierName })}</h3>
+          <p className="m-0 text-sm leading-relaxed text-(--sp-muted)">{t(SECOND_APP_WORDS[delivery.people ?? "courier"].reviewText)}</p>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[15px]">
             <dt className="font-semibold">{t("publishing.reviewDeliveryNotes")}</dt>
             <dd className="m-0 break-words whitespace-pre-line" dir="ltr" data-review-notes="courier">

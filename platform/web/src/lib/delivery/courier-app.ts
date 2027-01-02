@@ -11,9 +11,9 @@ import { checkGoogleServiceInfoPlist, checkGoogleServicesJson } from "../store-f
  * company's is its drivers' app: `role` "driver", `.driver`, "<app> Driver".
  */
 
-/** Whether the app's couriers have jobs, so a courier app can be made: delivery companies, (105.1.6) food delivery ones and (105.2) ride companies, whose couriers are drivers. */
+/** Whether the app's couriers have jobs, so a courier app can be made: delivery companies, (105.1.6) food delivery ones, (105.2) ride companies, whose couriers are drivers, and (331.6) home services companies, whose couriers are professionals. */
 export function hasCourierJobs(app: Pick<App, "appType">): boolean {
-  return app.appType === "delivery" || app.appType === "food" || app.appType === "rides";
+  return app.appType === "delivery" || app.appType === "food" || app.appType === "rides" || app.appType === "home_services";
 }
 
 /**
@@ -37,7 +37,21 @@ export const workedInCustomersApp = (settings: Pick<DeliverySettings, "courierAp
 
 /** Who the second app is for: 105.2 a ride company's drivers, else couriers. */
 export type SecondAppRole = "courier" | "driver";
-export const secondAppRoleOf = (app: Partial<Pick<App, "appType">>): SecondAppRole => (app.appType === "rides" ? "driver" : "courier");
+export const secondAppRoleOf = (app: Partial<Pick<App, "appType">>): SecondAppRole => (app.appType === "rides" || app.appType === "home_services" ? "driver" : "courier");
+
+/**
+ * What the dashboard and the stores call the second app's people: 331.6 a
+ * home services company's are its professionals, in the app built with the
+ * `driver` role.
+ */
+export type SecondAppPeople = SecondAppRole | "pro";
+export const secondAppPeopleOf = (app: Partial<Pick<App, "appType">>): SecondAppPeople => (app.appType === "home_services" ? "pro" : secondAppRoleOf(app));
+/** The dashboard's words for them. */
+export const SECOND_APP_WORDS = {
+  courier: { customers: "builds.customersApp", own: "builds.couriersApp", both: "builds.twoAppsCourier", listing: "builds.secondListingCourier", off: "builds.courierOff", before: "delivery.courierAppBefore", reviewTitle: "publishing.reviewCourierTitle", reviewText: "publishing.reviewCourierText", start: "builds.courierStart", settings: "/dashboard/delivery" },
+  driver: { customers: "builds.ridersApp", own: "builds.driversApp", both: "builds.twoAppsDriver", listing: "builds.secondListingDriver", off: "builds.driverOff", before: "rides.driverAppBefore", reviewTitle: "publishing.reviewDriverTitle", reviewText: "publishing.reviewDriverText", start: "builds.driverStart", settings: "/dashboard/ride-settings" },
+  pro: { customers: "builds.customersApp", own: "builds.prosApp", both: "builds.twoAppsPro", listing: "builds.secondListingPro", off: "builds.proOff", before: "builds.proBefore", reviewTitle: "publishing.reviewProTitle", reviewText: "publishing.reviewProText", start: "builds.proStart", settings: "/dashboard/home-services/settings" },
+} as const satisfies Record<SecondAppPeople, Record<string, string>>;
 
 /** The courier app's Android package and iOS bundle ID: the app's own with `.courier` (105.2 `.driver`). */
 export const courierPackageOf = (androidPackage: string, role: SecondAppRole = "courier") => `${androidPackage}.${role}`;
@@ -53,7 +67,7 @@ type SecondApp = Pick<App, "appName"> & Partial<Pick<App, "appType">>;
 export function courierAppNameOf(app: SecondApp, settings: Pick<DeliverySettings, "courierAppName">): string {
   const own = settings.courierAppName?.trim();
   if (own) return own.slice(0, NAME_MAX);
-  const suffix = secondAppRoleOf(app) === "driver" ? " Driver" : " Courier";
+  const suffix = { courier: " Courier", driver: " Driver", pro: " Pro" }[secondAppPeopleOf(app)];
   return `${(app.appName ?? "").trim().slice(0, NAME_MAX - suffix.length)}${suffix}`.trim();
 }
 
@@ -110,6 +124,21 @@ export function courierBuildConfig(
 export function courierListing(listing: StoreListing, app: SecondApp, settings: Pick<DeliverySettings, "courierAppName">): StoreListing {
   const name = courierAppNameOf(app, settings);
   const company = (app.appName ?? "").trim() || name;
+  if (secondAppPeopleOf(app) === "pro") {
+    return {
+      storeTitle: name,
+      shortDescription: `For ${company}'s professionals: requests nearby, jobs, earnings.`.slice(0, 80),
+      fullDescription: [
+        `${name} is the app for the professionals who work with ${company}.`,
+        "Professionals sign in with their mobile number, or apply with their papers, which the company checks. They choose where they work from and how far they go, get the requests near them, send their price, and move each job on: on the way, at the door, working, done. They see what they earned and what customers said. Their position is shared only while they are on the way to a customer and the app is open.",
+        `Only ${company}'s professionals can use it. Customers ask for a service in the ${company} app.`,
+      ].join("\n\n"),
+      supportEmail: listing.supportEmail,
+      privacyUrl: listing.privacyUrl,
+      phoneScreenshots: [],
+      iphoneScreenshots: [],
+    };
+  }
   if (secondAppRoleOf(app) === "driver") {
     return {
       storeTitle: name,

@@ -57,6 +57,8 @@ export function hsReportOf(orders: readonly HsOrder[], from: Date, to: Date, now
   const sum = { requests: 0, done: 0, cancelled: 0, expired: 0, warranty: 0, salesCents: 0, shareCents: 0, starsSum: 0, starsCount: 0 };
   const inTime = (at: Date | null) => at !== null && at >= from && at < to;
   for (const o of orders) {
+    // 331.6 The stores' reviewers' own.
+    if (o.sample) continue;
     const lines = [of(services, o.serviceId), ...(o.proId === null ? [] : [of(pros, o.proId)])];
     if (inTime(o.createdAt)) {
       sum.requests += 1;
