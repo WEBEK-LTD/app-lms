@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,8 +40,9 @@ class _HsHomeScreenState extends ConsumerState<HsHomeScreen> {
     super.initState();
     // What is under way moves on its own.
     _look = Timer.periodic(const Duration(seconds: 15), (_) {
-      if (ref.read(hsLiveProvider).value != null)
+      if (ref.read(hsLiveProvider).value != null) {
         ref.invalidate(hsLiveProvider);
+      }
     });
   }
 
@@ -154,7 +156,7 @@ class _Front extends ConsumerWidget {
                                     fontSize: 18,
                                     height: 1.3,
                                     fontWeight: FontWeight.w700,
-                                    color: p.text,
+                                    color: context.hsInk,
                                   ),
                                 ),
                               ],
@@ -253,7 +255,7 @@ class _Quiet extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
     decoration: BoxDecoration(
-      color: context.palette.surfaceMuted,
+      color: context.hsGrey,
       borderRadius: BorderRadius.circular(26),
     ),
     child: Text(
@@ -262,7 +264,7 @@ class _Quiet extends StatelessWidget {
         fontSize: 16,
         height: 1.4,
         fontWeight: FontWeight.w600,
-        color: context.palette.text,
+        color: context.hsInk,
       ),
     ),
   );
@@ -304,6 +306,11 @@ class _HeroState extends ConsumerState<_Hero> {
             children: [
               PageView.builder(
                 controller: _pages,
+                // A mouse turns them too.
+                scrollBehavior: const MaterialScrollBehavior().copyWith(
+                  dragDevices: PointerDeviceKind.values.toSet(),
+                  scrollbars: false,
+                ),
                 itemCount: widget.services.length,
                 itemBuilder: (context, i) {
                   final s = widget.services[i];
@@ -521,7 +528,7 @@ class _Services extends ConsumerWidget {
                         fontSize: 15,
                         height: 1.3,
                         fontWeight: FontWeight.w600,
-                        color: context.palette.text,
+                        color: context.hsInk,
                       ),
                     ),
                   ],
@@ -548,7 +555,7 @@ class _MiniMap extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final shown = front.nearest.take(7).toList();
+    final shown = front.nearest.take(4).toList();
     final first = shown.first;
     final home = place?.at;
     final road = home == null
@@ -564,10 +571,7 @@ class _MiniMap extends ConsumerWidget {
           child: HsMap(
             still: true,
             padding: const EdgeInsets.all(38),
-            focus: [
-              ?home,
-              for (final pro in shown.take(home == null ? 7 : 4)) pro.position,
-            ],
+            focus: [?home, for (final pro in shown) pro.position],
             pins: [
               for (final pro in shown)
                 (

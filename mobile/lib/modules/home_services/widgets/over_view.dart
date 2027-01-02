@@ -137,7 +137,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: p.surfaceMuted,
+        color: context.hsGrey,
         borderRadius: BorderRadius.circular(hsCard),
       ),
       child: Column(
@@ -166,7 +166,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
                   fontSize: 16.5,
                   height: 1.45,
                   fontWeight: FontWeight.w600,
-                  color: onTap == null ? p.text : p.primary,
+                  color: onTap == null ? context.hsInk : p.primary,
                 ),
               ),
             ),
@@ -239,7 +239,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: n <= _stars ? p.primary : p.surfaceMuted,
+                                color: n <= _stars ? p.primary : context.hsGrey,
                               ),
                               child: Text(
                                 '$n',
@@ -247,7 +247,9 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
                                 style: TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w700,
-                                  color: n <= _stars ? p.onPrimary : p.text,
+                                  color: n <= _stars
+                                      ? p.onPrimary
+                                      : context.hsInk,
                                 ),
                               ),
                             ),
@@ -333,7 +335,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
                         fontSize: 17,
                         height: 1.35,
                         fontWeight: FontWeight.w700,
-                        color: p.text,
+                        color: context.hsInk,
                       ),
                     ),
                   ),
@@ -343,7 +345,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
                 const SizedBox(height: 14),
                 HsButton(
                   label: l10n.hsRepairAgain,
-                  color: p.text,
+                  color: context.hsInk,
                   ink: p.background,
                   onTap: _repair,
                 ),

@@ -116,7 +116,7 @@ class _OrderCard extends ConsumerWidget {
     final p = context.palette;
     final l10n = context.l10n;
     final live = order.status.live;
-    final ink = live ? Colors.white : p.text;
+    final ink = live ? Colors.white : context.hsInk;
     final quiet = live ? const Color(0xFFAEAEB2) : p.textSecondary;
     final pro = order.pro;
     return Padding(
@@ -129,7 +129,7 @@ class _OrderCard extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: live ? Colors.black : p.surfaceMuted,
+            color: live ? Colors.black : context.hsGrey,
             borderRadius: BorderRadius.circular(hsCard),
             border: live && p.isDark
                 ? Border.all(color: const Color(0xFF2C2C2E))
@@ -172,7 +172,7 @@ class _OrderCard extends ConsumerWidget {
                         fontSize: 15,
                         height: 1.4,
                         fontWeight: FontWeight.w600,
-                        color: live ? Colors.white : p.text,
+                        color: live ? Colors.white : context.hsInk,
                       ),
                     ),
                     Text(

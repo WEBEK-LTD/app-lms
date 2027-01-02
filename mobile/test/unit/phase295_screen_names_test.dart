@@ -15,6 +15,7 @@ import 'package:yallapp/modules/food/food_routes.dart';
 import 'package:yallapp/modules/lms/lms_routes.dart';
 import 'package:yallapp/modules/news/news_routes.dart';
 import 'package:yallapp/modules/real_estate/real_estate_routes.dart';
+import 'package:yallapp/modules/home_services/home_services_routes.dart';
 import 'package:yallapp/modules/realty/realty_routes.dart';
 import 'package:yallapp/modules/rides/rides_routes.dart';
 import 'package:yallapp/modules/school/school_routes.dart';
@@ -35,6 +36,7 @@ void main() {
       bookingsModule,
       realEstateModule,
       realtyModule,
+      hsModule,
       newsModule,
       eventsModule,
       donationsModule,

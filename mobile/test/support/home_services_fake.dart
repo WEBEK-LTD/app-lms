@@ -341,7 +341,7 @@ class HsFake {
   }
 
   /// How long the way takes in the app to try, in seconds.
-  static const wayTakes = 75;
+  static const wayTakes = 45;
 
   void _tick(Map<String, dynamic> order) {
     if (!auto || !_live(order)) return;

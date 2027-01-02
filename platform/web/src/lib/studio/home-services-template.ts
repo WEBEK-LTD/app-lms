@@ -40,6 +40,8 @@ export const OSTA_PROJECT: TemplateProject = {
     theme_mode: "system",
     secondary_color: OSTA_INK.accent,
     font: "DM Sans",
+    font_family: "Inter",
+    arabic_font: "Vazirmatn",
     corners: "round",
     cards: "flat",
     dark_background: OSTA_INK.darkPage,
@@ -75,7 +77,7 @@ export const OSTA_PROJECT: TemplateProject = {
         main_color: OSTA_INK.ink,
         second_color: OSTA_INK.accent,
       },
-      system: { look: "glass" },
+      system: { look: "large" },
     };
   },
 };

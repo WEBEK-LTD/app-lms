@@ -54,7 +54,7 @@
    "second_color": "#0071E3"
   },
   "system": {
-   "look": "glass"
+   "look": "large"
   }
  },
  "layout": {
@@ -66,11 +66,25 @@
    "corners": "round",
    "cards": "flat",
    "secondary_color": "#0071E3",
+   "font_family": "Inter",
+   "arabic_font": "Vazirmatn",
    "dark_background": "#000000",
    "dark_surface": "#1C1C1E",
    "light_background": "#FFFFFF",
    "light_surface": "#F2F2F7",
-   "light_link": "#0071E3"
+   "light_link": "#0071E3",
+   "font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+     "weight": null
+    }
+   ],
+   "arabic_font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf",
+     "weight": null
+    }
+   ]
   },
   "languages": {
    "default": "ar",

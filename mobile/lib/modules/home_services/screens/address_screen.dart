@@ -466,7 +466,7 @@ class _HsPlaceSearchState extends ConsumerState<HsPlaceSearch> {
                                   style: TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w600,
-                                    color: p.text,
+                                    color: context.hsInk,
                                   ),
                                 ),
                                 if (place.address case final address?)

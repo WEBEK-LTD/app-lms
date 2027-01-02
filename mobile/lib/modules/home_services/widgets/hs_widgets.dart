@@ -18,6 +18,16 @@ const hsSheet = 38.0;
 const hsSpring = Cubic(.22, 1.18, .36, 1);
 const hsEase = Cubic(.2, .85, .2, 1);
 
+/// The black and the grey of these screens: pure, as the company's own
+/// colours stand on them.
+extension HsColours on BuildContext {
+  Color get hsInk => palette.isDark ? Colors.white : Colors.black;
+  Color get hsGrey {
+    final p = palette;
+    return p.isDark || p.surface == p.background ? p.surfaceMuted : p.surface;
+  }
+}
+
 Duration hsTime(BuildContext context, int ms) =>
     MediaQuery.disableAnimationsOf(context)
     ? Duration.zero
@@ -33,11 +43,16 @@ String hsDistance(AppLocalizations l10n, double km) {
   );
 }
 
+/// "8 minutes", "1 h 20 min".
+String hsTakes(AppLocalizations l10n, int minutes) => minutes < 60
+    ? '$minutes ${l10n.hsMinutes(minutes)}'
+    : formatMinutes(minutes);
+
 TextStyle hsBig(BuildContext context, double size, [Color? color]) => TextStyle(
   fontSize: size,
   height: 1.25,
   fontWeight: FontWeight.w800,
-  color: color ?? context.palette.text,
+  color: color ?? context.hsInk,
 );
 
 /// A professional's face, else the first letter of their name.
@@ -61,9 +76,8 @@ class HsFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final letter = ColoredBox(
-      color: p.surfaceMuted,
+      color: context.hsGrey,
       child: Center(
         child: Text(
           nameInitial(name),
@@ -71,14 +85,20 @@ class HsFace extends StatelessWidget {
           style: TextStyle(
             fontSize: size * 0.4,
             fontWeight: FontWeight.w700,
-            color: p.text,
+            color: context.hsInk,
           ),
         ),
       ),
     );
     return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
+      child: Container(
+        width: size,
+        height: size,
+        // A white photo still has its edge on a white page.
+        foregroundDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: const Color(0x12000000)),
+        ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radius),
           child: photo == null
@@ -105,7 +125,7 @@ class HsStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = color ?? context.palette.text;
+    final ink = color ?? context.hsInk;
     final quiet = ink.withValues(alpha: 0.6);
     final rated = rating;
     if (rated == null) {
@@ -229,7 +249,7 @@ class HsButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: onTap == null && !busy ? p.surfaceMuted : color ?? p.primary,
+          color: onTap == null && !busy ? context.hsGrey : color ?? p.primary,
           borderRadius: BorderRadius.circular(29),
         ),
         child: busy
@@ -284,7 +304,6 @@ class HsRound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     return Tooltip(
       message: label,
       excludeFromSemantics: true,
@@ -296,10 +315,10 @@ class HsRound extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: color ?? p.surfaceMuted,
+            color: color ?? context.hsGrey,
             shape: BoxShape.circle,
           ),
-          child: AppIcon(icon, size: 24, color: ink ?? p.text),
+          child: AppIcon(icon, size: 24, color: ink ?? context.hsInk),
         ),
       ),
     );
@@ -311,6 +330,7 @@ Future<T?> showHsSheet<T>(BuildContext context, WidgetBuilder build) =>
     showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
+      showDragHandle: false,
       useSafeArea: true,
       useRootNavigator: true,
       backgroundColor: Colors.transparent,
@@ -416,7 +436,7 @@ class HsField extends StatelessWidget {
       onChanged: onChanged,
       onSubmitted: onSubmitted,
       textCapitalization: TextCapitalization.sentences,
-      style: TextStyle(fontSize: 17, color: p.text),
+      style: TextStyle(fontSize: 17, color: context.hsInk),
       decoration: InputDecoration(
         hintText: hint,
         labelText: label,
@@ -430,7 +450,7 @@ class HsField extends StatelessWidget {
               ),
         prefixIconConstraints: const BoxConstraints(),
         filled: true,
-        fillColor: p.surfaceMuted,
+        fillColor: context.hsGrey,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 17,
@@ -483,7 +503,7 @@ class HsProRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: p.text,
+                    color: context.hsInk,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -512,7 +532,7 @@ class HsProRow extends StatelessWidget {
               children: [
                 Text(hsDistance(l10n, km), style: hsBig(context, 19)),
                 if (pro.minutes case final minutes?)
-                  Text(l10n.durationMinutes(minutes), style: quiet),
+                  Text(hsTakes(l10n, minutes), style: quiet),
               ],
             ),
           ],

@@ -161,6 +161,7 @@ final hsOrderProvider = FutureProvider.autoDispose.family<HsOrder, int>((
 Duration hsLookEvery(HsStatus? status) => switch (status) {
   HsStatus.open || null => const Duration(seconds: 4),
   HsStatus.onTheWay => const Duration(seconds: 5),
+  HsStatus.chosen => const Duration(seconds: 8),
   _ => const Duration(seconds: 15),
 };
 

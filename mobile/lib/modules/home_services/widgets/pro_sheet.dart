@@ -102,7 +102,7 @@ class _ProSheet extends ConsumerWidget {
                                   HsIcons.star,
                                   size: 22,
                                   filled: true,
-                                  color: p.text,
+                                  color: context.hsInk,
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
@@ -122,7 +122,7 @@ class _ProSheet extends ConsumerWidget {
                         Text(hsDistance(l10n, km), style: hsBig(context, 21)),
                         shown.minutes == null
                             ? l10n.hsAway
-                            : l10n.durationMinutes(shown.minutes!),
+                            : hsTakes(l10n, shown.minutes!),
                       )
                     else if (full != null && full.warrantyDays > 0)
                       fact(
@@ -153,7 +153,7 @@ class _ProSheet extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.5,
-                        color: p.text,
+                        color: context.hsInk,
                       ),
                     ),
                   ),
@@ -164,7 +164,7 @@ class _ProSheet extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: p.surfaceMuted,
+                      color: context.hsGrey,
                       borderRadius: BorderRadius.circular(26),
                     ),
                     child: Column(
@@ -176,7 +176,7 @@ class _ProSheet extends ConsumerWidget {
                             fontSize: 16,
                             height: 1.5,
                             fontWeight: FontWeight.w500,
-                            color: p.text,
+                            color: context.hsInk,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -195,13 +195,13 @@ class _ProSheet extends ConsumerWidget {
                               HsIcons.star,
                               size: 16,
                               filled: true,
-                              color: p.text,
+                              color: context.hsInk,
                             ),
                             Text(
                               ' ${review.stars}',
                               style: quiet.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: p.text,
+                                color: context.hsInk,
                               ),
                             ),
                           ],

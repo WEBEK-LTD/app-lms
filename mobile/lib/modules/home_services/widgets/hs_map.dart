@@ -227,7 +227,7 @@ class _HsMapState extends ConsumerState<HsMap>
             : _at(centre),
         initialZoom: centre == null ? 11 : 15,
         initialCameraFit: widget.focus.toSet().length > 1 ? _camera : null,
-        backgroundColor: p.surfaceMuted,
+        backgroundColor: context.hsGrey,
         onMapReady: () => _ready = true,
         onPositionChanged: !moves
             ? null
@@ -263,7 +263,8 @@ class _HsMapState extends ConsumerState<HsMap>
       ),
       children: [
         if (_tiles case final tiles?)
-          tintedTiles(p, tiles)
+          // The streets in their own colours by day, turned over by night.
+          p.isDark ? tintedTiles(p, tiles) : tiles
         else
           const SizedBox.shrink(key: ValueKey('hs-plain')),
         if (widget.radiusKm case final km? when _centre != null)
@@ -309,7 +310,7 @@ class _HsMapState extends ConsumerState<HsMap>
                   child: AnimatedOpacity(
                     duration: hsTime(context, 250),
                     opacity: spot.lit ? 1 : 0.3,
-                    child: _dot(p.text, 30),
+                    child: _dot(context.hsInk, 30),
                   ),
                 ),
               ),

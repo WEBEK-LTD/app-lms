@@ -139,7 +139,7 @@ class HsChoice extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           alignment: AlignmentDirectional.centerStart,
           decoration: BoxDecoration(
-            color: on ? p.primary : p.surfaceMuted,
+            color: on ? p.primary : context.hsGrey,
             borderRadius: BorderRadius.circular(30),
           ),
           child: Text(
@@ -148,7 +148,7 @@ class HsChoice extends StatelessWidget {
               fontSize: 18,
               height: 1.35,
               fontWeight: FontWeight.w600,
-              color: on ? p.onPrimary : p.text,
+              color: on ? p.onPrimary : context.hsInk,
             ),
           ),
         ),
@@ -368,7 +368,7 @@ class _HsWhenSheetState extends State<HsWhenSheet> {
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
-                      color: on ? p.text : p.surfaceMuted,
+                      color: on ? context.hsInk : context.hsGrey,
                       borderRadius: BorderRadius.circular(26),
                     ),
                     child: Text(
@@ -376,7 +376,7 @@ class _HsWhenSheetState extends State<HsWhenSheet> {
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w600,
-                        color: on ? p.background : p.text,
+                        color: on ? p.background : context.hsInk,
                       ),
                     ),
                   ),

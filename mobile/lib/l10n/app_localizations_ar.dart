@@ -15750,8 +15750,9 @@ class AppLocalizationsAr extends AppLocalizations {
       locale: localeName,
       other: 'عرضًا',
       few: 'عروض',
-      two: 'عرضان',
+      two: 'عروض',
       one: 'عرض',
+      zero: 'عروض',
     );
     return '$_temp0';
   }
@@ -15807,7 +15808,7 @@ class AppLocalizationsAr extends AppLocalizations {
       locale: localeName,
       other: 'دقيقة',
       few: 'دقائق',
-      two: 'دقيقتان',
+      two: 'دقيقة',
       one: 'دقيقة',
     );
     return '$_temp0';

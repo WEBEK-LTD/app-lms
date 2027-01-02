@@ -71,10 +71,9 @@ class _HsTrackViewState extends ConsumerState<HsTrackView> {
   /// What is left of [line] from where they are.
   static List<HsPoint> _left(List<HsPoint> line, HsPoint now) {
     if (line.length < 2) return line;
-    var best = 0;
-    for (var i = 1; i < line.length; i++) {
-      if (hsKm(line[i], now) < hsKm(line[best], now)) best = i;
-    }
+    final near = line.map((p) => hsKm(p, now)).reduce(math.min);
+    // Streets that pass the same corner twice: they are on the later one.
+    final best = line.lastIndexWhere((p) => hsKm(p, now) < near + 0.02);
     return [now, ...line.skip(math.min(best + 1, line.length - 1))];
   }
 
@@ -105,7 +104,9 @@ class _HsTrackViewState extends ConsumerState<HsTrackView> {
     final home = order.place.at, now = _now;
     final coming =
         order.status == HsStatus.chosen || order.status == HsStatus.onTheWay;
-    final road = coming
+    // At the corner already: no streets to draw.
+    final there = hsKm(now, home) < 0.06;
+    final road = coming && !there
         ? ref.watch(hsRoadProvider((_from(), home))).value
         : null;
     final line = !coming

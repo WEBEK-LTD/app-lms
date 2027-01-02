@@ -15,6 +15,7 @@ import 'package:yallapp/core/routing/inner_screens.dart';
 import 'package:yallapp/modules/delivery/delivery_routes.dart';
 import 'package:yallapp/modules/food/food_routes.dart';
 import 'package:yallapp/modules/lms/lms_routes.dart';
+import 'package:yallapp/modules/home_services/home_services_routes.dart';
 import 'package:yallapp/modules/realty/realty_routes.dart';
 import 'package:yallapp/modules/rides/rides_routes.dart';
 import 'package:yallapp/modules/school/school_routes.dart';
@@ -114,6 +115,7 @@ void main() {
         travelModule,
         showroomModule,
         realtyModule,
+        hsModule,
       ]) {
         walk(tabbedRoutes(module: module, tabs: module.defaultTabs(null)), '/');
       }

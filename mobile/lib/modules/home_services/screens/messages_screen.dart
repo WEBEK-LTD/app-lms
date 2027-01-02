@@ -235,7 +235,7 @@ class _Bubble extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: mine ? p.primary : p.surfaceMuted,
+          color: mine ? p.primary : context.hsGrey,
           borderRadius: BorderRadius.circular(26),
         ),
         child: Column(
@@ -246,14 +246,16 @@ class _Bubble extends StatelessWidget {
               style: TextStyle(
                 fontSize: 17,
                 height: 1.4,
-                color: mine ? p.onPrimary : p.text,
+                color: mine ? p.onPrimary : context.hsInk,
               ),
             ),
             Text(
               clockTime(message.at),
               style: TextStyle(
                 fontSize: 12.5,
-                color: (mine ? p.onPrimary : p.text).withValues(alpha: 0.7),
+                color: (mine ? p.onPrimary : context.hsInk).withValues(
+                  alpha: 0.7,
+                ),
               ),
             ),
           ],

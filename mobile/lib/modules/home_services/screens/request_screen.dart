@@ -207,7 +207,7 @@ class _HsRequestScreenState extends ConsumerState<HsRequestScreen>
             const SizedBox(height: 14),
             HsButton(
               label: l10n.hsCancelRequest,
-              color: context.palette.text,
+              color: context.hsInk,
               ink: context.palette.background,
               onTap: () => Navigator.of(context).pop(true),
             ),

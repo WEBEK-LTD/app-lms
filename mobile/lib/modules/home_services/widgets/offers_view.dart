@@ -465,7 +465,7 @@ class _More extends ConsumerWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              fact(l10n.hsArrival, formatMinutes(offer.minutes)),
+              fact(l10n.hsArrival, hsTakes(l10n, offer.minutes)),
               fact(
                 l10n.hsWarranty,
                 offer.warrantyDays == 0 ? '—' : l10n.hsDays(offer.warrantyDays),
