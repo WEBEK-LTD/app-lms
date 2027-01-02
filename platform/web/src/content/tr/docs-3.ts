@@ -1,7 +1,7 @@
-import { MAIL_PRESET_STEPS } from "../docs";
+import { TR_MAIL_PRESET_STEPS } from "./mail-steps";
 import type { DocTranslation } from "../translation-types";
 
-/** 55 The documentation in Turkish, part 3: your app. The email services' steps stay as the dashboard shows them. */
+/** 55 The documentation in Turkish, part 3: your app. The email services' steps are in the dashboard's words (mail-steps.ts). */
 export const TR_DOCS_3: Record<string, DocTranslation> = {
   "setup-steps": {
     title: "Kurulum adımları",
@@ -319,7 +319,7 @@ Numaranız bir kodu gönderemezse (WABEK yanıt vermezse ya da numaranın bağla
 
 Uygulamanızı kullananlara giden e-postalar, örneğin e-postayla giriş kodları, uygulamanızın adıyla Yallapp'in adresinden gönderilir. Bunları hello@your-site.com gibi kendi adresinizden göndermek için **Uygulamaya giriş**'i açın, **Uygulamanızın e-postası**'na gidin, **Kendi e-posta sunucum**'u seçin ve e-posta hizmetinizi seçin. Sunucu ayarları sizin için doldurulur; hizmetiniz için gösterilen adımları izleyin (panelde göründüğü gibi):
 
-${MAIL_PRESET_STEPS}
+${TR_MAIL_PRESET_STEPS}
 
 Ardından kullanıcı adını ve şifreyi, insanların gördüğü **Gönderen adı**'nı (genellikle uygulamanızın adı) ve **Gönderen adresi**'ni yazıp kaydedin. Şifre şifreli saklanır ve bir daha gösterilmez; daha sonra korumak için boş bırakın. Gönderen adresi olarak posta kutusunun kendi adresini kullanın: birçok hizmet başka adresleri reddeder ve sayfa kullanıcı adından farklı olduğunda sizi uyarır. **Yanıt adresi** isteğe bağlıdır.
 

@@ -678,6 +678,11 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
   expect(xml).toContain("<loc>http://localhost:");
   for (const path of ["/pricing", "/solutions/clinic", "/docs/shopify", "/privacy"]) expect(xml).toContain(`${path}</loc>`);
   expect(xml).not.toMatch(/\/(dashboard|admin|api|pay|give|receipts|shop)\b/);
+  for (const lang of ["ar", "tr"]) {
+    const own = await request.get(`/${lang}/sitemap.xml`, { maxRedirects: 0 });
+    expect(own.status()).toBe(308);
+    expect(own.headers().location).toMatch(/^(http:\/\/localhost:\d+)?\/sitemap\.xml$/);
+  }
 
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);
@@ -935,7 +940,9 @@ test("322 the blog, from the footer to an article and back from a guide, in Arab
   const links = await page.getByRole("main").locator('a[href^="/ar"]').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname))]);
   expect(links.length).toBeGreaterThan(5);
   for (const link of links) expect((await page.request.get(link)).status(), link).toBe(200);
-  // The guide it names leads back to it.
-  await page.goto("/ar/docs/wordpress-plugin");
+  // The guide it names leads back to it, by its Arabic name.
+  const guide = BLOG_POSTS[0]!.related.find((path) => path.startsWith("/docs/"))!;
+  await expect(page.getByRole("main").locator(`a[href="/ar${guide}"]`).last()).toHaveText(/[\u0600-\u06FF]/);
+  await page.goto(`/ar${guide}`);
   await expect(page.getByRole("main").locator(`a[href="/ar/blog/${BLOG_POSTS[0]!.slug}"]`).first()).toBeVisible();
 });

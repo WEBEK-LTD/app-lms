@@ -5,7 +5,7 @@ export const turnWordpressWebsiteIntoAnApp: BlogPost = {
   slug: "turn-wordpress-website-into-an-app",
   published: "2026-12-31",
   screen: "store-home",
-  related: ["/yallapp-studio", "/docs/wordpress-plugin", "/integrations", "/solutions/store", "/solutions/academy", "/blog/tutor-lms-mobile-app"],
+  related: ["/yallapp-studio", "/docs/wordpress-plugin", "/integrations", "/blog/store-app-platform", "/solutions/academy", "/blog/tutor-lms-mobile-app"],
   text: {
     en: {
       title: "How to turn your WordPress website into a mobile app",

@@ -109,7 +109,7 @@ export function relatedLabel(lang: Lang, path: string): string | null {
   if (first === "docs" && second) {
     const doc = DOCS.find((d) => d.slug === second);
     if (!doc) return null;
-    return (lang === "en" ? null : LOCALIZED[lang].docs[doc.key]?.title) ?? doc.title;
+    return (lang === "en" ? null : LOCALIZED[lang].docs[doc.slug]?.title) ?? doc.title;
   }
   if (first === "yallapp-studio" && second) return isStoryId(second) ? storyCopyFor(lang).stories[second].navName : null;
   if (first === "blog" && second) return blogPost(second)?.text[lang].title ?? null;
