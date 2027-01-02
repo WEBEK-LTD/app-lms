@@ -52,7 +52,7 @@ With Yallapp it's always yours. A connected store uses its own checkout, with th
 
 The app should be published from your own Google Play and Apple accounts. Then its name, its reviews and its place on customers' phones belong to you. If it's published from the platform's account, ask in writing what happens to it on the day you stop.
 
-With Yallapp, the [developer accounts](/docs/developer-accounts) are yours, and you pay their fees to Google and Apple. Your WooCommerce or Shopify store also stays where it is, because the app only reads it. The honest other half: the app runs on your plan. If the plan isn't renewed, people who open the app see that it's paused, and it comes back when you renew.
+With Yallapp, the [developer accounts](/docs/developer-accounts) are yours, and you pay their fees to Google and Apple. Your WooCommerce or Shopify store also stays where it is: the app reads your products there and the orders arrive there. The honest other half: the app runs on your plan. If the plan isn't renewed, people who open the app see that it's paused, and it comes back when you renew.
 
 ## What does the platform do after launch?
 
@@ -140,7 +140,7 @@ An account's first Yallapp plan, paid by card, starts with 7 days free. In those
 
 يجب أن يُنشر التطبيق من حسابك أنت على Google Play وApple، فيبقى اسمه وتقييماته ومكانه على هواتف عملائك ملكًا لك. وإن كان سيُنشر من حساب المنصة، فاسأل كتابةً عمّا يحدث له يوم تتوقف عن الاشتراك.
 
-مع Yallapp تكون [حسابات المطوّرين](/docs/developer-accounts) ملكك، وتدفع رسومها إلى Google وApple. ويبقى متجرك على WooCommerce أو Shopify في مكانه، لأن التطبيق يقرأ منه فقط. والنصف الآخر من الإجابة بصراحة: يعمل التطبيق ما دامت باقتك سارية. فإن لم تُجدَّد الباقة، رأى من يفتح التطبيق أنه متوقف مؤقتًا، ويعود إلى العمل حين تجددها.
+مع Yallapp تكون [حسابات المطوّرين](/docs/developer-accounts) ملكك، وتدفع رسومها إلى Google وApple. ويبقى متجرك على WooCommerce أو Shopify في مكانه: يقرأ التطبيق المنتجات منه، وتصل الطلبات إليه. والنصف الآخر من الإجابة بصراحة: يعمل التطبيق ما دامت باقتك سارية. فإن لم تُجدَّد الباقة، رأى من يفتح التطبيق أنه متوقف مؤقتًا، ويعود إلى العمل حين تجددها.
 
 ## ماذا تفعل المنصة بعد النشر؟
 
@@ -228,7 +228,7 @@ Yallapp'te para her zaman sizin hesabınıza gelir. Bağlı mağazada, bugünkü
 
 Uygulama, sizin Google Play ve Apple hesaplarınızdan yayınlanmalıdır. Böylece adı, yorumları ve müşterilerinizin telefonundaki yeri sizin olur. Platformun hesabından yayınlanacaksa, bıraktığınız gün uygulamaya ne olacağını yazılı olarak sorun.
 
-Yallapp'te [geliştirici hesapları](/docs/developer-accounts) sizindir; ücretlerini Google'a ve Apple'a siz ödersiniz. Uygulama mağazanızı yalnızca okuduğu için WooCommerce ya da Ticimax mağazanız da yerinde kalır. Cevabın öteki yarısını da açıkça söyleyelim: uygulama, paketiniz sürdükçe çalışır. Paket yenilenmezse uygulamayı açanlar duraklatıldığını görür; yenilediğinizde geri gelir.
+Yallapp'te [geliştirici hesapları](/docs/developer-accounts) sizindir; ücretlerini Google'a ve Apple'a siz ödersiniz. WooCommerce ya da Ticimax mağazanız da yerinde kalır: uygulama ürünleri oradan okur, siparişler oraya düşer. Cevabın öteki yarısını da açıkça söyleyelim: uygulama, paketiniz sürdükçe çalışır. Paket yenilenmezse uygulamayı açanlar duraklatıldığını görür; yenilediğinizde geri gelir.
 
 ## Platform yayından sonra ne yapar?
 
