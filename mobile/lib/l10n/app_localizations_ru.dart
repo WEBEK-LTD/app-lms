@@ -15900,7 +15900,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Его приостановила компания. Позвоните, чтобы узнать причину.';
 
   @override
-  String get hsOnline => 'Принимаю заявки';
+  String get hsOnline => 'На связи';
 
   @override
   String get hsOffline => 'Выключено';

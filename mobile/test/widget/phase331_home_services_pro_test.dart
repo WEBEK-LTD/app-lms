@@ -182,13 +182,13 @@ void main() {
     await open(tester, HsPaths.work);
     expect(find.byType(HsWorkScreen), findsOneWidget);
     expect(find.byType(HsJobCard), findsOneWidget);
-    expect(find.text('Taking requests'), findsOneWidget);
+    expect(find.text('Available'), findsOneWidget);
     for (final tab in ['My work', 'My jobs', 'Earnings', 'Account']) {
       expect(find.text(tab), findsWidgets, reason: tab);
     }
     // Never whose it is, or the door.
     expect(find.textContaining('Mona'), findsNothing);
-    await tester.tap(find.text('Taking requests'));
+    await tester.tap(find.text('Available'));
     await TestApp.settle(tester, 30);
     expect(sent('PATCH /me/home-services/pro'), [
       {'online': false},

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/digits.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/palette.dart';
@@ -151,10 +152,7 @@ class _HsOfferSheetState extends ConsumerState<HsOfferSheet> {
     final later = widget.job.at != null;
     Widget label(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(6, 18, 6, 8),
-      child: Text(
-        text,
-        style: TextStyle(fontSize: 15, color: p.textSecondary),
-      ),
+      child: Text(text, style: TextStyle(fontSize: 15, color: p.textSecondary)),
     );
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -186,9 +184,11 @@ class _HsOfferSheetState extends ConsumerState<HsOfferSheet> {
                     cursorColor: p.primary,
                     decoration: InputDecoration(
                       hintText: '0',
-                      hintStyle: hsBig(context, 68, context.hsGrey).copyWith(
-                        height: 1.15,
-                      ),
+                      hintStyle: hsBig(
+                        context,
+                        68,
+                        context.hsGrey,
+                      ).copyWith(height: 1.15),
                       filled: false,
                       isCollapsed: true,
                       border: InputBorder.none,
@@ -201,7 +201,10 @@ class _HsOfferSheetState extends ConsumerState<HsOfferSheet> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
-                    NumberFormat.simpleCurrency(name: currency).currencySymbol,
+                    ltrRun(
+                      NumberFormat.simpleCurrency(name: currency)
+                          .currencySymbol,
+                    ),
                     style: hsBig(context, 24, p.textSecondary),
                   ),
                 ),
@@ -221,25 +224,20 @@ class _HsOfferSheetState extends ConsumerState<HsOfferSheet> {
             value: _days,
             onChanged: (d) => setState(() => _days = d),
             choices: [
-              for (final d
-                  in {
-                    0,
-                    7,
-                    14,
-                    30,
-                    90,
-                    ref.read(hsConfigProvider).warrantyDays,
-                    _days,
-                  }.toList()..sort())
+              for (final d in {
+                0,
+                7,
+                14,
+                30,
+                90,
+                ref.read(hsConfigProvider).warrantyDays,
+                _days,
+              }.toList()..sort())
                 (d == 0 ? l10n.hsNone : l10n.hsDays(d), d),
             ],
           ),
           const SizedBox(height: 16),
-          HsField(
-            controller: _note,
-            hint: l10n.hsOfferNote,
-            maxLength: 500,
-          ),
+          HsField(controller: _note, hint: l10n.hsOfferNote, maxLength: 500),
           if (_problem != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 12, 6, 0),

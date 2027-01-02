@@ -15408,7 +15408,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şirket duraklattı. Nedenini öğrenmek için arayın.';
 
   @override
-  String get hsOnline => 'Talep alıyorum';
+  String get hsOnline => 'Müsaitim';
 
   @override
   String get hsOffline => 'Kapalı';

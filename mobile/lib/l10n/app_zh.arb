@@ -4157,7 +4157,7 @@
   "hsRefusedText": "您可以修改资料后重新申请。",
   "hsPaused": "您的账户已暂停",
   "hsPausedText": "公司已暂停您的账户，请致电了解原因。",
-  "hsOnline": "正在接单",
+  "hsOnline": "接单中",
   "hsOffline": "已停止接单",
   "hsNoneNear": "附近暂无请求",
   "hsNoneNearText": "有新请求时会通知您。",

@@ -4157,7 +4157,7 @@
   "hsRefusedText": "내용을 수정해 다시 지원할 수 있습니다.",
   "hsPaused": "계정이 일시 중지되었습니다",
   "hsPausedText": "회사가 중지했습니다. 이유는 전화로 확인하세요.",
-  "hsOnline": "요청 받는 중",
+  "hsOnline": "받는 중",
   "hsOffline": "꺼짐",
   "hsNoneNear": "지금 가까운 요청이 없습니다",
   "hsNoneNearText": "다음 요청이 오면 알려 드립니다.",

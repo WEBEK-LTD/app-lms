@@ -54,36 +54,11 @@ class _HsTrackViewState extends ConsumerState<HsTrackView> {
   final _card = GlobalKey();
   double _cardHeight = 300;
 
-  /// Where the streets were last asked from: again only once they left
-  /// them or went a good part of the way.
-  HsPoint? _asked;
+  final _way = HsWay();
 
   HsPoint get _now {
     final pro = widget.order.pro!;
     return widget.order.live?.at ?? pro.position;
-  }
-
-  HsPoint _from() {
-    final now = _now, asked = _asked;
-    if (asked == null || hsKm(asked, now) > 0.5) return _asked = now;
-    return asked;
-  }
-
-  /// What is left of [line] from where they are.
-  static List<HsPoint> _left(List<HsPoint> line, HsPoint now) {
-    if (line.length < 2) return line;
-    final near = line.map((p) => hsKm(p, now)).reduce(math.min);
-    // Streets that pass the same corner twice: they are on the later one.
-    final best = line.lastIndexWhere((p) => hsKm(p, now) < near + 0.02);
-    return [now, ...line.skip(math.min(best + 1, line.length - 1))];
-  }
-
-  static double _length(List<HsPoint> line) {
-    var km = 0.0;
-    for (var i = 1; i < line.length; i++) {
-      km += hsKm(line[i - 1], line[i]);
-    }
-    return km;
   }
 
   void _measure() {
@@ -108,20 +83,21 @@ class _HsTrackViewState extends ConsumerState<HsTrackView> {
     // At the corner already: no streets to draw.
     final there = hsKm(now, home) < 0.06;
     final road = coming && !there
-        ? ref.watch(hsRoadProvider((_from(), home))).value
+        ? ref.watch(hsRoadProvider((_way.from(now), home))).value
         : null;
     final line = !coming
         ? const <HsPoint>[]
         : road == null
         ? [now, home]
-        : _left(road.points, now);
+        : HsWay.left(road.points, now);
     // By the streets when the map knows them, else at a city's pace.
     final minutes = road == null
         ? (hsKm(now, home) * 1.35 / 25 * 60).ceil() + 1
         : math.max(
             1,
             (road.minutes *
-                    (_length(line) / math.max(0.01, _length(road.points))))
+                    (HsWay.length(line) /
+                        math.max(0.01, HsWay.length(road.points))))
                 .ceil(),
           );
     final name = pro.name.split(' ').first;

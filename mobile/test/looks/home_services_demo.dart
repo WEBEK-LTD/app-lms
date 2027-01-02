@@ -284,7 +284,7 @@ Future<void> main() async {
       'lng': base.lng,
       'address': lang == 'ar' ? 'حي الزهور' : 'Al Zohour',
     };
-    hs.me['radius_km'] = 1;
+    hs.me['radius_km'] = 0.5;
     hs.places[hs.me['id'] as int] = base;
     for (final (i, job) in hs.near.indexed) {
       final at = streets.snap(streets.at(doors[i].$1, doors[i].$2));

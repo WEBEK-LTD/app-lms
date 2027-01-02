@@ -15522,7 +15522,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कंपनी ने इसे रोका है। कारण जानने के लिए कॉल करें।';
 
   @override
-  String get hsOnline => 'अनुरोध ले रहे हैं';
+  String get hsOnline => 'उपलब्ध';
 
   @override
   String get hsOffline => 'बंद';

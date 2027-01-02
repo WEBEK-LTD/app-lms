@@ -15682,7 +15682,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'entreprise l\'a suspendu. Appelez pour savoir pourquoi.';
 
   @override
-  String get hsOnline => 'J\'accepte les demandes';
+  String get hsOnline => 'Disponible';
 
   @override
   String get hsOffline => 'Hors ligne';

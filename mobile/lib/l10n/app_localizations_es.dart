@@ -15630,7 +15630,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hsPausedText => 'La empresa la pausó. Llama para saber por qué.';
 
   @override
-  String get hsOnline => 'Recibo solicitudes';
+  String get hsOnline => 'Disponible';
 
   @override
   String get hsOffline => 'Desconectado';

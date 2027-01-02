@@ -116,6 +116,36 @@ final hsRoadProvider = FutureProvider.autoDispose
       }
     });
 
+/// Someone's way along the streets as they move.
+class HsWay {
+  /// Where the streets were last asked from: again only once they went a
+  /// good part of the way.
+  HsPoint? _asked;
+
+  HsPoint from(HsPoint now) {
+    final asked = _asked;
+    if (asked == null || hsKm(asked, now) > 0.5) return _asked = now;
+    return asked;
+  }
+
+  /// What is left of [line] from where they are.
+  static List<HsPoint> left(List<HsPoint> line, HsPoint now) {
+    if (line.length < 2) return line;
+    final near = line.map((p) => hsKm(p, now)).reduce(math.min);
+    // Streets that pass the same corner twice: they are on the later one.
+    final best = line.lastIndexWhere((p) => hsKm(p, now) < near + 0.02);
+    return [now, ...line.skip(math.min(best + 1, line.length - 1))];
+  }
+
+  static double length(List<HsPoint> line) {
+    var km = 0.0;
+    for (var i = 1; i < line.length; i++) {
+      km += hsKm(line[i - 1], line[i]);
+    }
+    return km;
+  }
+}
+
 /// What is being asked for, until it is sent: signing in on the way doesn't
 /// lose it.
 class HsDraftController extends Notifier<HsDraft?> {

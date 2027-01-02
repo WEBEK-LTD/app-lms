@@ -15039,7 +15039,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hsPausedText => '公司已暂停您的账户，请致电了解原因。';
 
   @override
-  String get hsOnline => '正在接单';
+  String get hsOnline => '接单中';
 
   @override
   String get hsOffline => '已停止接单';

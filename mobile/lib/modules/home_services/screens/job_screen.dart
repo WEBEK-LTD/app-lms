@@ -38,6 +38,7 @@ class _HsJobScreenState extends ConsumerState<HsJobScreen> {
   bool _busy = false;
   final _card = GlobalKey();
   double _cardHeight = 340;
+  final _way = HsWay();
   late final _sharer = ref.read(hsSharerProvider);
 
   @override
@@ -172,10 +173,12 @@ class _HsJobScreenState extends ConsumerState<HsJobScreen> {
             job.status == HsStatus.onTheWay;
         final road = from == null || !coming
             ? null
-            : ref.watch(
-                // Asked again only after a good part of the way.
-                hsRoadProvider((_rounded(from), door)),
-              ).value;
+            : ref
+                  .watch(
+                    // Asked again only after a good part of the way.
+                    hsRoadProvider((_way.from(from), door)),
+                  )
+                  .value;
         return Scaffold(
           body: Stack(
             children: [
@@ -191,7 +194,9 @@ class _HsJobScreenState extends ConsumerState<HsJobScreen> {
                   home: door,
                   road: !coming || from == null
                       ? const []
-                      : road?.points ?? [from, door],
+                      : road == null
+                      ? [from, door]
+                      : HsWay.left(road.points, from),
                   straight: road == null,
                   live: me == null || from == null || !coming
                       ? null
@@ -266,12 +271,6 @@ class _HsJobScreenState extends ConsumerState<HsJobScreen> {
       },
     );
   }
-
-  /// Within about 300 metres, so a short move asks for no new streets.
-  static HsPoint _rounded(HsPoint at) => (
-    lat: (at.lat * 300).roundToDouble() / 300,
-    lng: (at.lng * 300).roundToDouble() / 300,
-  );
 }
 
 /// Whose job it is, where, and what comes next.
@@ -386,11 +385,7 @@ class _Steps extends ConsumerWidget {
           HsPhotos(job.photos, height: 110),
         ],
         const SizedBox(height: 16),
-        HsButton(
-          label: label,
-          busy: busy,
-          onTap: () => onMove(next),
-        ),
+        HsButton(label: label, busy: busy, onTap: () => onMove(next)),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -455,11 +450,7 @@ class _Over extends StatelessWidget {
     final p = context.palette;
     final l10n = context.l10n;
     final done = job.status == HsStatus.done;
-    final quiet = TextStyle(
-      fontSize: 16,
-      height: 1.5,
-      color: p.textSecondary,
-    );
+    final quiet = TextStyle(fontSize: 16, height: 1.5, color: p.textSecondary);
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.fromLTRB(
@@ -511,9 +502,7 @@ class _Over extends StatelessWidget {
                 children: [
                   if (job.price case final price?)
                     Text(
-                      '${isolate(price.formatted)} · ${job.paid
-                          ? l10n.hsPaid
-                          : l10n.hsNotPaid}',
+                      '${isolate(price.formatted)} · ${job.paid ? l10n.hsPaid : l10n.hsNotPaid}',
                       style: hsBig(context, 18),
                     ),
                   const SizedBox(height: 4),

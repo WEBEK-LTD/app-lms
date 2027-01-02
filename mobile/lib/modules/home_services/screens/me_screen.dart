@@ -67,10 +67,7 @@ class _HsMeScreenState extends ConsumerState<HsMeScreen> {
     final me = ref.watch(hsMeProvider).value?.me;
     final api = ref.watch(hsApiProvider);
     if (me == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: const LoadingView(),
-      );
+      return Scaffold(appBar: AppBar(), body: const LoadingView());
     }
     if (_of != me.pro.id) {
       _of = me.pro.id;
@@ -100,9 +97,8 @@ class _HsMeScreenState extends ConsumerState<HsMeScreen> {
               HsRound(
                 icon: AppIcons.back,
                 label: l10n.back,
-                onTap: () => context.canPop()
-                    ? context.pop()
-                    : context.go(HsPaths.work),
+                onTap: () =>
+                    context.canPop() ? context.pop() : context.go(HsPaths.work),
               ),
               const Spacer(),
               if (_busy)

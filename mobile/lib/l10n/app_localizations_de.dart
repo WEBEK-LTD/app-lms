@@ -15679,7 +15679,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Firma hat es pausiert. Rufen Sie an, um den Grund zu erfahren.';
 
   @override
-  String get hsOnline => 'Nehme Anfragen an';
+  String get hsOnline => 'Verfügbar';
 
   @override
   String get hsOffline => 'Aus';

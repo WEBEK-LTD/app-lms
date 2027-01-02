@@ -12,7 +12,6 @@ import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/external_links.dart';
-import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
 import '../../real_estate/widgets/listing_widgets.dart' show SignInPrompt;
@@ -77,10 +76,7 @@ class _NotYet extends ConsumerWidget {
     final (title, text) = switch (me?.status) {
       null when answer.canJoin => (l10n.hsJoinTitle, l10n.hsJoinText),
       null => (l10n.hsJoinClosed, l10n.hsJoinClosedText),
-      HsProStatus.refused => (
-        l10n.hsRefused,
-        me?.reason ?? l10n.hsRefusedText,
-      ),
+      HsProStatus.refused => (l10n.hsRefused, me?.reason ?? l10n.hsRefusedText),
       HsProStatus.paused => (l10n.hsPaused, l10n.hsPausedText),
       _ => (l10n.hsWaiting, l10n.hsWaitingText),
     };
@@ -91,7 +87,7 @@ class _NotYet extends ConsumerWidget {
         child: ListView(
           padding: EdgeInsets.fromLTRB(
             20,
-            MediaQuery.paddingOf(context).top + 40,
+            MediaQuery.paddingOf(context).top + 20,
             20,
             endRoom(context, 24),
           ),
@@ -102,7 +98,19 @@ class _NotYet extends ConsumerWidget {
                 child: HsFace.of(me.pro, size: 112, radius: 40),
               )
             else
-              AppIcon(HsIcons.tools, size: 64, color: p.primary),
+              AppNetworkImage(
+                url: ref
+                    .watch(hsFrontProvider)
+                    .value
+                    ?.services
+                    .map((s) => s.image)
+                    .nonNulls
+                    .firstOrNull,
+                width: double.infinity,
+                height: 220,
+                radius: hsCard,
+                placeholderIcon: HsIcons.tools,
+              ),
             const SizedBox(height: 22),
             Text(title, style: hsBig(context, 34)),
             const SizedBox(height: 10),
@@ -210,14 +218,13 @@ class _WorkState extends ConsumerState<_Work> {
     final me = widget.me;
     final jobs = ref.watch(hsJobsProvider).value;
     final near = jobs?.near ?? const <HsJob>[];
-    final shown = near.where((j) => j.id == _chosen).firstOrNull ??
-        near.firstOrNull;
+    final shown =
+        near.where((j) => j.id == _chosen).firstOrNull ?? near.firstOrNull;
     final at = shown == null ? 0 : near.indexOf(shown);
     final on = me.pro.online;
     final top = MediaQuery.paddingOf(context).top;
-    void choose(int step) => setState(
-      () => _chosen = near[(at + step) % near.length].id,
-    );
+    void choose(int step) =>
+        setState(() => _chosen = near[(at + step) % near.length].id);
     return Scaffold(
       body: Stack(
         children: [
@@ -242,50 +249,53 @@ class _WorkState extends ConsumerState<_Work> {
             right: 16,
             child: Row(
               children: [
-                Flexible(
-                  child: Semantics(
-                    toggled: on,
-                    child: HsPress(
-                      onTap: _turning ? null : () => _turn(!on),
-                      child: AnimatedContainer(
-                        duration: hsTime(context, 250),
-                        constraints: const BoxConstraints(minHeight: 50),
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          color: on ? Colors.black : p.background,
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 11,
-                              height: 11,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: on
-                                    ? const Color(0xFF34C759)
-                                    : p.textSecondary,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Flexible(
-                              child: Text(
-                                on ? l10n.hsOnline : l10n.hsOffline,
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w700,
-                                  color: on ? Colors.white : context.hsInk,
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Semantics(
+                      toggled: on,
+                      child: HsPress(
+                        onTap: _turning ? null : () => _turn(!on),
+                        child: AnimatedContainer(
+                          duration: hsTime(context, 250),
+                          constraints: const BoxConstraints(minHeight: 50),
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                            color: on ? Colors.black : p.background,
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 11,
+                                height: 11,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: on
+                                      ? const Color(0xFF34C759)
+                                      : p.textSecondary,
                                 ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  on ? l10n.hsOnline : l10n.hsOffline,
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700,
+                                    color: on ? Colors.white : context.hsInk,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 10),
                 HsRound(
                   icon: HsIcons.area,
                   label: l10n.hsWorkArea,
@@ -353,10 +363,7 @@ class _WorkState extends ConsumerState<_Work> {
                           ? _Nothing(on: on, loading: jobs == null)
                           : Column(
                               children: [
-                                HsJobCard(
-                                  key: ValueKey(shown.id),
-                                  job: shown,
-                                ),
+                                HsJobCard(key: ValueKey(shown.id), job: shown),
                                 if (near.length > 1) ...[
                                   const SizedBox(height: 12),
                                   Row(
@@ -444,11 +451,7 @@ class HsJobCard extends ConsumerWidget {
     final p = context.palette;
     final l10n = context.l10n;
     final offer = job.offer;
-    final quiet = TextStyle(
-      fontSize: 16,
-      height: 1.45,
-      color: p.textSecondary,
-    );
+    final quiet = TextStyle(fontSize: 16, height: 1.45, color: p.textSecondary);
     Future<void> act(Future<void> Function() what) async {
       try {
         await what();
@@ -509,7 +512,12 @@ class HsJobCard extends ConsumerWidget {
         ),
         if (job.note case final note? when note.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Text(note, maxLines: 4, overflow: TextOverflow.ellipsis, style: quiet),
+          Text(
+            note,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: quiet,
+          ),
         ],
         if (job.photos.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -642,5 +650,6 @@ String hsStepNow(AppLocalizations l10n, HsStatus status) => switch (status) {
 };
 
 /// Calls someone.
-void openHsPhone(WidgetRef ref, String phone) =>
-    ref.read(openExternalProvider)('tel:${phone.replaceAll(RegExp(r'[^0-9+]'), '')}');
+void openHsPhone(WidgetRef ref, String phone) => ref.read(openExternalProvider)(
+  'tel:${phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
+);

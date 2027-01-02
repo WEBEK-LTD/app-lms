@@ -15556,7 +15556,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hsPausedText => 'The company paused it. Call to know why.';
 
   @override
-  String get hsOnline => 'Taking requests';
+  String get hsOnline => 'Available';
 
   @override
   String get hsOffline => 'Off';

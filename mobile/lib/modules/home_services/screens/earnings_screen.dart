@@ -39,11 +39,9 @@ class HsJobsScreen extends ConsumerWidget {
         final loaded = ref.watch(hsJobsProvider);
         final jobs = loaded.value;
         // The soonest first.
-        final next = [...?jobs?.jobs]
-          ..sort(
-            (a, b) =>
-                (a.at ?? a.createdAt).compareTo(b.at ?? b.createdAt),
-          );
+        final next = [
+          ...?jobs?.jobs,
+        ]..sort((a, b) => (a.at ?? a.createdAt).compareTo(b.at ?? b.createdAt));
         return Scaffold(
           body: jobs == null
               ? loaded.hasError
@@ -226,7 +224,10 @@ class HsEarningsScreen extends StatelessWidget {
                             FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                it.balance.formatted.replaceAll('-', ''),
+                                it.balance.formatted.replaceAll(
+                                  RegExp('\u200e?[-−]'),
+                                  '',
+                                ),
                                 style: hsBig(context, 56, Colors.white),
                               ),
                             ),

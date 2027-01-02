@@ -15882,7 +15882,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Його призупинила компанія. Зателефонуйте, щоб дізнатися причину.';
 
   @override
-  String get hsOnline => 'Приймаю заявки';
+  String get hsOnline => 'На зв\'язку';
 
   @override
   String get hsOffline => 'Вимкнено';

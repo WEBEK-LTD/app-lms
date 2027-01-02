@@ -25075,7 +25075,7 @@ abstract class AppLocalizations {
   /// 331 The professional takes requests.
   ///
   /// In en, this message translates to:
-  /// **'Taking requests'**
+  /// **'Available'**
   String get hsOnline;
 
   /// 331 The professional takes no requests.

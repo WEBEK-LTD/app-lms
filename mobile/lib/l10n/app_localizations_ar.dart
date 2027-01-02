@@ -15974,7 +15974,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hsPausedText => 'أوقفته الشركة. اتصل لتعرف السبب.';
 
   @override
-  String get hsOnline => 'أستقبل الطلبات';
+  String get hsOnline => 'متاح الآن';
 
   @override
   String get hsOffline => 'متوقف';

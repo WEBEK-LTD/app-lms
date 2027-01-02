@@ -15542,7 +15542,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get hsPausedText => 'کمپنی نے اسے روکا ہے۔ وجہ جاننے کے لیے کال کریں۔';
 
   @override
-  String get hsOnline => 'درخواستیں لے رہے ہیں';
+  String get hsOnline => 'دستیاب';
 
   @override
   String get hsOffline => 'بند';

@@ -236,9 +236,8 @@ class HsApi {
     ),
   );
 
-  Future<HsEarnings> earnings() async => HsEarnings.fromJson(
-    await _send('GET', '/me/home-services/pro/earnings'),
-  );
+  Future<HsEarnings> earnings() async =>
+      HsEarnings.fromJson(await _send('GET', '/me/home-services/pro/earnings'));
 
   Future<({bool pro, bool open, List<HsMessage> items})> messages(
     int id, {

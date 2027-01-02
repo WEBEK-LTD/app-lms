@@ -17861,7 +17861,7 @@
   "@hsPausedText": {
     "description": "331 Under a paused account."
   },
-  "hsOnline": "Taking requests",
+  "hsOnline": "Available",
   "@hsOnline": {
     "description": "331 The professional takes requests."
   },

@@ -241,6 +241,7 @@ class _HsAreaScreenState extends ConsumerState<HsAreaScreen> {
                       Slider(
                         value: step.toDouble(),
                         max: _far.length - 1,
+                        inactiveColor: context.hsGrey,
                         divisions: _far.length - 1,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,

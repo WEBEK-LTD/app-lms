@@ -42,9 +42,7 @@ class HsManyChips extends StatelessWidget {
           value: chosen.contains(id),
           choices: [(label, true)],
           onChanged: (_) => onChanged(
-            chosen.contains(id)
-                ? chosen.difference({id})
-                : {...chosen, id},
+            chosen.contains(id) ? chosen.difference({id}) : {...chosen, id},
           ),
         ),
     ],
@@ -63,7 +61,8 @@ class HsJoinScreen extends ConsumerStatefulWidget {
 class _HsJoinScreenState extends ConsumerState<HsJoinScreen> {
   late final _before = ref.read(hsMeProvider).value?.me;
   late final _name = TextEditingController(
-    text: _before?.pro.name ?? ref.read(authControllerProvider).user?.name ?? '',
+    text:
+        _before?.pro.name ?? ref.read(authControllerProvider).user?.name ?? '',
   );
   late final _bio = TextEditingController(text: _before?.bio ?? '');
   late Set<int> _services = {...?_before?.pro.services};
@@ -161,9 +160,8 @@ class _HsJoinScreenState extends ConsumerState<HsJoinScreen> {
             child: HsRound(
               icon: AppIcons.back,
               label: l10n.back,
-              onTap: () => context.canPop()
-                  ? context.pop()
-                  : context.go(HsPaths.work),
+              onTap: () =>
+                  context.canPop() ? context.pop() : context.go(HsPaths.work),
             ),
           ),
           const SizedBox(height: 14),

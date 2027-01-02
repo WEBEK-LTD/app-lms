@@ -15083,7 +15083,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hsPausedText => '회사가 중지했습니다. 이유는 전화로 확인하세요.';
 
   @override
-  String get hsOnline => '요청 받는 중';
+  String get hsOnline => '받는 중';
 
   @override
   String get hsOffline => '꺼짐';
