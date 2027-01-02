@@ -4948,6 +4948,15 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "شركة عقارية: مشاريعها ووحداتها والمعاينات والعقود والأقساط.",
     tr: "Gayrimenkul şirketi: projeleri, evleri, ziyaretleri, sözleşmeleri ve ödemeleri.",
   },
+  // 331 The home services app's screens.
+  "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.": {
+    ar: "تطبيق خدمات منزلية كما يراه العميل: الخدمات والأقرب إليه والطلب وأسعاره والعمل وضمانه.",
+    tr: "Müşterinin gördüğü ev hizmetleri uygulaması: hizmetler, en yakındakiler, talep, fiyatları, iş ve garantisi.",
+  },
+  "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.": {
+    ar: "تطبيق خدمات منزلية كما يراه الفني: الانضمام والطلبات القريبة والسعر والأعمال وصفحته وأرباحه.",
+    tr: "Ustanın gördüğü ev hizmetleri uygulaması: katılma, yakındaki talepler, fiyat, işler, sayfası ve kazancı.",
+  },
   // 260 The car showroom's screens.
   "260 The car showroom's tabs and the titles of their screens.": {
     ar: "تبويبات تطبيق معرض السيارات وعناوين شاشاتها.",

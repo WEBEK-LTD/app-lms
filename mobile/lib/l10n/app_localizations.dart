@@ -24490,961 +24490,961 @@ abstract class AppLocalizations {
   /// **'Talk to us'**
   String get realtyOffice;
 
-  /// 331 The tab of a home services app where every service is.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Services'**
   String get hsTabHome;
 
-  /// 331 The tab and page of what the person asked for.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'My requests'**
   String get hsTabOrders;
 
-  /// 331 The professional's own side of the app.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'My work'**
   String get hsTabWork;
 
-  /// 331 Above the customer's address.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Your address'**
   String get hsYourAddress;
 
-  /// 331 No address set yet: opens the map.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Set your address'**
   String get hsSetAddress;
 
-  /// 331 Opens the map to move the address.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Change address'**
   String get hsChangeAddress;
 
-  /// 331 Above the nearest professional's name. {job}: Plumber.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Nearest {job}'**
   String hsNearestJob(String job);
 
-  /// 331 The nearest professionals.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Nearest to you'**
   String get hsNearYou;
 
-  /// 331 The best rated professionals, when there is no address yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Highest rated'**
   String get hsTopRated;
 
-  /// 331 A professional nobody rated yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'New'**
   String get hsNew;
 
-  /// 331 A short distance.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{m} m'**
   String hsMeters(String m);
 
-  /// 331 Under a distance.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'away'**
   String get hsAway;
 
-  /// 331 The address is outside the company's areas.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'We don\'t work at this address yet.'**
   String get hsNotServed;
 
-  /// 331 No professional is free around the address.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Nobody is free near this address right now.'**
   String get hsNobodyNear;
 
-  /// 331 Keeps the address the pin is on.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Confirm address'**
   String get hsConfirmAddress;
 
-  /// 331 The place has no name: move the map.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Move the map to your door'**
   String get hsMoveMap;
 
-  /// 331 Searches the map by words.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Search for a street'**
   String get hsSearchStreet;
 
-  /// 331 The map search found nothing.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'No place by that name'**
   String get hsNoStreet;
 
-  /// 331 Hint: the rest of the address.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Floor, apartment or a landmark'**
   String get hsDoor;
 
-  /// 331 The question after choosing a service.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'What\'s the problem?'**
   String get hsWhatProblem;
 
-  /// 331 A professional does several trades: which one is asked for.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'What do you need?'**
   String get hsWhichService;
 
-  /// 331 None of the usual problems: write it.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Something else'**
   String get hsOtherProblem;
 
-  /// 331 Hint where the problem is written.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Describe it in a few words'**
   String get hsDescribe;
 
-  /// 331 Sends the request.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Send request'**
   String get hsSend;
 
-  /// 331 Adds a photo of the problem.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Add a photo'**
   String get hsAddPhoto;
 
-  /// 331 Takes a photo now.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Take a photo'**
   String get hsCamera;
 
-  /// 331 Chooses one of the phone's photos.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Choose from photos'**
   String get hsGallery;
 
-  /// 331 As soon as possible.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Now'**
   String get hsNow;
 
-  /// 331 Chooses when the professional comes.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'When?'**
   String get hsWhen;
 
-  /// 331 No hours are left today.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Nothing left today. Choose another day.'**
   String get hsDayOver;
 
-  /// 331 The request goes to this professional first.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{name} gets it first'**
   String hsFirstTo(String name);
 
-  /// 331 Pays in cash after the job.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Cash'**
   String get hsCash;
 
-  /// 331 Pays by card after the job.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Card'**
   String get hsCard;
 
-  /// 331 Asks for this professional by name.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Ask for {name}'**
   String hsAskFor(String name);
 
-  /// 331 A photo of a professional's earlier work, for a screen reader.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Photo of earlier work'**
   String get hsWorks;
 
-  /// 331 Under the average of the stars.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{no ratings yet} =1{rating} other{{count} ratings}}'**
   String hsRatings(int count);
 
-  /// 331 Under how many jobs someone did.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{job} other{jobs}}'**
   String hsJobs(int count);
 
-  /// 331 Beside how many prices came.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{price} other{prices}}'**
   String hsPrices(int count);
 
-  /// 331 Until the first price comes.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'We\'ve asked the nearest to you. Their prices will come here.'**
   String get hsAsking;
 
-  /// 331 How long a request waits for prices.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Prices come in until {time}'**
   String hsUntil(String time);
 
-  /// 331 What sets a price apart.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Nearest to you'**
   String get hsTagNearest;
 
-  /// 331 What sets a price apart.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Lowest price'**
   String get hsTagCheapest;
 
-  /// 331 What sets a price apart.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Highest rated'**
   String get hsTagRated;
 
-  /// 331 The price's button, for a screen reader.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Choose {price}'**
   String hsChoosePrice(String price);
 
-  /// 331 When the professional can be there.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Arrives in'**
   String get hsArrival;
 
-  /// 331 How long the repair is under warranty.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Warranty'**
   String get hsWarranty;
 
-  /// 331 How the job is paid, after it.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Paid after'**
   String get hsPaying;
 
-  /// 331 A number of days.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day} other{{count} days}}'**
   String hsDays(int count);
 
-  /// 331 Beside the minutes left, as a huge number.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{minute} other{minutes}}'**
   String hsMinutes(int count);
 
-  /// 331 Cancels the request.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Cancel request'**
   String get hsCancelRequest;
 
-  /// 331 Asks before cancelling.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Cancel this request?'**
   String get hsCancelSure;
 
-  /// 331 A request waits for prices.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Waiting for prices'**
   String get hsWaitingPrices;
 
-  /// 331 The professional took the job. {name}: their first name.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{name} is getting ready'**
   String hsChosen(String name);
 
-  /// 331 The professional is coming.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{name} is on the way'**
   String hsOnTheWay(String name);
 
-  /// 331 The professional is at the door.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{name} is at the door'**
   String hsArrived(String name);
 
-  /// 331 The professional is working.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'{name} is working'**
   String hsWorking(String name);
 
-  /// 331 The job is done.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get hsDone;
 
-  /// 331 The request was cancelled.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get hsCancelled;
 
-  /// 331 Nobody sent a price in time.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'No one answered in time'**
   String get hsExpired;
 
-  /// 331 Sends the same request again.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Ask again'**
   String get hsAskAgain;
 
-  /// 331 Writes to the professional.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Message'**
   String get hsMessage;
 
-  /// 331 The page of messages about a job.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Messages'**
   String get hsMessages;
 
-  /// 331 No messages yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Write anything that helps: the gate, parking, the floor.'**
   String get hsMessagesEmpty;
 
-  /// 331 The job is over, so nobody can write.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'This job is over, so the conversation is closed.'**
   String get hsMessagesClosed;
 
-  /// 331 Hint where a message is written.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Write a message'**
   String get hsWrite;
 
-  /// 331 Asks for a rating. {name}: first name.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'How was {name}?'**
   String hsHowWas(String name);
 
-  /// 331 Hint: words with a rating.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Anything to add? (optional)'**
   String get hsRateHint;
 
-  /// 331 Sends the rating.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Send rating'**
   String get hsSendRating;
 
-  /// 331 After a rating.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Thank you'**
   String get hsThanks;
 
-  /// 331 Pays the job by card.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Pay {price}'**
   String hsPayNow(String price);
 
-  /// 331 The job is paid.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Paid'**
   String get hsPaid;
 
-  /// 331 The job isn't paid yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Not paid yet'**
   String get hsNotPaid;
 
-  /// 331 The job's warranty.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Under warranty until {date}'**
   String hsWarrantyUntil(String date);
 
-  /// 331 The warranty is over.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'The warranty is over'**
   String get hsWarrantyOver;
 
-  /// 331 A job done again, free.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Free, under warranty'**
   String get hsWarrantyJob;
 
-  /// 331 Asks for the job again under its warranty.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Repair it again, free'**
   String get hsRepairAgain;
 
-  /// 331 Hint: what broke again.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'What happened again?'**
   String get hsRepairHint;
 
-  /// 331 Complains to the company about a job.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'File a complaint'**
   String get hsComplain;
 
-  /// 331 Hint: what went wrong.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Tell the company what happened'**
   String get hsComplainHint;
 
-  /// 331 After a complaint.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'The company has your complaint'**
   String get hsComplaintSent;
 
-  /// 331 A complaint without an answer yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Your complaint is being looked at'**
   String get hsComplaintOpen;
 
-  /// 331 Above the company's answer to a complaint.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'The company\'s answer'**
   String get hsComplaintReply;
 
-  /// 331 Calls the company.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'Call the company'**
   String get hsCallCompany;
 
-  /// 331 No requests yet.
+  /// 331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.
   ///
   /// In en, this message translates to:
   /// **'What you ask for will be here, with its warranty.'**
   String get hsOrdersEmpty;
 
-  /// 331 At the foot of the home: applying to work with the company.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Work with us'**
   String get hsWorkWithUs;
 
-  /// 331 The page for someone who may apply.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Get work near you'**
   String get hsJoinTitle;
 
-  /// 331 What working with the company is.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'People near you ask, you send your price, and you choose how far you go.'**
   String get hsJoinText;
 
-  /// 331 Applies; the title of the application.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Apply to work'**
   String get hsJoin;
 
-  /// 331 Applies again after a refusal.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Apply again'**
   String get hsJoinAgain;
 
-  /// 331 The company takes nobody new.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'We aren\'t taking anyone new now'**
   String get hsJoinClosed;
 
-  /// 331 Under that the company takes nobody new.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Call the company if you already work with it.'**
   String get hsJoinClosedText;
 
-  /// 331 The application waits for the company.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'We\'re checking your papers'**
   String get hsWaiting;
 
-  /// 331 Under that the application waits.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You\'ll get a notification when you can start.'**
   String get hsWaitingText;
 
-  /// 331 The application was refused.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your application wasn\'t accepted'**
   String get hsRefused;
 
-  /// 331 Under a refusal without a reason.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You can change what you sent and apply again.'**
   String get hsRefusedText;
 
-  /// 331 The company paused the professional.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your account is paused'**
   String get hsPaused;
 
-  /// 331 Under a paused account.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The company paused it. Call to know why.'**
   String get hsPausedText;
 
-  /// 331 The professional takes requests.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Available'**
   String get hsOnline;
 
-  /// 331 The professional takes no requests.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Off'**
   String get hsOffline;
 
-  /// 331 No requests around the professional.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'No requests near you now'**
   String get hsNoneNear;
 
-  /// 331 Under no requests.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You\'ll get a notification with the next one.'**
   String get hsNoneNearText;
 
-  /// 331 The professional turned requests off.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You\'re off'**
   String get hsYouAreOff;
 
-  /// 331 Under that they are off.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Turn it on above and the requests near you come here.'**
   String get hsYouAreOffText;
 
-  /// 331 Where a professional works from and how far they go.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Where you work'**
   String get hsWorkArea;
 
-  /// 331 The work place has no name: move the map.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Move the map to where you start from'**
   String get hsMoveMapWork;
 
-  /// 331 Opens the map to choose the work area.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Choose on the map'**
   String get hsChooseOnMap;
 
-  /// 331 A place without a name, chosen on the map.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'On the map'**
   String get hsOnMap;
 
-  /// 331 Opens the professional's own page.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your page'**
   String get hsMyPage;
 
-  /// 331 The customer asked for this professional by name.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Asked for you'**
   String get hsAskedForYou;
 
-  /// 331 Opens, and sends, the professional's price.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Send your price'**
   String get hsSendPrice;
 
-  /// 331 Sends a changed price.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Change your price'**
   String get hsChangePrice;
 
-  /// 331 The title over the price being written.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your price'**
   String get hsYourPrice;
 
-  /// 331 The price sent; a tap changes it.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your price: {price}'**
   String hsYourPriceIs(String price);
 
-  /// 331 After a price is sent.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The customer has your price'**
   String get hsPriceSent;
 
-  /// 331 Hint: words with a price.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'A word to the customer (optional)'**
   String get hsOfferNote;
 
-  /// 331 No warranty.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'None'**
   String get hsNone;
 
-  /// 331 Passes on a request.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Not for me'**
   String get hsPass;
 
-  /// 331 Takes the price back.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Take the price back'**
   String get hsWithdraw;
 
-  /// 331 The next step of a job: setting off.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'I\'m on my way'**
   String get hsGo;
 
-  /// 331 The next step of a job: at the door.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'I\'m at the door'**
   String get hsIAmThere;
 
-  /// 331 The next step of a job: starting the work.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Start the work'**
   String get hsStart;
 
-  /// 331 The next step of a job: finished.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The work is done'**
   String get hsStepDone;
 
-  /// 331 Asks before a job is done.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Is the work finished?'**
   String get hsFinishSure;
 
-  /// 331 Before a cash job is done: take the money.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Take {price} in cash'**
   String hsCollect(String price);
 
-  /// 331 The cash was taken, the job is done.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'I have it, the work is done'**
   String get hsCollected;
 
-  /// 331 Gives a job back.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'I can\'t do this job'**
   String get hsGiveBack;
 
-  /// 331 Asks before giving a job back.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Give this job back? The customer is told.'**
   String get hsGiveBackSure;
 
-  /// 331 Opens the phone's maps with the way there.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Directions'**
   String get hsDirections;
 
-  /// 331 A job's state in a word: it was just given.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'New'**
   String get hsStepNew;
 
-  /// 331 A job's state in a word: on the way.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'On the way'**
   String get hsStepWay;
 
-  /// 331 A job's state in a word: at the door.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'At the door'**
   String get hsStepThere;
 
-  /// 331 A job's state in a word: working.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Working'**
   String get hsStepWorking;
 
-  /// 331 Above what a job left the professional.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Yours from this job'**
   String get hsYours;
 
-  /// 331 The customer hasn't rated the job.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The customer hasn\'t rated it yet'**
   String get hsNotRated;
 
-  /// 331 The professional's photo.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your photo'**
   String get hsYourPhoto;
 
-  /// 331 Hint: the professional's name.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your name'**
   String get hsYourName;
 
-  /// 331 The trades a professional does.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'What do you do?'**
   String get hsWhatYouDo;
 
-  /// 331 The documents asked for.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your papers'**
   String get hsPapers;
 
-  /// 331 Who sees the documents.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Only the company sees them, to check who you are.'**
   String get hsPapersText;
 
-  /// 331 A few words of the professional.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'About you'**
   String get hsAboutYou;
 
-  /// 331 Hint: what to say about oneself.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your years of work and what you do best (optional)'**
   String get hsAboutYouHint;
 
-  /// 331 Sends the application.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Send application'**
   String get hsSendApplication;
 
-  /// 331 The photos of a professional's earlier work.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your work in photos'**
   String get hsYourWorks;
 
-  /// 331 What customers said.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'What people said'**
   String get hsSaid;
 
-  /// 331 The professional's jobs: the tab and the page.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'My jobs'**
   String get hsJobsTitle;
 
-  /// 331 No job is under way or planned.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Nothing is planned. The jobs customers give you will be here.'**
   String get hsNoJobs;
 
-  /// 331 The jobs that are over.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Before'**
   String get hsPastJobs;
 
-  /// 331 The professional's money: the tab and the page.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Earnings'**
   String get hsEarnings;
 
-  /// 331 Above what the company owes the professional.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The company owes you'**
   String get hsOwedToYou;
 
-  /// 331 Under what the company owes.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Your part of the jobs paid by card.'**
   String get hsOwedText;
 
-  /// 331 Above what the professional owes the company.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You owe the company'**
   String get hsYouOwe;
 
-  /// 331 Under what the professional owes.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Its share of the cash you took.'**
   String get hsYouOweText;
 
-  /// 331 Earned today.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Today'**
   String get hsToday;
 
-  /// 331 Earned in the last seven days.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'7 days'**
   String get hsWeek;
 
-  /// 331 Earned in the last thirty days.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'30 days'**
   String get hsMonth;
 
-  /// 331 A money row: their part of a card job.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'A job paid by card'**
   String get hsRowJob;
 
-  /// 331 A money row: the company's share of a cash job.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'The company\'s share of a cash job'**
   String get hsRowShare;
 
-  /// 331 A money row: the company paid them.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Paid to you'**
   String get hsRowPaid;
 
-  /// 331 A money row: they paid the company.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'You paid the company'**
   String get hsRowGiven;
 
-  /// 331 A money row: a correction by the company.
+  /// 331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.
   ///
   /// In en, this message translates to:
   /// **'Changed by the company'**

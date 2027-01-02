@@ -17385,31 +17385,31 @@
   },
   "hsTabHome": "Services",
   "@hsTabHome": {
-    "description": "331 The tab of a home services app where every service is."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsTabOrders": "My requests",
   "@hsTabOrders": {
-    "description": "331 The tab and page of what the person asked for."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsTabWork": "My work",
   "@hsTabWork": {
-    "description": "331 The professional's own side of the app."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourAddress": "Your address",
   "@hsYourAddress": {
-    "description": "331 Above the customer's address."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsSetAddress": "Set your address",
   "@hsSetAddress": {
-    "description": "331 No address set yet: opens the map."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsChangeAddress": "Change address",
   "@hsChangeAddress": {
-    "description": "331 Opens the map to move the address."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNearestJob": "Nearest {job}",
   "@hsNearestJob": {
-    "description": "331 Above the nearest professional's name. {job}: Plumber.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "job": {
         "type": "String"
@@ -17418,19 +17418,19 @@
   },
   "hsNearYou": "Nearest to you",
   "@hsNearYou": {
-    "description": "331 The nearest professionals."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsTopRated": "Highest rated",
   "@hsTopRated": {
-    "description": "331 The best rated professionals, when there is no address yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNew": "New",
   "@hsNew": {
-    "description": "331 A professional nobody rated yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMeters": "{m} m",
   "@hsMeters": {
-    "description": "331 A short distance.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "m": {
         "type": "String"
@@ -17439,83 +17439,83 @@
   },
   "hsAway": "away",
   "@hsAway": {
-    "description": "331 Under a distance."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNotServed": "We don't work at this address yet.",
   "@hsNotServed": {
-    "description": "331 The address is outside the company's areas."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNobodyNear": "Nobody is free near this address right now.",
   "@hsNobodyNear": {
-    "description": "331 No professional is free around the address."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsConfirmAddress": "Confirm address",
   "@hsConfirmAddress": {
-    "description": "331 Keeps the address the pin is on."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMoveMap": "Move the map to your door",
   "@hsMoveMap": {
-    "description": "331 The place has no name: move the map."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsSearchStreet": "Search for a street",
   "@hsSearchStreet": {
-    "description": "331 Searches the map by words."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNoStreet": "No place by that name",
   "@hsNoStreet": {
-    "description": "331 The map search found nothing."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsDoor": "Floor, apartment or a landmark",
   "@hsDoor": {
-    "description": "331 Hint: the rest of the address."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWhatProblem": "What's the problem?",
   "@hsWhatProblem": {
-    "description": "331 The question after choosing a service."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWhichService": "What do you need?",
   "@hsWhichService": {
-    "description": "331 A professional does several trades: which one is asked for."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsOtherProblem": "Something else",
   "@hsOtherProblem": {
-    "description": "331 None of the usual problems: write it."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsDescribe": "Describe it in a few words",
   "@hsDescribe": {
-    "description": "331 Hint where the problem is written."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsSend": "Send request",
   "@hsSend": {
-    "description": "331 Sends the request."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsAddPhoto": "Add a photo",
   "@hsAddPhoto": {
-    "description": "331 Adds a photo of the problem."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsCamera": "Take a photo",
   "@hsCamera": {
-    "description": "331 Takes a photo now."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsGallery": "Choose from photos",
   "@hsGallery": {
-    "description": "331 Chooses one of the phone's photos."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNow": "Now",
   "@hsNow": {
-    "description": "331 As soon as possible."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWhen": "When?",
   "@hsWhen": {
-    "description": "331 Chooses when the professional comes."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsDayOver": "Nothing left today. Choose another day.",
   "@hsDayOver": {
-    "description": "331 No hours are left today."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsFirstTo": "{name} gets it first",
   "@hsFirstTo": {
-    "description": "331 The request goes to this professional first.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17524,15 +17524,15 @@
   },
   "hsCash": "Cash",
   "@hsCash": {
-    "description": "331 Pays in cash after the job."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsCard": "Card",
   "@hsCard": {
-    "description": "331 Pays by card after the job."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsAskFor": "Ask for {name}",
   "@hsAskFor": {
-    "description": "331 Asks for this professional by name.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17541,11 +17541,11 @@
   },
   "hsWorks": "Photo of earlier work",
   "@hsWorks": {
-    "description": "331 A photo of a professional's earlier work, for a screen reader."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsRatings": "{count, plural, =0{no ratings yet} =1{rating} other{{count} ratings}}",
   "@hsRatings": {
-    "description": "331 Under the average of the stars.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17554,7 +17554,7 @@
   },
   "hsJobs": "{count, plural, =1{job} other{jobs}}",
   "@hsJobs": {
-    "description": "331 Under how many jobs someone did.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17563,7 +17563,7 @@
   },
   "hsPrices": "{count, plural, =1{price} other{prices}}",
   "@hsPrices": {
-    "description": "331 Beside how many prices came.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17572,11 +17572,11 @@
   },
   "hsAsking": "We've asked the nearest to you. Their prices will come here.",
   "@hsAsking": {
-    "description": "331 Until the first price comes."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsUntil": "Prices come in until {time}",
   "@hsUntil": {
-    "description": "331 How long a request waits for prices.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "time": {
         "type": "String"
@@ -17585,19 +17585,19 @@
   },
   "hsTagNearest": "Nearest to you",
   "@hsTagNearest": {
-    "description": "331 What sets a price apart."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsTagCheapest": "Lowest price",
   "@hsTagCheapest": {
-    "description": "331 What sets a price apart."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsTagRated": "Highest rated",
   "@hsTagRated": {
-    "description": "331 What sets a price apart."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsChoosePrice": "Choose {price}",
   "@hsChoosePrice": {
-    "description": "331 The price's button, for a screen reader.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "price": {
         "type": "String"
@@ -17606,19 +17606,19 @@
   },
   "hsArrival": "Arrives in",
   "@hsArrival": {
-    "description": "331 When the professional can be there."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWarranty": "Warranty",
   "@hsWarranty": {
-    "description": "331 How long the repair is under warranty."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsPaying": "Paid after",
   "@hsPaying": {
-    "description": "331 How the job is paid, after it."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@hsDays": {
-    "description": "331 A number of days.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17627,7 +17627,7 @@
   },
   "hsMinutes": "{count, plural, =1{minute} other{minutes}}",
   "@hsMinutes": {
-    "description": "331 Beside the minutes left, as a huge number.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17636,19 +17636,19 @@
   },
   "hsCancelRequest": "Cancel request",
   "@hsCancelRequest": {
-    "description": "331 Cancels the request."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsCancelSure": "Cancel this request?",
   "@hsCancelSure": {
-    "description": "331 Asks before cancelling."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWaitingPrices": "Waiting for prices",
   "@hsWaitingPrices": {
-    "description": "331 A request waits for prices."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsChosen": "{name} is getting ready",
   "@hsChosen": {
-    "description": "331 The professional took the job. {name}: their first name.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17657,7 +17657,7 @@
   },
   "hsOnTheWay": "{name} is on the way",
   "@hsOnTheWay": {
-    "description": "331 The professional is coming.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17666,7 +17666,7 @@
   },
   "hsArrived": "{name} is at the door",
   "@hsArrived": {
-    "description": "331 The professional is at the door.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17675,7 +17675,7 @@
   },
   "hsWorking": "{name} is working",
   "@hsWorking": {
-    "description": "331 The professional is working.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17684,43 +17684,43 @@
   },
   "hsDone": "Done",
   "@hsDone": {
-    "description": "331 The job is done."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsCancelled": "Cancelled",
   "@hsCancelled": {
-    "description": "331 The request was cancelled."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsExpired": "No one answered in time",
   "@hsExpired": {
-    "description": "331 Nobody sent a price in time."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsAskAgain": "Ask again",
   "@hsAskAgain": {
-    "description": "331 Sends the same request again."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMessage": "Message",
   "@hsMessage": {
-    "description": "331 Writes to the professional."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMessages": "Messages",
   "@hsMessages": {
-    "description": "331 The page of messages about a job."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMessagesEmpty": "Write anything that helps: the gate, parking, the floor.",
   "@hsMessagesEmpty": {
-    "description": "331 No messages yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsMessagesClosed": "This job is over, so the conversation is closed.",
   "@hsMessagesClosed": {
-    "description": "331 The job is over, so nobody can write."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWrite": "Write a message",
   "@hsWrite": {
-    "description": "331 Hint where a message is written."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsHowWas": "How was {name}?",
   "@hsHowWas": {
-    "description": "331 Asks for a rating. {name}: first name.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -17729,19 +17729,19 @@
   },
   "hsRateHint": "Anything to add? (optional)",
   "@hsRateHint": {
-    "description": "331 Hint: words with a rating."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsSendRating": "Send rating",
   "@hsSendRating": {
-    "description": "331 Sends the rating."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsThanks": "Thank you",
   "@hsThanks": {
-    "description": "331 After a rating."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsPayNow": "Pay {price}",
   "@hsPayNow": {
-    "description": "331 Pays the job by card.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "price": {
         "type": "String"
@@ -17750,15 +17750,15 @@
   },
   "hsPaid": "Paid",
   "@hsPaid": {
-    "description": "331 The job is paid."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsNotPaid": "Not paid yet",
   "@hsNotPaid": {
-    "description": "331 The job isn't paid yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWarrantyUntil": "Under warranty until {date}",
   "@hsWarrantyUntil": {
-    "description": "331 The job's warranty.",
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty.",
     "placeholders": {
       "date": {
         "type": "String"
@@ -17767,163 +17767,163 @@
   },
   "hsWarrantyOver": "The warranty is over",
   "@hsWarrantyOver": {
-    "description": "331 The warranty is over."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWarrantyJob": "Free, under warranty",
   "@hsWarrantyJob": {
-    "description": "331 A job done again, free."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsRepairAgain": "Repair it again, free",
   "@hsRepairAgain": {
-    "description": "331 Asks for the job again under its warranty."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsRepairHint": "What happened again?",
   "@hsRepairHint": {
-    "description": "331 Hint: what broke again."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsComplain": "File a complaint",
   "@hsComplain": {
-    "description": "331 Complains to the company about a job."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsComplainHint": "Tell the company what happened",
   "@hsComplainHint": {
-    "description": "331 Hint: what went wrong."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsComplaintSent": "The company has your complaint",
   "@hsComplaintSent": {
-    "description": "331 After a complaint."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsComplaintOpen": "Your complaint is being looked at",
   "@hsComplaintOpen": {
-    "description": "331 A complaint without an answer yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsComplaintReply": "The company's answer",
   "@hsComplaintReply": {
-    "description": "331 Above the company's answer to a complaint."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsCallCompany": "Call the company",
   "@hsCallCompany": {
-    "description": "331 Calls the company."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsOrdersEmpty": "What you ask for will be here, with its warranty.",
   "@hsOrdersEmpty": {
-    "description": "331 No requests yet."
+    "description": "331 A home services app, as the customer sees it: the services, who is nearest, a request, its prices, the job and its warranty."
   },
   "hsWorkWithUs": "Work with us",
   "@hsWorkWithUs": {
-    "description": "331 At the foot of the home: applying to work with the company."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoinTitle": "Get work near you",
   "@hsJoinTitle": {
-    "description": "331 The page for someone who may apply."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoinText": "People near you ask, you send your price, and you choose how far you go.",
   "@hsJoinText": {
-    "description": "331 What working with the company is."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoin": "Apply to work",
   "@hsJoin": {
-    "description": "331 Applies; the title of the application."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoinAgain": "Apply again",
   "@hsJoinAgain": {
-    "description": "331 Applies again after a refusal."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoinClosed": "We aren't taking anyone new now",
   "@hsJoinClosed": {
-    "description": "331 The company takes nobody new."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJoinClosedText": "Call the company if you already work with it.",
   "@hsJoinClosedText": {
-    "description": "331 Under that the company takes nobody new."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWaiting": "We're checking your papers",
   "@hsWaiting": {
-    "description": "331 The application waits for the company."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWaitingText": "You'll get a notification when you can start.",
   "@hsWaitingText": {
-    "description": "331 Under that the application waits."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRefused": "Your application wasn't accepted",
   "@hsRefused": {
-    "description": "331 The application was refused."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRefusedText": "You can change what you sent and apply again.",
   "@hsRefusedText": {
-    "description": "331 Under a refusal without a reason."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPaused": "Your account is paused",
   "@hsPaused": {
-    "description": "331 The company paused the professional."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPausedText": "The company paused it. Call to know why.",
   "@hsPausedText": {
-    "description": "331 Under a paused account."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOnline": "Available",
   "@hsOnline": {
-    "description": "331 The professional takes requests."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOffline": "Off",
   "@hsOffline": {
-    "description": "331 The professional takes no requests."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsNoneNear": "No requests near you now",
   "@hsNoneNear": {
-    "description": "331 No requests around the professional."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsNoneNearText": "You'll get a notification with the next one.",
   "@hsNoneNearText": {
-    "description": "331 Under no requests."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYouAreOff": "You're off",
   "@hsYouAreOff": {
-    "description": "331 The professional turned requests off."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYouAreOffText": "Turn it on above and the requests near you come here.",
   "@hsYouAreOffText": {
-    "description": "331 Under that they are off."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWorkArea": "Where you work",
   "@hsWorkArea": {
-    "description": "331 Where a professional works from and how far they go."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsMoveMapWork": "Move the map to where you start from",
   "@hsMoveMapWork": {
-    "description": "331 The work place has no name: move the map."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsChooseOnMap": "Choose on the map",
   "@hsChooseOnMap": {
-    "description": "331 Opens the map to choose the work area."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOnMap": "On the map",
   "@hsOnMap": {
-    "description": "331 A place without a name, chosen on the map."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsMyPage": "Your page",
   "@hsMyPage": {
-    "description": "331 Opens the professional's own page."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsAskedForYou": "Asked for you",
   "@hsAskedForYou": {
-    "description": "331 The customer asked for this professional by name."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsSendPrice": "Send your price",
   "@hsSendPrice": {
-    "description": "331 Opens, and sends, the professional's price."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsChangePrice": "Change your price",
   "@hsChangePrice": {
-    "description": "331 Sends a changed price."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourPrice": "Your price",
   "@hsYourPrice": {
-    "description": "331 The title over the price being written."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourPriceIs": "Your price: {price}",
   "@hsYourPriceIs": {
-    "description": "331 The price sent; a tap changes it.",
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.",
     "placeholders": {
       "price": {
         "type": "String"
@@ -17932,47 +17932,47 @@
   },
   "hsPriceSent": "The customer has your price",
   "@hsPriceSent": {
-    "description": "331 After a price is sent."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOfferNote": "A word to the customer (optional)",
   "@hsOfferNote": {
-    "description": "331 Hint: words with a price."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsNone": "None",
   "@hsNone": {
-    "description": "331 No warranty."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPass": "Not for me",
   "@hsPass": {
-    "description": "331 Passes on a request."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWithdraw": "Take the price back",
   "@hsWithdraw": {
-    "description": "331 Takes the price back."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsGo": "I'm on my way",
   "@hsGo": {
-    "description": "331 The next step of a job: setting off."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsIAmThere": "I'm at the door",
   "@hsIAmThere": {
-    "description": "331 The next step of a job: at the door."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStart": "Start the work",
   "@hsStart": {
-    "description": "331 The next step of a job: starting the work."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStepDone": "The work is done",
   "@hsStepDone": {
-    "description": "331 The next step of a job: finished."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsFinishSure": "Is the work finished?",
   "@hsFinishSure": {
-    "description": "331 Asks before a job is done."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsCollect": "Take {price} in cash",
   "@hsCollect": {
-    "description": "331 Before a cash job is done: take the money.",
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings.",
     "placeholders": {
       "price": {
         "type": "String"
@@ -17981,146 +17981,146 @@
   },
   "hsCollected": "I have it, the work is done",
   "@hsCollected": {
-    "description": "331 The cash was taken, the job is done."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsGiveBack": "I can't do this job",
   "@hsGiveBack": {
-    "description": "331 Gives a job back."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsGiveBackSure": "Give this job back? The customer is told.",
   "@hsGiveBackSure": {
-    "description": "331 Asks before giving a job back."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsDirections": "Directions",
   "@hsDirections": {
-    "description": "331 Opens the phone's maps with the way there."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStepNew": "New",
   "@hsStepNew": {
-    "description": "331 A job's state in a word: it was just given."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStepWay": "On the way",
   "@hsStepWay": {
-    "description": "331 A job's state in a word: on the way."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStepThere": "At the door",
   "@hsStepThere": {
-    "description": "331 A job's state in a word: at the door."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsStepWorking": "Working",
   "@hsStepWorking": {
-    "description": "331 A job's state in a word: working."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYours": "Yours from this job",
   "@hsYours": {
-    "description": "331 Above what a job left the professional."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsNotRated": "The customer hasn't rated it yet",
   "@hsNotRated": {
-    "description": "331 The customer hasn't rated the job."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourPhoto": "Your photo",
   "@hsYourPhoto": {
-    "description": "331 The professional's photo."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourName": "Your name",
   "@hsYourName": {
-    "description": "331 Hint: the professional's name."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWhatYouDo": "What do you do?",
   "@hsWhatYouDo": {
-    "description": "331 The trades a professional does."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPapers": "Your papers",
   "@hsPapers": {
-    "description": "331 The documents asked for."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPapersText": "Only the company sees them, to check who you are.",
   "@hsPapersText": {
-    "description": "331 Who sees the documents."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsAboutYou": "About you",
   "@hsAboutYou": {
-    "description": "331 A few words of the professional."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsAboutYouHint": "Your years of work and what you do best (optional)",
   "@hsAboutYouHint": {
-    "description": "331 Hint: what to say about oneself."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsSendApplication": "Send application",
   "@hsSendApplication": {
-    "description": "331 Sends the application."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYourWorks": "Your work in photos",
   "@hsYourWorks": {
-    "description": "331 The photos of a professional's earlier work."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsSaid": "What people said",
   "@hsSaid": {
-    "description": "331 What customers said."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsJobsTitle": "My jobs",
   "@hsJobsTitle": {
-    "description": "331 The professional's jobs: the tab and the page."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsNoJobs": "Nothing is planned. The jobs customers give you will be here.",
   "@hsNoJobs": {
-    "description": "331 No job is under way or planned."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsPastJobs": "Before",
   "@hsPastJobs": {
-    "description": "331 The jobs that are over."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsEarnings": "Earnings",
   "@hsEarnings": {
-    "description": "331 The professional's money: the tab and the page."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOwedToYou": "The company owes you",
   "@hsOwedToYou": {
-    "description": "331 Above what the company owes the professional."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsOwedText": "Your part of the jobs paid by card.",
   "@hsOwedText": {
-    "description": "331 Under what the company owes."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYouOwe": "You owe the company",
   "@hsYouOwe": {
-    "description": "331 Above what the professional owes the company."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsYouOweText": "Its share of the cash you took.",
   "@hsYouOweText": {
-    "description": "331 Under what the professional owes."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsToday": "Today",
   "@hsToday": {
-    "description": "331 Earned today."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsWeek": "7 days",
   "@hsWeek": {
-    "description": "331 Earned in the last seven days."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsMonth": "30 days",
   "@hsMonth": {
-    "description": "331 Earned in the last thirty days."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRowJob": "A job paid by card",
   "@hsRowJob": {
-    "description": "331 A money row: their part of a card job."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRowShare": "The company's share of a cash job",
   "@hsRowShare": {
-    "description": "331 A money row: the company's share of a cash job."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRowPaid": "Paid to you",
   "@hsRowPaid": {
-    "description": "331 A money row: the company paid them."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRowGiven": "You paid the company",
   "@hsRowGiven": {
-    "description": "331 A money row: they paid the company."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   },
   "hsRowOther": "Changed by the company",
   "@hsRowOther": {
-    "description": "331 A money row: a correction by the company."
+    "description": "331 A home services app, as the professional sees it: joining, the requests nearby, a price, the jobs, their page and earnings."
   }
 }
