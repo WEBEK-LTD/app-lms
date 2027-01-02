@@ -89,6 +89,7 @@ const appTypes = [
   // 260 A car showroom.
   'car_showroom',
   'realty',
+  'home_services',
 ];
 
 /// Kinds of business (`vertical` in the schema), on top of the app type.

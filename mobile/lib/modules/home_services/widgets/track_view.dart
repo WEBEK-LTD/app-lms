@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/external_links.dart';
@@ -198,7 +199,8 @@ class _HsTrackViewState extends ConsumerState<HsTrackView> {
                             Text(
                               [
                                 ?order.service?.name,
-                                ?order.price?.formatted,
+                                if (order.price case final price?)
+                                  isolate(price.formatted),
                                 order.reference,
                               ].join(' · '),
                               maxLines: 1,

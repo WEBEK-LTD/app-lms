@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -290,7 +291,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
           if (order.payable) ...[
             const SizedBox(height: 20),
             HsButton(
-              label: l10n.hsPayNow(order.price!.formatted),
+              label: l10n.hsPayNow(isolate(order.price!.formatted)),
               busy: _busy,
               onTap: _pay,
             ),
@@ -355,7 +356,7 @@ class _HsOverViewState extends ConsumerState<HsOverView> {
             if (order.price case final price?)
               line(
                 HsIcons.pay,
-                '${price.formatted} · ${order.warrantyOf != null
+                '${isolate(price.formatted)} · ${order.warrantyOf != null
                     ? l10n.hsWarrantyJob
                     : order.paid
                     ? l10n.hsPaid

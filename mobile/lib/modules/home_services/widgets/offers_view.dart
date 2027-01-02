@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
@@ -359,7 +360,9 @@ class HsOfferCard extends StatelessWidget {
                     const SizedBox(width: 10),
                     Builder(
                       builder: (context) => HsPress(
-                        label: l10n.hsChoosePrice(offer.price.formatted),
+                        label: l10n.hsChoosePrice(
+                          isolate(offer.price.formatted),
+                        ),
                         onTap: busy
                             ? null
                             : () {

@@ -150,6 +150,12 @@ const NAMES: Readonly<Record<string, Names>> = {
   community_conversation: t("A conversation", "محادثة", "Bir sohbet"),
   community_me: t("Member's profile", "ملف العضو", "Üye profili"),
   // 310 Real estate companies.
+  home_services: t("Services near the customer", "الخدمات القريبة من العميل", "Müşteriye yakın hizmetler"),
+  service_address: t("The customer's address", "عنوان العميل", "Müşterinin adresi"),
+  service_requests: t("Requests", "الطلبات", "Talepler"),
+  home_service_send: t("Sending a request", "إرسال طلب", "Talep gönderme"),
+  home_service_request: t("A request and its prices", "طلب وعروض أسعاره", "Talep ve fiyatları"),
+  home_service_request_messages: t("A request's messages", "رسائل طلب", "Talep mesajları"),
   explore_homes: t("Projects and homes", "المشاريع والوحدات", "Projeler ve evler"),
   find_home: t("Search homes", "البحث عن وحدة", "Ev arama"),
   saved_homes: t("Saved homes", "الوحدات المحفوظة", "Kaydedilen evler"),
