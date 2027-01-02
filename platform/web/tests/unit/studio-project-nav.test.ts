@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { KINDS, ENGINES } from "@/lib/app/kinds";
@@ -60,7 +60,13 @@ describe("132.1 the Studio project's menu", () => {
     for (const href of shown) {
       const route = href.split("?")[0]!;
       const file = route === "/studio/editor" ? "src/app/studio/editor/page.tsx" : /^\/studio\/(account|team)$/.test(route) ? `src/app/studio/(account)${route.slice(7)}/page.tsx` : `src/app${route}/page.tsx`;
-      expect(existsSync(path.join(WEB, file)), `${href} has a page`).toBe(true);
+      // 331 The home services company's pages share a route, which names each one.
+      const shared = /^\/studio\/project\/home-services\/(.+)$/.exec(route)?.[1];
+      if (shared) {
+        const pages = readFileSync(path.join(WEB, "src/app/dashboard/home-services/[[...part]]/page.tsx"), "utf8");
+        expect(pages, `${href} has a page`).toContain(`from "../${shared}/screen"`);
+        expect(existsSync(path.join(WEB, "src/app/studio/project/home-services/[[...part]]/page.tsx"))).toBe(true);
+      } else expect(existsSync(path.join(WEB, file)), `${href} has a page`).toBe(true);
     }
     // The kind's own group first after the start, with the dashboard's own pages of it.
     const kind = groups.find((g) => g.id === "kind");
