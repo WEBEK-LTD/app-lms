@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../modules/car_showroom/showroom_paths.dart';
+import '../../modules/home_services/hs_paths.dart';
 import '../../modules/realty/realty_paths.dart';
 import '../../modules/travel/travel_paths.dart';
 import '../api/models/models.dart';
@@ -241,6 +242,20 @@ String pushTargetLocation(Map<String, dynamic> data) {
       return contract != null
           ? RealtyPaths.contract(contract)
           : RealtyPaths.mine;
+    // 331 A price, a professional on the way, a message about the job.
+    case 'home_service_update':
+      final order = id('service_request_id');
+      if (order == null) return HsPaths.orders;
+      return data['service_about'] == 'message'
+          ? HsPaths.messages(order)
+          : HsPaths.order(order);
+    // 331 The professional's side of it.
+    case 'home_service_job':
+      final order = id('service_request_id');
+      if (order == null) return HsPaths.work;
+      return data['service_about'] == 'message'
+          ? HsPaths.messages(order)
+          : HsPaths.job(order);
     case 'chat':
       final conversation = '${data['conversation_id'] ?? ''}'.trim();
       if (conversation.isNotEmpty) return Paths.chatConversation(conversation);

@@ -17382,5 +17382,431 @@
   "realtyOffice": "Talk to us",
   "@realtyOffice": {
     "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "hsTabHome": "Services",
+  "@hsTabHome": {
+    "description": "331 The tab of a home services app where every service is."
+  },
+  "hsTabOrders": "My requests",
+  "@hsTabOrders": {
+    "description": "331 The tab and page of what the person asked for."
+  },
+  "hsTabWork": "My work",
+  "@hsTabWork": {
+    "description": "331 The professional's own side of the app."
+  },
+  "hsYourAddress": "Your address",
+  "@hsYourAddress": {
+    "description": "331 Above the customer's address."
+  },
+  "hsSetAddress": "Set your address",
+  "@hsSetAddress": {
+    "description": "331 No address set yet: opens the map."
+  },
+  "hsChangeAddress": "Change address",
+  "@hsChangeAddress": {
+    "description": "331 Opens the map to move the address."
+  },
+  "hsNearestJob": "Nearest {job}",
+  "@hsNearestJob": {
+    "description": "331 Above the nearest professional's name. {job}: Plumber.",
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "hsNearYou": "Nearest to you",
+  "@hsNearYou": {
+    "description": "331 The nearest professionals."
+  },
+  "hsTopRated": "Highest rated",
+  "@hsTopRated": {
+    "description": "331 The best rated professionals, when there is no address yet."
+  },
+  "hsNew": "New",
+  "@hsNew": {
+    "description": "331 A professional nobody rated yet."
+  },
+  "hsMeters": "{m} m",
+  "@hsMeters": {
+    "description": "331 A short distance.",
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "hsAway": "away",
+  "@hsAway": {
+    "description": "331 Under a distance."
+  },
+  "hsNotServed": "We don't work at this address yet.",
+  "@hsNotServed": {
+    "description": "331 The address is outside the company's areas."
+  },
+  "hsNobodyNear": "Nobody is free near this address right now.",
+  "@hsNobodyNear": {
+    "description": "331 No professional is free around the address."
+  },
+  "hsConfirmAddress": "Confirm address",
+  "@hsConfirmAddress": {
+    "description": "331 Keeps the address the pin is on."
+  },
+  "hsMoveMap": "Move the map to your door",
+  "@hsMoveMap": {
+    "description": "331 The place has no name: move the map."
+  },
+  "hsSearchStreet": "Search for a street",
+  "@hsSearchStreet": {
+    "description": "331 Searches the map by words."
+  },
+  "hsNoStreet": "No place by that name",
+  "@hsNoStreet": {
+    "description": "331 The map search found nothing."
+  },
+  "hsDoor": "Floor, apartment or a landmark",
+  "@hsDoor": {
+    "description": "331 Hint: the rest of the address."
+  },
+  "hsWhatProblem": "What's the problem?",
+  "@hsWhatProblem": {
+    "description": "331 The question after choosing a service."
+  },
+  "hsWhichService": "What do you need?",
+  "@hsWhichService": {
+    "description": "331 A professional does several trades: which one is asked for."
+  },
+  "hsOtherProblem": "Something else",
+  "@hsOtherProblem": {
+    "description": "331 None of the usual problems: write it."
+  },
+  "hsDescribe": "Describe it in a few words",
+  "@hsDescribe": {
+    "description": "331 Hint where the problem is written."
+  },
+  "hsSend": "Send request",
+  "@hsSend": {
+    "description": "331 Sends the request."
+  },
+  "hsAddPhoto": "Add a photo",
+  "@hsAddPhoto": {
+    "description": "331 Adds a photo of the problem."
+  },
+  "hsCamera": "Take a photo",
+  "@hsCamera": {
+    "description": "331 Takes a photo now."
+  },
+  "hsGallery": "Choose from photos",
+  "@hsGallery": {
+    "description": "331 Chooses one of the phone's photos."
+  },
+  "hsNow": "Now",
+  "@hsNow": {
+    "description": "331 As soon as possible."
+  },
+  "hsWhen": "When?",
+  "@hsWhen": {
+    "description": "331 Chooses when the professional comes."
+  },
+  "hsDayOver": "Nothing left today. Choose another day.",
+  "@hsDayOver": {
+    "description": "331 No hours are left today."
+  },
+  "hsFirstTo": "{name} gets it first",
+  "@hsFirstTo": {
+    "description": "331 The request goes to this professional first.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsCash": "Cash",
+  "@hsCash": {
+    "description": "331 Pays in cash after the job."
+  },
+  "hsCard": "Card",
+  "@hsCard": {
+    "description": "331 Pays by card after the job."
+  },
+  "hsAskFor": "Ask for {name}",
+  "@hsAskFor": {
+    "description": "331 Asks for this professional by name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsWorks": "Photo of earlier work",
+  "@hsWorks": {
+    "description": "331 A photo of a professional's earlier work, for a screen reader."
+  },
+  "hsRatings": "{count, plural, =0{no ratings yet} =1{rating} other{{count} ratings}}",
+  "@hsRatings": {
+    "description": "331 Under the average of the stars.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hsJobs": "{count, plural, =1{job} other{jobs}}",
+  "@hsJobs": {
+    "description": "331 Under how many jobs someone did.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hsPrices": "{count, plural, =1{price} other{prices}}",
+  "@hsPrices": {
+    "description": "331 Beside how many prices came.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hsAsking": "We've asked the nearest to you. Their prices will come here.",
+  "@hsAsking": {
+    "description": "331 Until the first price comes."
+  },
+  "hsUntil": "Prices come in until {time}",
+  "@hsUntil": {
+    "description": "331 How long a request waits for prices.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hsTagNearest": "Nearest to you",
+  "@hsTagNearest": {
+    "description": "331 What sets a price apart."
+  },
+  "hsTagCheapest": "Lowest price",
+  "@hsTagCheapest": {
+    "description": "331 What sets a price apart."
+  },
+  "hsTagRated": "Highest rated",
+  "@hsTagRated": {
+    "description": "331 What sets a price apart."
+  },
+  "hsChoosePrice": "Choose {price}",
+  "@hsChoosePrice": {
+    "description": "331 The price's button, for a screen reader.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "hsArrival": "Arrives in",
+  "@hsArrival": {
+    "description": "331 When the professional can be there."
+  },
+  "hsWarranty": "Warranty",
+  "@hsWarranty": {
+    "description": "331 How long the repair is under warranty."
+  },
+  "hsPaying": "Paid after",
+  "@hsPaying": {
+    "description": "331 How the job is paid, after it."
+  },
+  "hsDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@hsDays": {
+    "description": "331 A number of days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hsMinutes": "{count, plural, =1{minute} other{minutes}}",
+  "@hsMinutes": {
+    "description": "331 Beside the minutes left, as a huge number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hsCancelRequest": "Cancel request",
+  "@hsCancelRequest": {
+    "description": "331 Cancels the request."
+  },
+  "hsCancelSure": "Cancel this request?",
+  "@hsCancelSure": {
+    "description": "331 Asks before cancelling."
+  },
+  "hsWaitingPrices": "Waiting for prices",
+  "@hsWaitingPrices": {
+    "description": "331 A request waits for prices."
+  },
+  "hsChosen": "{name} is getting ready",
+  "@hsChosen": {
+    "description": "331 The professional took the job. {name}: their first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsOnTheWay": "{name} is on the way",
+  "@hsOnTheWay": {
+    "description": "331 The professional is coming.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsArrived": "{name} is at the door",
+  "@hsArrived": {
+    "description": "331 The professional is at the door.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsWorking": "{name} is working",
+  "@hsWorking": {
+    "description": "331 The professional is working.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsDone": "Done",
+  "@hsDone": {
+    "description": "331 The job is done."
+  },
+  "hsCancelled": "Cancelled",
+  "@hsCancelled": {
+    "description": "331 The request was cancelled."
+  },
+  "hsExpired": "No one answered in time",
+  "@hsExpired": {
+    "description": "331 Nobody sent a price in time."
+  },
+  "hsAskAgain": "Ask again",
+  "@hsAskAgain": {
+    "description": "331 Sends the same request again."
+  },
+  "hsMessage": "Message",
+  "@hsMessage": {
+    "description": "331 Writes to the professional."
+  },
+  "hsMessages": "Messages",
+  "@hsMessages": {
+    "description": "331 The page of messages about a job."
+  },
+  "hsMessagesEmpty": "Write anything that helps: the gate, parking, the floor.",
+  "@hsMessagesEmpty": {
+    "description": "331 No messages yet."
+  },
+  "hsMessagesClosed": "This job is over, so the conversation is closed.",
+  "@hsMessagesClosed": {
+    "description": "331 The job is over, so nobody can write."
+  },
+  "hsWrite": "Write a message",
+  "@hsWrite": {
+    "description": "331 Hint where a message is written."
+  },
+  "hsHowWas": "How was {name}?",
+  "@hsHowWas": {
+    "description": "331 Asks for a rating. {name}: first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hsRateHint": "Anything to add? (optional)",
+  "@hsRateHint": {
+    "description": "331 Hint: words with a rating."
+  },
+  "hsSendRating": "Send rating",
+  "@hsSendRating": {
+    "description": "331 Sends the rating."
+  },
+  "hsThanks": "Thank you",
+  "@hsThanks": {
+    "description": "331 After a rating."
+  },
+  "hsPayNow": "Pay {price}",
+  "@hsPayNow": {
+    "description": "331 Pays the job by card.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "hsPaid": "Paid",
+  "@hsPaid": {
+    "description": "331 The job is paid."
+  },
+  "hsNotPaid": "Not paid yet",
+  "@hsNotPaid": {
+    "description": "331 The job isn't paid yet."
+  },
+  "hsWarrantyUntil": "Under warranty until {date}",
+  "@hsWarrantyUntil": {
+    "description": "331 The job's warranty.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hsWarrantyOver": "The warranty is over",
+  "@hsWarrantyOver": {
+    "description": "331 The warranty is over."
+  },
+  "hsWarrantyJob": "Free, under warranty",
+  "@hsWarrantyJob": {
+    "description": "331 A job done again, free."
+  },
+  "hsRepairAgain": "Repair it again, free",
+  "@hsRepairAgain": {
+    "description": "331 Asks for the job again under its warranty."
+  },
+  "hsRepairHint": "What happened again?",
+  "@hsRepairHint": {
+    "description": "331 Hint: what broke again."
+  },
+  "hsComplain": "File a complaint",
+  "@hsComplain": {
+    "description": "331 Complains to the company about a job."
+  },
+  "hsComplainHint": "Tell the company what happened",
+  "@hsComplainHint": {
+    "description": "331 Hint: what went wrong."
+  },
+  "hsComplaintSent": "The company has your complaint",
+  "@hsComplaintSent": {
+    "description": "331 After a complaint."
+  },
+  "hsComplaintOpen": "Your complaint is being looked at",
+  "@hsComplaintOpen": {
+    "description": "331 A complaint without an answer yet."
+  },
+  "hsComplaintReply": "The company's answer",
+  "@hsComplaintReply": {
+    "description": "331 Above the company's answer to a complaint."
+  },
+  "hsCallCompany": "Call the company",
+  "@hsCallCompany": {
+    "description": "331 Calls the company."
+  },
+  "hsOrdersEmpty": "What you ask for will be here, with its warranty.",
+  "@hsOrdersEmpty": {
+    "description": "331 No requests yet."
   }
 }

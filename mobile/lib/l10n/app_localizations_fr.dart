@@ -15312,4 +15312,328 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get realtyOffice => 'Nous contacter';
+
+  @override
+  String get hsTabHome => 'Services';
+
+  @override
+  String get hsTabOrders => 'Mes demandes';
+
+  @override
+  String get hsTabWork => 'Mon travail';
+
+  @override
+  String get hsYourAddress => 'Votre adresse';
+
+  @override
+  String get hsSetAddress => 'Indiquez votre adresse';
+
+  @override
+  String get hsChangeAddress => 'Changer d\'adresse';
+
+  @override
+  String hsNearestJob(String job) {
+    return '$job le plus proche';
+  }
+
+  @override
+  String get hsNearYou => 'Les plus proches';
+
+  @override
+  String get hsTopRated => 'Les mieux notés';
+
+  @override
+  String get hsNew => 'Nouveau';
+
+  @override
+  String hsMeters(String m) {
+    return '$m m';
+  }
+
+  @override
+  String get hsAway => 'de distance';
+
+  @override
+  String get hsNotServed => 'Nous n\'intervenons pas encore à cette adresse.';
+
+  @override
+  String get hsNobodyNear =>
+      'Personne n\'est disponible près de cette adresse pour le moment.';
+
+  @override
+  String get hsConfirmAddress => 'Confirmer l\'adresse';
+
+  @override
+  String get hsMoveMap => 'Déplacez la carte jusqu\'à votre porte';
+
+  @override
+  String get hsSearchStreet => 'Chercher une rue';
+
+  @override
+  String get hsNoStreet => 'Aucun lieu de ce nom';
+
+  @override
+  String get hsDoor => 'Étage, appartement ou repère';
+
+  @override
+  String get hsWhatProblem => 'Quel est le problème ?';
+
+  @override
+  String get hsWhichService => 'De quoi avez-vous besoin ?';
+
+  @override
+  String get hsOtherProblem => 'Autre chose';
+
+  @override
+  String get hsDescribe => 'Décrivez-le en quelques mots';
+
+  @override
+  String get hsSend => 'Envoyer la demande';
+
+  @override
+  String get hsAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get hsCamera => 'Prendre une photo';
+
+  @override
+  String get hsGallery => 'Choisir dans les photos';
+
+  @override
+  String get hsNow => 'Maintenant';
+
+  @override
+  String get hsWhen => 'Quand ?';
+
+  @override
+  String get hsDayOver => 'Plus rien aujourd\'hui. Choisissez un autre jour.';
+
+  @override
+  String hsFirstTo(String name) {
+    return '$name la reçoit en premier';
+  }
+
+  @override
+  String get hsCash => 'Espèces';
+
+  @override
+  String get hsCard => 'Carte';
+
+  @override
+  String hsAskFor(String name) {
+    return 'Demander $name';
+  }
+
+  @override
+  String get hsWorks => 'Photo d\'un travail précédent';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avis',
+      one: 'avis',
+      zero: 'pas encore d\'avis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'interventions',
+      one: 'intervention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsPrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'offres',
+      one: 'offre',
+      zero: 'offre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsAsking =>
+      'Nous avons demandé aux plus proches. Leurs prix arriveront ici.';
+
+  @override
+  String hsUntil(String time) {
+    return 'Les prix arrivent jusqu\'à $time';
+  }
+
+  @override
+  String get hsTagNearest => 'Le plus proche';
+
+  @override
+  String get hsTagCheapest => 'Le moins cher';
+
+  @override
+  String get hsTagRated => 'Le mieux noté';
+
+  @override
+  String hsChoosePrice(String price) {
+    return 'Choisir $price';
+  }
+
+  @override
+  String get hsArrival => 'Arrive dans';
+
+  @override
+  String get hsWarranty => 'Garantie';
+
+  @override
+  String get hsPaying => 'Payé après';
+
+  @override
+  String hsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'minutes',
+      one: 'minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsCancelRequest => 'Annuler la demande';
+
+  @override
+  String get hsCancelSure => 'Annuler cette demande ?';
+
+  @override
+  String get hsWaitingPrices => 'En attente des prix';
+
+  @override
+  String hsChosen(String name) {
+    return '$name se prépare';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name est en route';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name est à la porte';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name est au travail';
+  }
+
+  @override
+  String get hsDone => 'Terminé';
+
+  @override
+  String get hsCancelled => 'Annulée';
+
+  @override
+  String get hsExpired => 'Personne n\'a répondu à temps';
+
+  @override
+  String get hsAskAgain => 'Redemander';
+
+  @override
+  String get hsMessage => 'Message';
+
+  @override
+  String get hsMessages => 'Messages';
+
+  @override
+  String get hsMessagesEmpty =>
+      'Écrivez ce qui peut aider : l\'entrée, le parking, l\'étage.';
+
+  @override
+  String get hsMessagesClosed =>
+      'Le travail est terminé, la conversation est fermée.';
+
+  @override
+  String get hsWrite => 'Écrire un message';
+
+  @override
+  String hsHowWas(String name) {
+    return 'Comment était $name ?';
+  }
+
+  @override
+  String get hsRateHint => 'Quelque chose à ajouter ? (facultatif)';
+
+  @override
+  String get hsSendRating => 'Envoyer l\'avis';
+
+  @override
+  String get hsThanks => 'Merci';
+
+  @override
+  String hsPayNow(String price) {
+    return 'Payer $price';
+  }
+
+  @override
+  String get hsPaid => 'Payé';
+
+  @override
+  String get hsNotPaid => 'Pas encore payé';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return 'Sous garantie jusqu\'au $date';
+  }
+
+  @override
+  String get hsWarrantyOver => 'La garantie est terminée';
+
+  @override
+  String get hsWarrantyJob => 'Gratuit, sous garantie';
+
+  @override
+  String get hsRepairAgain => 'Réparer à nouveau, gratuitement';
+
+  @override
+  String get hsRepairHint => 'Que s\'est-il passé à nouveau ?';
+
+  @override
+  String get hsComplain => 'Déposer une réclamation';
+
+  @override
+  String get hsComplainHint => 'Dites à l\'entreprise ce qui s\'est passé';
+
+  @override
+  String get hsComplaintSent => 'L\'entreprise a reçu votre réclamation';
+
+  @override
+  String get hsComplaintOpen => 'Votre réclamation est en cours d\'examen';
+
+  @override
+  String get hsComplaintReply => 'La réponse de l\'entreprise';
+
+  @override
+  String get hsCallCompany => 'Appeler l\'entreprise';
+
+  @override
+  String get hsOrdersEmpty => 'Vos demandes seront ici, avec leur garantie.';
 }

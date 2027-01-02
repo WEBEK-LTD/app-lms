@@ -1667,6 +1667,8 @@ export function notificationJson(n: HostedNotification, readAt: Date | null) {
     // 310 The visit or the contract a real estate company's update is about.
     ...(n.data?.viewing_id ? { viewing_id: numberOf(n.data.viewing_id) } : {}),
     ...(n.data?.contract_id ? { contract_id: numberOf(n.data.contract_id) } : {}),
+    ...(n.data?.service_request_id ? { service_request_id: numberOf(n.data.service_request_id) } : {}),
+    ...(n.data?.service_about ? { service_about: n.data.service_about } : {}),
     // 289.16 The group a group buying update is about, and what happened.
     ...(n.data?.group_id ? { group_id: numberOf(n.data.group_id) } : {}),
     ...(n.data?.group_event ? { group_event: n.data.group_event } : {}),

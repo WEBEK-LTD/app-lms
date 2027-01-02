@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'market_api_models.dart';
 import 'travel_models.dart';
+import 'home_service_models.dart';
 import 'realty_models.dart';
 import 'showroom_models.dart';
 import 'screens_models.dart';
@@ -52,6 +53,7 @@ class AppConfig {
     this.travel,
     this.showroom,
     this.realty,
+    this.homeServices,
     this.taxi,
     this.vertical,
     this.shareBaseUrl,
@@ -91,6 +93,7 @@ class AppConfig {
     travel: optObject(json, 'travel', TravelConfig.fromJson),
     showroom: optObject(json, 'showroom', ShowroomConfig.fromJson),
     realty: optObject(json, 'realty', RealtyConfig.fromJson),
+    homeServices: optObject(json, 'home_services', HsConfig.fromJson),
     taxi: optObject(json, 'taxi', TaxiConfig.fromJson),
     vertical: AppVertical.fromWire(json['vertical']),
     shareBaseUrl: _shareBase(json['links']),
@@ -253,6 +256,9 @@ class AppConfig {
   /// 310 A real estate company: its office, and whether visits are booked in
   /// the app.
   final RealtyConfig? realty;
+
+  /// 331 The home services company; null when it isn't one.
+  final HsConfig? homeServices;
 
   /// 105.9 A live taxi app: its map and live database (its rides are [rides]).
   final TaxiConfig? taxi;

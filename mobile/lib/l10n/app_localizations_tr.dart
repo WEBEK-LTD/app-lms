@@ -15068,4 +15068,300 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get realtyOffice => 'Bize ulaşın';
+
+  @override
+  String get hsTabHome => 'Hizmetler';
+
+  @override
+  String get hsTabOrders => 'Taleplerim';
+
+  @override
+  String get hsTabWork => 'İşlerim';
+
+  @override
+  String get hsYourAddress => 'Adresiniz';
+
+  @override
+  String get hsSetAddress => 'Adresinizi belirleyin';
+
+  @override
+  String get hsChangeAddress => 'Adresi değiştir';
+
+  @override
+  String hsNearestJob(String job) {
+    return 'En yakın $job';
+  }
+
+  @override
+  String get hsNearYou => 'Size en yakın';
+
+  @override
+  String get hsTopRated => 'En yüksek puanlı';
+
+  @override
+  String get hsNew => 'Yeni';
+
+  @override
+  String hsMeters(String m) {
+    return '$m m';
+  }
+
+  @override
+  String get hsAway => 'uzaklık';
+
+  @override
+  String get hsNotServed => 'Bu adreste henüz hizmet vermiyoruz.';
+
+  @override
+  String get hsNobodyNear => 'Şu anda bu adresin yakınında müsait kimse yok.';
+
+  @override
+  String get hsConfirmAddress => 'Adresi onayla';
+
+  @override
+  String get hsMoveMap => 'Haritayı kapınıza getirin';
+
+  @override
+  String get hsSearchStreet => 'Sokak arayın';
+
+  @override
+  String get hsNoStreet => 'Bu isimde bir yer yok';
+
+  @override
+  String get hsDoor => 'Kat, daire veya tarif';
+
+  @override
+  String get hsWhatProblem => 'Sorun nedir?';
+
+  @override
+  String get hsWhichService => 'Neye ihtiyacınız var?';
+
+  @override
+  String get hsOtherProblem => 'Başka bir şey';
+
+  @override
+  String get hsDescribe => 'Birkaç kelimeyle anlatın';
+
+  @override
+  String get hsSend => 'Talebi gönder';
+
+  @override
+  String get hsAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get hsCamera => 'Fotoğraf çek';
+
+  @override
+  String get hsGallery => 'Fotoğraflardan seç';
+
+  @override
+  String get hsNow => 'Şimdi';
+
+  @override
+  String get hsWhen => 'Ne zaman?';
+
+  @override
+  String get hsDayOver => 'Bugün için saat kalmadı. Başka bir gün seçin.';
+
+  @override
+  String hsFirstTo(String name) {
+    return 'Önce $name alır';
+  }
+
+  @override
+  String get hsCash => 'Nakit';
+
+  @override
+  String get hsCard => 'Kart';
+
+  @override
+  String hsAskFor(String name) {
+    return '$name iste';
+  }
+
+  @override
+  String get hsWorks => 'Önceki işten fotoğraf';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puan',
+      zero: 'henüz puan yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    return 'iş';
+  }
+
+  @override
+  String hsPrices(int count) {
+    return 'teklif';
+  }
+
+  @override
+  String get hsAsking =>
+      'Size en yakın kişilere sorduk. Fiyatları buraya gelecek.';
+
+  @override
+  String hsUntil(String time) {
+    return 'Fiyatlar $time saatine kadar gelir';
+  }
+
+  @override
+  String get hsTagNearest => 'Size en yakın';
+
+  @override
+  String get hsTagCheapest => 'En düşük fiyat';
+
+  @override
+  String get hsTagRated => 'En yüksek puanlı';
+
+  @override
+  String hsChoosePrice(String price) {
+    return '$price seç';
+  }
+
+  @override
+  String get hsArrival => 'Varış';
+
+  @override
+  String get hsWarranty => 'Garanti';
+
+  @override
+  String get hsPaying => 'İş sonrası ödeme';
+
+  @override
+  String hsDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    return 'dakika';
+  }
+
+  @override
+  String get hsCancelRequest => 'Talebi iptal et';
+
+  @override
+  String get hsCancelSure => 'Talep iptal edilsin mi?';
+
+  @override
+  String get hsWaitingPrices => 'Fiyatlar bekleniyor';
+
+  @override
+  String hsChosen(String name) {
+    return '$name hazırlanıyor';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name yolda';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name kapıda';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name çalışıyor';
+  }
+
+  @override
+  String get hsDone => 'Tamamlandı';
+
+  @override
+  String get hsCancelled => 'İptal edildi';
+
+  @override
+  String get hsExpired => 'Zamanında yanıt gelmedi';
+
+  @override
+  String get hsAskAgain => 'Tekrar sor';
+
+  @override
+  String get hsMessage => 'Mesaj';
+
+  @override
+  String get hsMessages => 'Mesajlar';
+
+  @override
+  String get hsMessagesEmpty =>
+      'Yardımcı olacak her şeyi yazın: giriş, park yeri, kat.';
+
+  @override
+  String get hsMessagesClosed => 'İş bitti, bu yüzden konuşma kapandı.';
+
+  @override
+  String get hsWrite => 'Mesaj yazın';
+
+  @override
+  String hsHowWas(String name) {
+    return '$name nasıldı?';
+  }
+
+  @override
+  String get hsRateHint => 'Eklemek istediğiniz bir şey var mı? (isteğe bağlı)';
+
+  @override
+  String get hsSendRating => 'Puanı gönder';
+
+  @override
+  String get hsThanks => 'Teşekkürler';
+
+  @override
+  String hsPayNow(String price) {
+    return '$price öde';
+  }
+
+  @override
+  String get hsPaid => 'Ödendi';
+
+  @override
+  String get hsNotPaid => 'Henüz ödenmedi';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return '$date tarihine kadar garantili';
+  }
+
+  @override
+  String get hsWarrantyOver => 'Garanti süresi doldu';
+
+  @override
+  String get hsWarrantyJob => 'Garanti kapsamında ücretsiz';
+
+  @override
+  String get hsRepairAgain => 'Ücretsiz tekrar onar';
+
+  @override
+  String get hsRepairHint => 'Tekrar ne oldu?';
+
+  @override
+  String get hsComplain => 'Şikayette bulun';
+
+  @override
+  String get hsComplainHint => 'Şirkete ne olduğunu anlatın';
+
+  @override
+  String get hsComplaintSent => 'Şikayetiniz şirkete ulaştı';
+
+  @override
+  String get hsComplaintOpen => 'Şikayetiniz inceleniyor';
+
+  @override
+  String get hsComplaintReply => 'Şirketin yanıtı';
+
+  @override
+  String get hsCallCompany => 'Şirketi ara';
+
+  @override
+  String get hsOrdersEmpty => 'Talepleriniz garantisiyle burada olacak.';
 }

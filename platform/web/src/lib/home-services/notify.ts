@@ -142,7 +142,7 @@ export function tellCustomer(deps: TellDeps, order: HsOrder, news: HsCustomerNew
   if (userId === null) return Promise.resolve(0);
   return safely(async () => {
     const lang = asLang(order.lang) ?? (await appCustomerLang(deps.store, deps.app.id));
-    return deliver(notifyDeps(deps), userId, customerWords(news, lang, who, what ?? `${order.problem} · ${orderReference(order)}`), { type: "home_service_update", order_id: String(order.id), ...(news === "message" ? { about: "message" } : {}) }, true);
+    return deliver(notifyDeps(deps), userId, customerWords(news, lang, who, what ?? `${order.problem} · ${orderReference(order)}`), { type: "home_service_update", service_request_id: String(order.id), ...(news === "message" ? { service_about: "message" } : {}) }, true);
   });
 }
 
@@ -153,7 +153,7 @@ export function tellPro(deps: TellDeps, pro: Pick<HsPro, "userId" | "phone">, ne
     if (userId === null || userId === order?.userId) return 0;
     const devices = await deps.store.listHostedPushDevices(deps.app.id, [userId], "customers");
     const lang = asLang(devices[0]?.language) ?? (await appCustomerLang(deps.store, deps.app.id));
-    return deliver(notifyDeps(deps), userId, proWords(news, lang, who, what ?? order?.problem ?? ""), { type: "home_service_job", ...(order ? { order_id: String(order.id) } : {}), ...(news === "message" ? { about: "message" } : {}) }, false);
+    return deliver(notifyDeps(deps), userId, proWords(news, lang, who, what ?? order?.problem ?? ""), { type: "home_service_job", ...(order ? { service_request_id: String(order.id) } : {}), ...(news === "message" ? { service_about: "message" } : {}) }, false);
   });
 }
 

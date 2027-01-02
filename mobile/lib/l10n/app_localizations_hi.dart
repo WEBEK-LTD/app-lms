@@ -15183,4 +15183,299 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get realtyOffice => 'हमसे बात करें';
+
+  @override
+  String get hsTabHome => 'सेवाएँ';
+
+  @override
+  String get hsTabOrders => 'मेरे अनुरोध';
+
+  @override
+  String get hsTabWork => 'मेरा काम';
+
+  @override
+  String get hsYourAddress => 'आपका पता';
+
+  @override
+  String get hsSetAddress => 'अपना पता चुनें';
+
+  @override
+  String get hsChangeAddress => 'पता बदलें';
+
+  @override
+  String hsNearestJob(String job) {
+    return 'सबसे नज़दीकी $job';
+  }
+
+  @override
+  String get hsNearYou => 'आपके सबसे पास';
+
+  @override
+  String get hsTopRated => 'सबसे अच्छी रेटिंग';
+
+  @override
+  String get hsNew => 'नया';
+
+  @override
+  String hsMeters(String m) {
+    return '$m मी';
+  }
+
+  @override
+  String get hsAway => 'दूर';
+
+  @override
+  String get hsNotServed => 'हम अभी इस पते पर सेवा नहीं देते।';
+
+  @override
+  String get hsNobodyNear => 'अभी इस पते के पास कोई उपलब्ध नहीं है।';
+
+  @override
+  String get hsConfirmAddress => 'पता पक्का करें';
+
+  @override
+  String get hsMoveMap => 'नक्शे को अपने दरवाज़े तक ले जाएँ';
+
+  @override
+  String get hsSearchStreet => 'सड़क खोजें';
+
+  @override
+  String get hsNoStreet => 'इस नाम की कोई जगह नहीं';
+
+  @override
+  String get hsDoor => 'मंज़िल, फ़्लैट या पहचान';
+
+  @override
+  String get hsWhatProblem => 'क्या समस्या है?';
+
+  @override
+  String get hsWhichService => 'आपको क्या चाहिए?';
+
+  @override
+  String get hsOtherProblem => 'कुछ और';
+
+  @override
+  String get hsDescribe => 'कुछ शब्दों में बताएँ';
+
+  @override
+  String get hsSend => 'अनुरोध भेजें';
+
+  @override
+  String get hsAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get hsCamera => 'फ़ोटो खींचें';
+
+  @override
+  String get hsGallery => 'फ़ोटो में से चुनें';
+
+  @override
+  String get hsNow => 'अभी';
+
+  @override
+  String get hsWhen => 'कब?';
+
+  @override
+  String get hsDayOver => 'आज का समय खत्म। दूसरा दिन चुनें।';
+
+  @override
+  String hsFirstTo(String name) {
+    return 'पहले $name को मिलेगा';
+  }
+
+  @override
+  String get hsCash => 'नकद';
+
+  @override
+  String get hsCard => 'कार्ड';
+
+  @override
+  String hsAskFor(String name) {
+    return '$name को बुलाएँ';
+  }
+
+  @override
+  String get hsWorks => 'पिछले काम की फ़ोटो';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रेटिंग',
+      zero: 'अभी कोई रेटिंग नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    return 'काम';
+  }
+
+  @override
+  String hsPrices(int count) {
+    return 'कीमतें';
+  }
+
+  @override
+  String get hsAsking =>
+      'हमने आपके सबसे पास वालों से पूछा है। उनकी कीमतें यहाँ आएँगी।';
+
+  @override
+  String hsUntil(String time) {
+    return 'कीमतें $time तक आएँगी';
+  }
+
+  @override
+  String get hsTagNearest => 'सबसे पास';
+
+  @override
+  String get hsTagCheapest => 'सबसे कम कीमत';
+
+  @override
+  String get hsTagRated => 'सबसे अच्छी रेटिंग';
+
+  @override
+  String hsChoosePrice(String price) {
+    return '$price चुनें';
+  }
+
+  @override
+  String get hsArrival => 'पहुँचेंगे';
+
+  @override
+  String get hsWarranty => 'वारंटी';
+
+  @override
+  String get hsPaying => 'काम के बाद भुगतान';
+
+  @override
+  String hsDays(int count) {
+    return '$count दिन';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    return 'मिनट';
+  }
+
+  @override
+  String get hsCancelRequest => 'अनुरोध रद्द करें';
+
+  @override
+  String get hsCancelSure => 'यह अनुरोध रद्द करें?';
+
+  @override
+  String get hsWaitingPrices => 'कीमतों का इंतज़ार';
+
+  @override
+  String hsChosen(String name) {
+    return '$name तैयार हो रहे हैं';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name रास्ते में हैं';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name दरवाज़े पर हैं';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name काम कर रहे हैं';
+  }
+
+  @override
+  String get hsDone => 'काम पूरा';
+
+  @override
+  String get hsCancelled => 'रद्द';
+
+  @override
+  String get hsExpired => 'समय पर किसी ने जवाब नहीं दिया';
+
+  @override
+  String get hsAskAgain => 'फिर से पूछें';
+
+  @override
+  String get hsMessage => 'संदेश';
+
+  @override
+  String get hsMessages => 'संदेश';
+
+  @override
+  String get hsMessagesEmpty => 'जो मदद करे वह लिखें: गेट, पार्किंग, मंज़िल।';
+
+  @override
+  String get hsMessagesClosed => 'काम पूरा हो गया है, इसलिए बातचीत बंद है।';
+
+  @override
+  String get hsWrite => 'संदेश लिखें';
+
+  @override
+  String hsHowWas(String name) {
+    return '$name का काम कैसा रहा?';
+  }
+
+  @override
+  String get hsRateHint => 'कुछ और कहना है? (वैकल्पिक)';
+
+  @override
+  String get hsSendRating => 'रेटिंग भेजें';
+
+  @override
+  String get hsThanks => 'धन्यवाद';
+
+  @override
+  String hsPayNow(String price) {
+    return '$price चुकाएँ';
+  }
+
+  @override
+  String get hsPaid => 'भुगतान हो गया';
+
+  @override
+  String get hsNotPaid => 'अभी भुगतान बाकी';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return '$date तक वारंटी में';
+  }
+
+  @override
+  String get hsWarrantyOver => 'वारंटी खत्म';
+
+  @override
+  String get hsWarrantyJob => 'वारंटी में मुफ़्त';
+
+  @override
+  String get hsRepairAgain => 'फिर से मुफ़्त ठीक करवाएँ';
+
+  @override
+  String get hsRepairHint => 'फिर क्या हुआ?';
+
+  @override
+  String get hsComplain => 'शिकायत करें';
+
+  @override
+  String get hsComplainHint => 'कंपनी को बताएँ क्या हुआ';
+
+  @override
+  String get hsComplaintSent => 'कंपनी को आपकी शिकायत मिल गई';
+
+  @override
+  String get hsComplaintOpen => 'आपकी शिकायत देखी जा रही है';
+
+  @override
+  String get hsComplaintReply => 'कंपनी का जवाब';
+
+  @override
+  String get hsCallCompany => 'कंपनी को कॉल करें';
+
+  @override
+  String get hsOrdersEmpty => 'आपके अनुरोध वारंटी के साथ यहाँ होंगे।';
 }

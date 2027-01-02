@@ -15603,4 +15603,332 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get realtyOffice => 'تواصل معنا';
+
+  @override
+  String get hsTabHome => 'الخدمات';
+
+  @override
+  String get hsTabOrders => 'طلباتي';
+
+  @override
+  String get hsTabWork => 'عملي';
+
+  @override
+  String get hsYourAddress => 'عنوانك';
+
+  @override
+  String get hsSetAddress => 'حدّد عنوانك';
+
+  @override
+  String get hsChangeAddress => 'غيّر العنوان';
+
+  @override
+  String hsNearestJob(String job) {
+    return 'أقرب $job';
+  }
+
+  @override
+  String get hsNearYou => 'الأقرب إليك';
+
+  @override
+  String get hsTopRated => 'الأعلى تقييمًا';
+
+  @override
+  String get hsNew => 'جديد';
+
+  @override
+  String hsMeters(String m) {
+    return '$m م';
+  }
+
+  @override
+  String get hsAway => 'المسافة';
+
+  @override
+  String get hsNotServed => 'لا نعمل في هذا العنوان بعد.';
+
+  @override
+  String get hsNobodyNear => 'لا يوجد أحد متاح قرب هذا العنوان الآن.';
+
+  @override
+  String get hsConfirmAddress => 'تأكيد العنوان';
+
+  @override
+  String get hsMoveMap => 'حرّك الخريطة حتى باب بيتك';
+
+  @override
+  String get hsSearchStreet => 'ابحث عن شارع';
+
+  @override
+  String get hsNoStreet => 'لا يوجد مكان بهذا الاسم';
+
+  @override
+  String get hsDoor => 'الدور أو الشقة أو علامة مميزة';
+
+  @override
+  String get hsWhatProblem => 'ما المشكلة؟';
+
+  @override
+  String get hsWhichService => 'ما الذي تحتاجه؟';
+
+  @override
+  String get hsOtherProblem => 'شيء آخر';
+
+  @override
+  String get hsDescribe => 'صِفها في كلمات قليلة';
+
+  @override
+  String get hsSend => 'أرسل الطلب';
+
+  @override
+  String get hsAddPhoto => 'أضف صورة';
+
+  @override
+  String get hsCamera => 'التقط صورة';
+
+  @override
+  String get hsGallery => 'اختر من الصور';
+
+  @override
+  String get hsNow => 'الآن';
+
+  @override
+  String get hsWhen => 'متى؟';
+
+  @override
+  String get hsDayOver => 'انتهى اليوم. اختر يومًا آخر.';
+
+  @override
+  String hsFirstTo(String name) {
+    return 'يصل إلى $name أولًا';
+  }
+
+  @override
+  String get hsCash => 'نقدًا';
+
+  @override
+  String get hsCard => 'بطاقة';
+
+  @override
+  String hsAskFor(String name) {
+    return 'اطلب $name';
+  }
+
+  @override
+  String get hsWorks => 'صورة من أعمال سابقة';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييمًا',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا تقييم بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عملًا',
+      few: 'أعمال',
+      one: 'عمل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsPrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرضًا',
+      few: 'عروض',
+      two: 'عرضان',
+      one: 'عرض',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsAsking => 'سألنا الأقرب إليك. ستصلك أسعارهم هنا.';
+
+  @override
+  String hsUntil(String time) {
+    return 'تصل الأسعار حتى $time';
+  }
+
+  @override
+  String get hsTagNearest => 'الأقرب إليك';
+
+  @override
+  String get hsTagCheapest => 'الأقل سعرًا';
+
+  @override
+  String get hsTagRated => 'الأعلى تقييمًا';
+
+  @override
+  String hsChoosePrice(String price) {
+    return 'اختر $price';
+  }
+
+  @override
+  String get hsArrival => 'الوصول خلال';
+
+  @override
+  String get hsWarranty => 'الضمان';
+
+  @override
+  String get hsPaying => 'الدفع بعد العمل';
+
+  @override
+  String hsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دقيقة',
+      few: 'دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsCancelRequest => 'إلغاء الطلب';
+
+  @override
+  String get hsCancelSure => 'هل تريد إلغاء الطلب؟';
+
+  @override
+  String get hsWaitingPrices => 'في انتظار الأسعار';
+
+  @override
+  String hsChosen(String name) {
+    return '$name يستعد للمجيء';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name في الطريق إليك';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name عند الباب';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name يعمل الآن';
+  }
+
+  @override
+  String get hsDone => 'تم العمل';
+
+  @override
+  String get hsCancelled => 'أُلغي الطلب';
+
+  @override
+  String get hsExpired => 'لم يرد أحد في الوقت المحدد';
+
+  @override
+  String get hsAskAgain => 'اطلب مرة أخرى';
+
+  @override
+  String get hsMessage => 'راسله';
+
+  @override
+  String get hsMessages => 'الرسائل';
+
+  @override
+  String get hsMessagesEmpty => 'اكتب ما يفيد: المدخل، الموقف، الدور.';
+
+  @override
+  String get hsMessagesClosed => 'انتهى العمل، لذلك أُغلقت المحادثة.';
+
+  @override
+  String get hsWrite => 'اكتب رسالة';
+
+  @override
+  String hsHowWas(String name) {
+    return 'كيف كان $name؟';
+  }
+
+  @override
+  String get hsRateHint => 'هل تريد إضافة شيء؟ (اختياري)';
+
+  @override
+  String get hsSendRating => 'أرسل التقييم';
+
+  @override
+  String get hsThanks => 'شكرًا لك';
+
+  @override
+  String hsPayNow(String price) {
+    return 'ادفع $price';
+  }
+
+  @override
+  String get hsPaid => 'مدفوع';
+
+  @override
+  String get hsNotPaid => 'لم يُدفع بعد';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return 'تحت الضمان حتى $date';
+  }
+
+  @override
+  String get hsWarrantyOver => 'انتهى الضمان';
+
+  @override
+  String get hsWarrantyJob => 'مجانًا ضمن الضمان';
+
+  @override
+  String get hsRepairAgain => 'أصلحه مجددًا مجانًا';
+
+  @override
+  String get hsRepairHint => 'ما الذي تكرر؟';
+
+  @override
+  String get hsComplain => 'قدّم شكوى';
+
+  @override
+  String get hsComplainHint => 'أخبر الشركة بما حدث';
+
+  @override
+  String get hsComplaintSent => 'وصلت شكواك إلى الشركة';
+
+  @override
+  String get hsComplaintOpen => 'تجري مراجعة شكواك';
+
+  @override
+  String get hsComplaintReply => 'رد الشركة';
+
+  @override
+  String get hsCallCompany => 'اتصل بالشركة';
+
+  @override
+  String get hsOrdersEmpty => 'ستجد هنا ما تطلبه مع ضمانه.';
 }

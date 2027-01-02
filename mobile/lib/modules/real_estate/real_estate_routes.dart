@@ -92,6 +92,9 @@ final realEstateModule = AppModule(
     BuiltInScreen.realtySearch ||
     BuiltInScreen.realtySaved ||
     BuiltInScreen.myRealty ||
+    BuiltInScreen.hsHome ||
+    BuiltInScreen.hsOrders ||
+    BuiltInScreen.hsWork ||
     BuiltInScreen.club ||
     BuiltInScreen.foodOrders ||
     BuiltInScreen.restaurant ||

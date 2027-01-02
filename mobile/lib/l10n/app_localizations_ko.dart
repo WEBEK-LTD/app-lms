@@ -14748,4 +14748,298 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get realtyOffice => '문의하기';
+
+  @override
+  String get hsTabHome => '서비스';
+
+  @override
+  String get hsTabOrders => '내 요청';
+
+  @override
+  String get hsTabWork => '내 작업';
+
+  @override
+  String get hsYourAddress => '내 주소';
+
+  @override
+  String get hsSetAddress => '주소 설정';
+
+  @override
+  String get hsChangeAddress => '주소 변경';
+
+  @override
+  String hsNearestJob(String job) {
+    return '가장 가까운 $job';
+  }
+
+  @override
+  String get hsNearYou => '가장 가까운 기사';
+
+  @override
+  String get hsTopRated => '평점이 높은 기사';
+
+  @override
+  String get hsNew => '신규';
+
+  @override
+  String hsMeters(String m) {
+    return '${m}m';
+  }
+
+  @override
+  String get hsAway => '거리';
+
+  @override
+  String get hsNotServed => '아직 이 주소는 서비스 지역이 아닙니다.';
+
+  @override
+  String get hsNobodyNear => '지금 이 주소 근처에 가능한 기사가 없습니다.';
+
+  @override
+  String get hsConfirmAddress => '주소 확인';
+
+  @override
+  String get hsMoveMap => '지도를 현관 앞으로 옮기세요';
+
+  @override
+  String get hsSearchStreet => '거리 검색';
+
+  @override
+  String get hsNoStreet => '해당 이름의 장소가 없습니다';
+
+  @override
+  String get hsDoor => '층, 호수 또는 위치 안내';
+
+  @override
+  String get hsWhatProblem => '어떤 문제인가요?';
+
+  @override
+  String get hsWhichService => '무엇이 필요하세요?';
+
+  @override
+  String get hsOtherProblem => '기타';
+
+  @override
+  String get hsDescribe => '간단히 설명해 주세요';
+
+  @override
+  String get hsSend => '요청 보내기';
+
+  @override
+  String get hsAddPhoto => '사진 추가';
+
+  @override
+  String get hsCamera => '사진 찍기';
+
+  @override
+  String get hsGallery => '사진에서 선택';
+
+  @override
+  String get hsNow => '지금';
+
+  @override
+  String get hsWhen => '언제인가요?';
+
+  @override
+  String get hsDayOver => '오늘은 마감되었습니다. 다른 날을 선택하세요.';
+
+  @override
+  String hsFirstTo(String name) {
+    return '$name님에게 먼저 전달됩니다';
+  }
+
+  @override
+  String get hsCash => '현금';
+
+  @override
+  String get hsCard => '카드';
+
+  @override
+  String hsAskFor(String name) {
+    return '$name님에게 요청';
+  }
+
+  @override
+  String get hsWorks => '이전 작업 사진';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '평가 $count개',
+      zero: '아직 평가 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    return '건의 작업';
+  }
+
+  @override
+  String hsPrices(int count) {
+    return '건의 견적';
+  }
+
+  @override
+  String get hsAsking => '가까운 기사들에게 요청했습니다. 견적이 여기에 표시됩니다.';
+
+  @override
+  String hsUntil(String time) {
+    return '견적은 $time까지 도착합니다';
+  }
+
+  @override
+  String get hsTagNearest => '가장 가까움';
+
+  @override
+  String get hsTagCheapest => '최저가';
+
+  @override
+  String get hsTagRated => '최고 평점';
+
+  @override
+  String hsChoosePrice(String price) {
+    return '$price 선택';
+  }
+
+  @override
+  String get hsArrival => '도착까지';
+
+  @override
+  String get hsWarranty => '보증';
+
+  @override
+  String get hsPaying => '작업 후 결제';
+
+  @override
+  String hsDays(int count) {
+    return '$count일';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    return '분';
+  }
+
+  @override
+  String get hsCancelRequest => '요청 취소';
+
+  @override
+  String get hsCancelSure => '이 요청을 취소할까요?';
+
+  @override
+  String get hsWaitingPrices => '견적 대기 중';
+
+  @override
+  String hsChosen(String name) {
+    return '$name님이 준비 중입니다';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name님이 오고 있습니다';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name님이 도착했습니다';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name님이 작업 중입니다';
+  }
+
+  @override
+  String get hsDone => '완료';
+
+  @override
+  String get hsCancelled => '취소됨';
+
+  @override
+  String get hsExpired => '제시간에 응답이 없었습니다';
+
+  @override
+  String get hsAskAgain => '다시 요청';
+
+  @override
+  String get hsMessage => '메시지';
+
+  @override
+  String get hsMessages => '메시지';
+
+  @override
+  String get hsMessagesEmpty => '출입구, 주차, 층 등 도움이 될 내용을 적어 주세요.';
+
+  @override
+  String get hsMessagesClosed => '작업이 끝나 대화가 종료되었습니다.';
+
+  @override
+  String get hsWrite => '메시지 입력';
+
+  @override
+  String hsHowWas(String name) {
+    return '$name님은 어떠셨나요?';
+  }
+
+  @override
+  String get hsRateHint => '덧붙일 말씀이 있나요? (선택)';
+
+  @override
+  String get hsSendRating => '평가 보내기';
+
+  @override
+  String get hsThanks => '감사합니다';
+
+  @override
+  String hsPayNow(String price) {
+    return '$price 결제';
+  }
+
+  @override
+  String get hsPaid => '결제 완료';
+
+  @override
+  String get hsNotPaid => '미결제';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return '$date까지 보증';
+  }
+
+  @override
+  String get hsWarrantyOver => '보증 기간이 끝났습니다';
+
+  @override
+  String get hsWarrantyJob => '보증으로 무료';
+
+  @override
+  String get hsRepairAgain => '무료로 다시 수리';
+
+  @override
+  String get hsRepairHint => '어떤 문제가 다시 생겼나요?';
+
+  @override
+  String get hsComplain => '불만 접수';
+
+  @override
+  String get hsComplainHint => '무슨 일이 있었는지 회사에 알려주세요';
+
+  @override
+  String get hsComplaintSent => '회사에 불만이 접수되었습니다';
+
+  @override
+  String get hsComplaintOpen => '불만을 확인하고 있습니다';
+
+  @override
+  String get hsComplaintReply => '회사의 답변';
+
+  @override
+  String get hsCallCompany => '회사에 전화';
+
+  @override
+  String get hsOrdersEmpty => '요청과 보증이 여기에 표시됩니다.';
 }

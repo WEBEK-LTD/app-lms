@@ -41,13 +41,18 @@ enum AppType {
   carShowroom,
 
   /// 310 A real estate company: projects, homes, visits and contracts.
-  realty;
+  realty,
+
+  /// 331 A home services company: the nearest professionals, requests,
+  /// prices and jobs.
+  homeServices;
 
   /// The value as the build config writes it (`app_type`).
   String get wire => switch (this) {
     realEstate => 'real_estate',
     carShowroom => 'car_showroom',
     realty => 'realty',
+    homeServices => 'home_services',
     _ => name,
   };
 }

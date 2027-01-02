@@ -113,7 +113,10 @@ final foodModule = AppModule(
     BuiltInScreen.realtyHome ||
     BuiltInScreen.realtySearch ||
     BuiltInScreen.realtySaved ||
-    BuiltInScreen.myRealty => null,
+    BuiltInScreen.myRealty ||
+    BuiltInScreen.hsHome ||
+    BuiltInScreen.hsOrders ||
+    BuiltInScreen.hsWork => null,
   },
   routes: _pushedRoutes,
 );

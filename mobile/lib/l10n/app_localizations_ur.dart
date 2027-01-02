@@ -15204,4 +15204,299 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get realtyOffice => 'ہم سے بات کریں';
+
+  @override
+  String get hsTabHome => 'خدمات';
+
+  @override
+  String get hsTabOrders => 'میری درخواستیں';
+
+  @override
+  String get hsTabWork => 'میرا کام';
+
+  @override
+  String get hsYourAddress => 'آپ کا پتہ';
+
+  @override
+  String get hsSetAddress => 'اپنا پتہ مقرر کریں';
+
+  @override
+  String get hsChangeAddress => 'پتہ بدلیں';
+
+  @override
+  String hsNearestJob(String job) {
+    return 'قریب ترین $job';
+  }
+
+  @override
+  String get hsNearYou => 'آپ کے قریب ترین';
+
+  @override
+  String get hsTopRated => 'سب سے زیادہ ریٹنگ';
+
+  @override
+  String get hsNew => 'نیا';
+
+  @override
+  String hsMeters(String m) {
+    return '$m میٹر';
+  }
+
+  @override
+  String get hsAway => 'دور';
+
+  @override
+  String get hsNotServed => 'ہم ابھی اس پتے پر کام نہیں کرتے۔';
+
+  @override
+  String get hsNobodyNear => 'ابھی اس پتے کے قریب کوئی دستیاب نہیں۔';
+
+  @override
+  String get hsConfirmAddress => 'پتے کی تصدیق کریں';
+
+  @override
+  String get hsMoveMap => 'نقشے کو اپنے دروازے تک لے جائیں';
+
+  @override
+  String get hsSearchStreet => 'گلی تلاش کریں';
+
+  @override
+  String get hsNoStreet => 'اس نام کی کوئی جگہ نہیں';
+
+  @override
+  String get hsDoor => 'منزل، فلیٹ یا نشانی';
+
+  @override
+  String get hsWhatProblem => 'کیا مسئلہ ہے؟';
+
+  @override
+  String get hsWhichService => 'آپ کو کیا چاہیے؟';
+
+  @override
+  String get hsOtherProblem => 'کچھ اور';
+
+  @override
+  String get hsDescribe => 'چند لفظوں میں بتائیں';
+
+  @override
+  String get hsSend => 'درخواست بھیجیں';
+
+  @override
+  String get hsAddPhoto => 'تصویر شامل کریں';
+
+  @override
+  String get hsCamera => 'تصویر لیں';
+
+  @override
+  String get hsGallery => 'تصاویر میں سے چنیں';
+
+  @override
+  String get hsNow => 'ابھی';
+
+  @override
+  String get hsWhen => 'کب؟';
+
+  @override
+  String get hsDayOver => 'آج کا وقت ختم۔ کوئی اور دن چنیں۔';
+
+  @override
+  String hsFirstTo(String name) {
+    return 'پہلے $name کو ملے گی';
+  }
+
+  @override
+  String get hsCash => 'نقد';
+
+  @override
+  String get hsCard => 'کارڈ';
+
+  @override
+  String hsAskFor(String name) {
+    return '$name کو بلائیں';
+  }
+
+  @override
+  String get hsWorks => 'پچھلے کام کی تصویر';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ریٹنگز',
+      zero: 'ابھی کوئی ریٹنگ نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    return 'کام';
+  }
+
+  @override
+  String hsPrices(int count) {
+    return 'قیمتیں';
+  }
+
+  @override
+  String get hsAsking =>
+      'ہم نے آپ کے قریب ترین لوگوں سے پوچھا ہے۔ ان کی قیمتیں یہاں آئیں گی۔';
+
+  @override
+  String hsUntil(String time) {
+    return 'قیمتیں $time تک آئیں گی';
+  }
+
+  @override
+  String get hsTagNearest => 'قریب ترین';
+
+  @override
+  String get hsTagCheapest => 'سب سے کم قیمت';
+
+  @override
+  String get hsTagRated => 'سب سے زیادہ ریٹنگ';
+
+  @override
+  String hsChoosePrice(String price) {
+    return '$price چنیں';
+  }
+
+  @override
+  String get hsArrival => 'پہنچیں گے';
+
+  @override
+  String get hsWarranty => 'وارنٹی';
+
+  @override
+  String get hsPaying => 'کام کے بعد ادائیگی';
+
+  @override
+  String hsDays(int count) {
+    return '$count دن';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    return 'منٹ';
+  }
+
+  @override
+  String get hsCancelRequest => 'درخواست منسوخ کریں';
+
+  @override
+  String get hsCancelSure => 'یہ درخواست منسوخ کریں؟';
+
+  @override
+  String get hsWaitingPrices => 'قیمتوں کا انتظار';
+
+  @override
+  String hsChosen(String name) {
+    return '$name تیار ہو رہے ہیں';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name راستے میں ہیں';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name دروازے پر ہیں';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name کام کر رہے ہیں';
+  }
+
+  @override
+  String get hsDone => 'کام مکمل';
+
+  @override
+  String get hsCancelled => 'منسوخ';
+
+  @override
+  String get hsExpired => 'وقت پر کسی نے جواب نہیں دیا';
+
+  @override
+  String get hsAskAgain => 'دوبارہ پوچھیں';
+
+  @override
+  String get hsMessage => 'پیغام';
+
+  @override
+  String get hsMessages => 'پیغامات';
+
+  @override
+  String get hsMessagesEmpty => 'جو مدد کرے لکھیں: دروازہ، پارکنگ، منزل۔';
+
+  @override
+  String get hsMessagesClosed => 'کام ختم ہو گیا، اس لیے گفتگو بند ہے۔';
+
+  @override
+  String get hsWrite => 'پیغام لکھیں';
+
+  @override
+  String hsHowWas(String name) {
+    return '$name کا کام کیسا رہا؟';
+  }
+
+  @override
+  String get hsRateHint => 'کچھ اور کہنا ہے؟ (اختیاری)';
+
+  @override
+  String get hsSendRating => 'ریٹنگ بھیجیں';
+
+  @override
+  String get hsThanks => 'شکریہ';
+
+  @override
+  String hsPayNow(String price) {
+    return '$price ادا کریں';
+  }
+
+  @override
+  String get hsPaid => 'ادا شدہ';
+
+  @override
+  String get hsNotPaid => 'ابھی ادا نہیں ہوا';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return '$date تک وارنٹی میں';
+  }
+
+  @override
+  String get hsWarrantyOver => 'وارنٹی ختم ہو گئی';
+
+  @override
+  String get hsWarrantyJob => 'وارنٹی میں مفت';
+
+  @override
+  String get hsRepairAgain => 'دوبارہ مفت ٹھیک کروائیں';
+
+  @override
+  String get hsRepairHint => 'دوبارہ کیا ہوا؟';
+
+  @override
+  String get hsComplain => 'شکایت درج کریں';
+
+  @override
+  String get hsComplainHint => 'کمپنی کو بتائیں کیا ہوا';
+
+  @override
+  String get hsComplaintSent => 'کمپنی کو آپ کی شکایت مل گئی';
+
+  @override
+  String get hsComplaintOpen => 'آپ کی شکایت دیکھی جا رہی ہے';
+
+  @override
+  String get hsComplaintReply => 'کمپنی کا جواب';
+
+  @override
+  String get hsCallCompany => 'کمپنی کو کال کریں';
+
+  @override
+  String get hsOrdersEmpty => 'آپ کی درخواستیں وارنٹی کے ساتھ یہاں ہوں گی۔';
 }

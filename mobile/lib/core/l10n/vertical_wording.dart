@@ -47,6 +47,9 @@ enum AppKind {
 
   /// 310
   realty,
+
+  /// 331
+  homeServices,
 }
 
 /// 169 The app's kind: its type, its kind of business ([appVerticalOf]) and,
@@ -75,6 +78,7 @@ AppKind appKindOf(BuildConfigData build, AppConfig? config) {
     AppType.community => AppKind.community,
     AppType.carShowroom => AppKind.carShowroom,
     AppType.realty => AppKind.realty,
+    AppType.homeServices => AppKind.homeServices,
   };
 }
 
@@ -231,6 +235,7 @@ class VerticalWording {
     AppKind.community => l10n.noNotificationsMessageCommunity,
     AppKind.carShowroom => l10n.noNotificationsMessageShowroom,
     AppKind.realty => l10n.realtyMineEmpty,
+    AppKind.homeServices => l10n.hsOrdersEmpty,
   };
 
   /// "Update the app to keep learning", or to keep using it.

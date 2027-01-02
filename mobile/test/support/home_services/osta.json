@@ -1,0 +1,479 @@
+{
+ "app_name": {
+  "en": "Osta",
+  "ar": "الأسطى",
+  "tr": "Osta"
+ },
+ "screens": {
+  "sign_in": {
+   "style": "photo",
+   "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+   "title": {
+    "en": "What needs fixing?",
+    "ar": "ما الذي تعطّل؟",
+    "tr": "Ne bozuldu?"
+   },
+   "subtitle": {
+    "en": "The nearest professionals send you their prices in minutes.",
+    "ar": "أقرب الفنيين إليك يرسلون أسعارهم خلال دقائق.",
+    "tr": "Size en yakın ustalar tekliflerini dakikalar içinde gönderir."
+   },
+   "show_logo": true
+  },
+  "launch": {
+   "look": "signature",
+   "background": {
+    "type": "color",
+    "color": "#FFFFFF",
+    "from": null,
+    "to": null,
+    "direction": "vertical",
+    "image_url": null,
+    "overlay": null,
+    "text_color": "#000000"
+   },
+   "background_dark": {
+    "type": "color",
+    "color": "#000000",
+    "from": null,
+    "to": null,
+    "direction": "vertical",
+    "image_url": null,
+    "overlay": null,
+    "text_color": "#FFFFFF"
+   },
+   "logo": "icon",
+   "logo_url": null,
+   "logo_size": "l",
+   "logo_shape": "rounded",
+   "title": {},
+   "subtitle": {},
+   "loader": "bar",
+   "theme": "system",
+   "main_color": "#000000",
+   "second_color": "#0071E3"
+  },
+  "system": {
+   "look": "glass"
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "minimal",
+   "theme_mode": "system",
+   "user_can_change_mode": true,
+   "font": "DM Sans",
+   "corners": "round",
+   "cards": "flat",
+   "secondary_color": "#0071E3",
+   "dark_background": "#000000",
+   "dark_surface": "#1C1C1E",
+   "light_background": "#FFFFFF",
+   "light_surface": "#F2F2F7",
+   "light_link": "#0071E3"
+  },
+  "languages": {
+   "default": "ar",
+   "available": [
+    "ar",
+    "en",
+    "tr"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "requests",
+    "label": "Requests",
+    "icon": "receipt_long",
+    "target": {
+     "type": "page",
+     "page_slug": "requests"
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "body": {
+      "id": "hn-1",
+      "type": "column",
+      "children": []
+     },
+     "background": "#FFFFFF",
+     "dark_background": "#000000",
+     "screen": "hs_home"
+    }
+   },
+   {
+    "slug": "requests",
+    "title": "Requests",
+    "studio": {
+     "body": {
+      "id": "hn-2",
+      "type": "column",
+      "children": []
+     },
+     "screen": "hs_orders",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "hn-4",
+      "type": "column",
+      "children": [
+       {
+        "id": "hn-3",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "messages",
+    "title": "Messages",
+    "translations": {
+     "ar": {
+      "title": "الرسائل"
+     },
+     "tr": {
+      "title": "Mesajlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Messages",
+      "translations": {
+       "ar": {
+        "title": "الرسائل"
+       },
+       "tr": {
+        "title": "Mesajlar"
+       }
+      },
+      "background": "#FFFFFF",
+      "color": "#000000",
+      "dark_background": "#000000",
+      "dark_color": "#FFFFFF"
+     },
+     "body": {
+      "id": "hn-5",
+      "type": "column",
+      "children": []
+     },
+     "screen": "messages",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#FFFFFF",
+      "color": "#000000",
+      "dark_background": "#000000",
+      "dark_color": "#FFFFFF"
+     },
+     "body": {
+      "id": "hn-6",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#FFFFFF",
+      "color": "#000000",
+      "dark_background": "#000000",
+      "dark_color": "#FFFFFF"
+     },
+     "body": {
+      "id": "hn-7",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#FFFFFF",
+      "color": "#000000",
+      "dark_background": "#000000",
+      "dark_color": "#FFFFFF"
+     },
+     "body": {
+      "id": "hn-8",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#FFFFFF",
+      "color": "#000000",
+      "dark_background": "#000000",
+      "dark_color": "#FFFFFF"
+     },
+     "body": {
+      "id": "hn-9",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "hn-10",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "hn-11",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation",
+     "background": "#FFFFFF",
+     "dark_background": "#000000"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "design": "glass",
+   "radius": 32,
+   "margin": 18,
+   "labels": "active",
+   "background": "#FFFFFF",
+   "dark_background": "#1C1C1E",
+   "active": "#0071E3",
+   "dark_active": "#0A84FF",
+   "inactive": "#6C6C70",
+   "dark_inactive": "#AEAEB2"
+  }
+ }
+}

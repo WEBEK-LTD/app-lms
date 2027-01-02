@@ -82,7 +82,10 @@ final realtyModule = AppModule(
     BuiltInScreen.showroomRent ||
     BuiltInScreen.showroomSell ||
     BuiltInScreen.showroomSaved ||
-    BuiltInScreen.myShowroom => null,
+    BuiltInScreen.myShowroom ||
+    BuiltInScreen.hsHome ||
+    BuiltInScreen.hsOrders ||
+    BuiltInScreen.hsWork => null,
   },
   routes: _pushedRoutes,
 );

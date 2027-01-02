@@ -488,6 +488,12 @@ enum BuiltInScreen {
   realtySearch,
   realtySaved,
   myRealty,
+
+  /// 331 A home services company: who is nearest in each trade, the
+  /// person's requests, and a professional's own work.
+  hsHome,
+  hsOrders,
+  hsWork,
 }
 
 enum OpenIn { inApp, browser }
@@ -670,6 +676,9 @@ enum ItemSource {
 
   /// 310 A real estate company's projects (each opens the project's page).
   realtyProjects,
+
+  /// 331 A home services company's services (each asks for it).
+  homeServices,
 }
 
 /// An entry from a list source, for `item` actions.

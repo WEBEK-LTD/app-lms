@@ -409,7 +409,7 @@ tags:
       never whose it is or the door. Distances are by road when the app's map
       has a routing server (`by_road`), else estimated. News comes as
       `home_service_update` (the customer) and `home_service_job` (the
-      professional) pushes with `order_id`.
+      professional) pushes with `service_request_id`.
   - name: Rides
     description: |
       Roadmap 105.2. Ride hailing, on Yallapp's hosted API. The rider sets the
@@ -17715,6 +17715,8 @@ components:
         sell_request_id: { type: [integer, 'null'], description: "260 For showroom_update about a car offered. Missing otherwise." }
         viewing_id: { type: [integer, 'null'], description: "310 For realty_update about a visit. Missing otherwise." }
         contract_id: { type: [integer, 'null'], description: "310 For realty_update about a contract, the contract to open. Missing otherwise." }
+        service_request_id: { type: [integer, 'null'], description: "331 For home_service_update and home_service_job, the request to open. Missing otherwise." }
+        service_about: { type: [string, 'null'], enum: [message, null], description: "331 `message` when the other side of the request wrote: its conversation opens. Missing otherwise." }
         inquiry_id: { type: [integer, 'null'], description: "260 For showroom_update about an inquiry. Missing otherwise." }
         group_id: { type: [integer, 'null'], description: "289.16 For group_update, the group (`GET /store/groups/{group_id}`). Missing otherwise." }
         group_event: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, failed, ended, cancelled, null], description: "289.16 For group_update, what happened. Missing otherwise." }

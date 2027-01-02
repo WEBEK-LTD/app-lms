@@ -360,6 +360,8 @@ abstract final class Paths {
       // 310 A visit is booked, and a contract read, by someone signed in.
       location.startsWith('/realty/contract/') ||
       location.startsWith('/realty/visit') ||
+      // 331 A request is sent, followed and worked on by someone signed in.
+      location.startsWith('/home-service/') ||
       // 260 A showroom's rentals, test drives, cars offered and inquiries.
       location.startsWith('/showroom/rentals') ||
       location.startsWith('/showroom/test-drives') ||

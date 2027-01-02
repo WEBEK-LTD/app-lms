@@ -95,6 +95,11 @@ enum NotificationType {
   /// 310 A real estate company's: a visit, a contract or an instalment.
   realtyUpdate,
 
+  /// 331 A home services company's: a customer's request, and a
+  /// professional's job.
+  homeServiceUpdate,
+  homeServiceJob,
+
   /// 289.16 A group the customer joined completed (their order to pay),
   /// didn't complete, or its order was cancelled.
   groupUpdate,
@@ -135,6 +140,8 @@ class InboxNotification {
     this.inquiryId,
     this.viewingId,
     this.contractId,
+    this.serviceRequestId,
+    this.serviceAbout,
     this.groupId,
     this.groupEvent,
   });
@@ -173,6 +180,8 @@ class InboxNotification {
     inquiryId: optInt(json, 'inquiry_id'),
     viewingId: optInt(json, 'viewing_id'),
     contractId: optInt(json, 'contract_id'),
+    serviceRequestId: optInt(json, 'service_request_id'),
+    serviceAbout: optString(json, 'service_about'),
     groupId: optInt(json, 'group_id'),
     groupEvent: optString(json, 'group_event'),
     createdAt: reqDate(json, 'created_at'),
@@ -247,6 +256,11 @@ class InboxNotification {
   final int? viewingId;
   final int? contractId;
 
+  /// 331 For a home services request or job: the request, and `message`
+  /// when the other side wrote.
+  final int? serviceRequestId;
+  final String? serviceAbout;
+
   /// 289.16 For a group update: the group, and what happened (`ordered`
   /// when there is an order to pay).
   final int? groupId;
@@ -278,6 +292,8 @@ class InboxNotification {
     'inquiry_id': ?inquiryId,
     'viewing_id': ?viewingId,
     'contract_id': ?contractId,
+    'service_request_id': ?serviceRequestId,
+    'service_about': ?serviceAbout,
     'group_id': ?groupId,
     'group_event': ?groupEvent,
   };

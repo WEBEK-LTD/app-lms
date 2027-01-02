@@ -16243,4 +16243,297 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get realtyOffice => overlay.text('realtyOffice') ?? base.realtyOffice;
+
+  @override
+  String get hsTabHome => overlay.text('hsTabHome') ?? base.hsTabHome;
+
+  @override
+  String get hsTabOrders => overlay.text('hsTabOrders') ?? base.hsTabOrders;
+
+  @override
+  String get hsTabWork => overlay.text('hsTabWork') ?? base.hsTabWork;
+
+  @override
+  String get hsYourAddress =>
+      overlay.text('hsYourAddress') ?? base.hsYourAddress;
+
+  @override
+  String get hsSetAddress => overlay.text('hsSetAddress') ?? base.hsSetAddress;
+
+  @override
+  String get hsChangeAddress =>
+      overlay.text('hsChangeAddress') ?? base.hsChangeAddress;
+
+  @override
+  String hsNearestJob(String job) =>
+      overlay.format('hsNearestJob', {'job': job}) ?? base.hsNearestJob(job);
+
+  @override
+  String get hsNearYou => overlay.text('hsNearYou') ?? base.hsNearYou;
+
+  @override
+  String get hsTopRated => overlay.text('hsTopRated') ?? base.hsTopRated;
+
+  @override
+  String get hsNew => overlay.text('hsNew') ?? base.hsNew;
+
+  @override
+  String hsMeters(String m) =>
+      overlay.format('hsMeters', {'m': m}) ?? base.hsMeters(m);
+
+  @override
+  String get hsAway => overlay.text('hsAway') ?? base.hsAway;
+
+  @override
+  String get hsNotServed => overlay.text('hsNotServed') ?? base.hsNotServed;
+
+  @override
+  String get hsNobodyNear => overlay.text('hsNobodyNear') ?? base.hsNobodyNear;
+
+  @override
+  String get hsConfirmAddress =>
+      overlay.text('hsConfirmAddress') ?? base.hsConfirmAddress;
+
+  @override
+  String get hsMoveMap => overlay.text('hsMoveMap') ?? base.hsMoveMap;
+
+  @override
+  String get hsSearchStreet =>
+      overlay.text('hsSearchStreet') ?? base.hsSearchStreet;
+
+  @override
+  String get hsNoStreet => overlay.text('hsNoStreet') ?? base.hsNoStreet;
+
+  @override
+  String get hsDoor => overlay.text('hsDoor') ?? base.hsDoor;
+
+  @override
+  String get hsWhatProblem =>
+      overlay.text('hsWhatProblem') ?? base.hsWhatProblem;
+
+  @override
+  String get hsWhichService =>
+      overlay.text('hsWhichService') ?? base.hsWhichService;
+
+  @override
+  String get hsOtherProblem =>
+      overlay.text('hsOtherProblem') ?? base.hsOtherProblem;
+
+  @override
+  String get hsDescribe => overlay.text('hsDescribe') ?? base.hsDescribe;
+
+  @override
+  String get hsSend => overlay.text('hsSend') ?? base.hsSend;
+
+  @override
+  String get hsAddPhoto => overlay.text('hsAddPhoto') ?? base.hsAddPhoto;
+
+  @override
+  String get hsCamera => overlay.text('hsCamera') ?? base.hsCamera;
+
+  @override
+  String get hsGallery => overlay.text('hsGallery') ?? base.hsGallery;
+
+  @override
+  String get hsNow => overlay.text('hsNow') ?? base.hsNow;
+
+  @override
+  String get hsWhen => overlay.text('hsWhen') ?? base.hsWhen;
+
+  @override
+  String get hsDayOver => overlay.text('hsDayOver') ?? base.hsDayOver;
+
+  @override
+  String hsFirstTo(String name) =>
+      overlay.format('hsFirstTo', {'name': name}) ?? base.hsFirstTo(name);
+
+  @override
+  String get hsCash => overlay.text('hsCash') ?? base.hsCash;
+
+  @override
+  String get hsCard => overlay.text('hsCard') ?? base.hsCard;
+
+  @override
+  String hsAskFor(String name) =>
+      overlay.format('hsAskFor', {'name': name}) ?? base.hsAskFor(name);
+
+  @override
+  String get hsWorks => overlay.text('hsWorks') ?? base.hsWorks;
+
+  @override
+  String hsRatings(int count) =>
+      overlay.format('hsRatings', {'count': count}) ?? base.hsRatings(count);
+
+  @override
+  String hsJobs(int count) =>
+      overlay.format('hsJobs', {'count': count}) ?? base.hsJobs(count);
+
+  @override
+  String hsPrices(int count) =>
+      overlay.format('hsPrices', {'count': count}) ?? base.hsPrices(count);
+
+  @override
+  String get hsAsking => overlay.text('hsAsking') ?? base.hsAsking;
+
+  @override
+  String hsUntil(String time) =>
+      overlay.format('hsUntil', {'time': time}) ?? base.hsUntil(time);
+
+  @override
+  String get hsTagNearest => overlay.text('hsTagNearest') ?? base.hsTagNearest;
+
+  @override
+  String get hsTagCheapest =>
+      overlay.text('hsTagCheapest') ?? base.hsTagCheapest;
+
+  @override
+  String get hsTagRated => overlay.text('hsTagRated') ?? base.hsTagRated;
+
+  @override
+  String hsChoosePrice(String price) =>
+      overlay.format('hsChoosePrice', {'price': price}) ??
+      base.hsChoosePrice(price);
+
+  @override
+  String get hsArrival => overlay.text('hsArrival') ?? base.hsArrival;
+
+  @override
+  String get hsWarranty => overlay.text('hsWarranty') ?? base.hsWarranty;
+
+  @override
+  String get hsPaying => overlay.text('hsPaying') ?? base.hsPaying;
+
+  @override
+  String hsDays(int count) =>
+      overlay.format('hsDays', {'count': count}) ?? base.hsDays(count);
+
+  @override
+  String hsMinutes(int count) =>
+      overlay.format('hsMinutes', {'count': count}) ?? base.hsMinutes(count);
+
+  @override
+  String get hsCancelRequest =>
+      overlay.text('hsCancelRequest') ?? base.hsCancelRequest;
+
+  @override
+  String get hsCancelSure => overlay.text('hsCancelSure') ?? base.hsCancelSure;
+
+  @override
+  String get hsWaitingPrices =>
+      overlay.text('hsWaitingPrices') ?? base.hsWaitingPrices;
+
+  @override
+  String hsChosen(String name) =>
+      overlay.format('hsChosen', {'name': name}) ?? base.hsChosen(name);
+
+  @override
+  String hsOnTheWay(String name) =>
+      overlay.format('hsOnTheWay', {'name': name}) ?? base.hsOnTheWay(name);
+
+  @override
+  String hsArrived(String name) =>
+      overlay.format('hsArrived', {'name': name}) ?? base.hsArrived(name);
+
+  @override
+  String hsWorking(String name) =>
+      overlay.format('hsWorking', {'name': name}) ?? base.hsWorking(name);
+
+  @override
+  String get hsDone => overlay.text('hsDone') ?? base.hsDone;
+
+  @override
+  String get hsCancelled => overlay.text('hsCancelled') ?? base.hsCancelled;
+
+  @override
+  String get hsExpired => overlay.text('hsExpired') ?? base.hsExpired;
+
+  @override
+  String get hsAskAgain => overlay.text('hsAskAgain') ?? base.hsAskAgain;
+
+  @override
+  String get hsMessage => overlay.text('hsMessage') ?? base.hsMessage;
+
+  @override
+  String get hsMessages => overlay.text('hsMessages') ?? base.hsMessages;
+
+  @override
+  String get hsMessagesEmpty =>
+      overlay.text('hsMessagesEmpty') ?? base.hsMessagesEmpty;
+
+  @override
+  String get hsMessagesClosed =>
+      overlay.text('hsMessagesClosed') ?? base.hsMessagesClosed;
+
+  @override
+  String get hsWrite => overlay.text('hsWrite') ?? base.hsWrite;
+
+  @override
+  String hsHowWas(String name) =>
+      overlay.format('hsHowWas', {'name': name}) ?? base.hsHowWas(name);
+
+  @override
+  String get hsRateHint => overlay.text('hsRateHint') ?? base.hsRateHint;
+
+  @override
+  String get hsSendRating => overlay.text('hsSendRating') ?? base.hsSendRating;
+
+  @override
+  String get hsThanks => overlay.text('hsThanks') ?? base.hsThanks;
+
+  @override
+  String hsPayNow(String price) =>
+      overlay.format('hsPayNow', {'price': price}) ?? base.hsPayNow(price);
+
+  @override
+  String get hsPaid => overlay.text('hsPaid') ?? base.hsPaid;
+
+  @override
+  String get hsNotPaid => overlay.text('hsNotPaid') ?? base.hsNotPaid;
+
+  @override
+  String hsWarrantyUntil(String date) =>
+      overlay.format('hsWarrantyUntil', {'date': date}) ??
+      base.hsWarrantyUntil(date);
+
+  @override
+  String get hsWarrantyOver =>
+      overlay.text('hsWarrantyOver') ?? base.hsWarrantyOver;
+
+  @override
+  String get hsWarrantyJob =>
+      overlay.text('hsWarrantyJob') ?? base.hsWarrantyJob;
+
+  @override
+  String get hsRepairAgain =>
+      overlay.text('hsRepairAgain') ?? base.hsRepairAgain;
+
+  @override
+  String get hsRepairHint => overlay.text('hsRepairHint') ?? base.hsRepairHint;
+
+  @override
+  String get hsComplain => overlay.text('hsComplain') ?? base.hsComplain;
+
+  @override
+  String get hsComplainHint =>
+      overlay.text('hsComplainHint') ?? base.hsComplainHint;
+
+  @override
+  String get hsComplaintSent =>
+      overlay.text('hsComplaintSent') ?? base.hsComplaintSent;
+
+  @override
+  String get hsComplaintOpen =>
+      overlay.text('hsComplaintOpen') ?? base.hsComplaintOpen;
+
+  @override
+  String get hsComplaintReply =>
+      overlay.text('hsComplaintReply') ?? base.hsComplaintReply;
+
+  @override
+  String get hsCallCompany =>
+      overlay.text('hsCallCompany') ?? base.hsCallCompany;
+
+  @override
+  String get hsOrdersEmpty =>
+      overlay.text('hsOrdersEmpty') ?? base.hsOrdersEmpty;
 }

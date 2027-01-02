@@ -24489,6 +24489,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Talk to us'**
   String get realtyOffice;
+
+  /// 331 The tab of a home services app where every service is.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get hsTabHome;
+
+  /// 331 The tab and page of what the person asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get hsTabOrders;
+
+  /// 331 The professional's own side of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get hsTabWork;
+
+  /// 331 Above the customer's address.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address'**
+  String get hsYourAddress;
+
+  /// 331 No address set yet: opens the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your address'**
+  String get hsSetAddress;
+
+  /// 331 Opens the map to move the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Change address'**
+  String get hsChangeAddress;
+
+  /// 331 Above the nearest professional's name. {job}: Plumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest {job}'**
+  String hsNearestJob(String job);
+
+  /// 331 The nearest professionals.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest to you'**
+  String get hsNearYou;
+
+  /// 331 The best rated professionals, when there is no address yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rated'**
+  String get hsTopRated;
+
+  /// 331 A professional nobody rated yet.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get hsNew;
+
+  /// 331 A short distance.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} m'**
+  String hsMeters(String m);
+
+  /// 331 Under a distance.
+  ///
+  /// In en, this message translates to:
+  /// **'away'**
+  String get hsAway;
+
+  /// 331 The address is outside the company's areas.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t work at this address yet.'**
+  String get hsNotServed;
+
+  /// 331 No professional is free around the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is free near this address right now.'**
+  String get hsNobodyNear;
+
+  /// 331 Keeps the address the pin is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm address'**
+  String get hsConfirmAddress;
+
+  /// 331 The place has no name: move the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to your door'**
+  String get hsMoveMap;
+
+  /// 331 Searches the map by words.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a street'**
+  String get hsSearchStreet;
+
+  /// 331 The map search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No place by that name'**
+  String get hsNoStreet;
+
+  /// 331 Hint: the rest of the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor, apartment or a landmark'**
+  String get hsDoor;
+
+  /// 331 The question after choosing a service.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the problem?'**
+  String get hsWhatProblem;
+
+  /// 331 A professional does several trades: which one is asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need?'**
+  String get hsWhichService;
+
+  /// 331 None of the usual problems: write it.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get hsOtherProblem;
+
+  /// 331 Hint where the problem is written.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe it in a few words'**
+  String get hsDescribe;
+
+  /// 331 Sends the request.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get hsSend;
+
+  /// 331 Adds a photo of the problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get hsAddPhoto;
+
+  /// 331 Takes a photo now.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get hsCamera;
+
+  /// 331 Chooses one of the phone's photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from photos'**
+  String get hsGallery;
+
+  /// 331 As soon as possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get hsNow;
+
+  /// 331 Chooses when the professional comes.
+  ///
+  /// In en, this message translates to:
+  /// **'When?'**
+  String get hsWhen;
+
+  /// 331 No hours are left today.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left today. Choose another day.'**
+  String get hsDayOver;
+
+  /// 331 The request goes to this professional first.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gets it first'**
+  String hsFirstTo(String name);
+
+  /// 331 Pays in cash after the job.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get hsCash;
+
+  /// 331 Pays by card after the job.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get hsCard;
+
+  /// 331 Asks for this professional by name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for {name}'**
+  String hsAskFor(String name);
+
+  /// 331 A photo of a professional's earlier work, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of earlier work'**
+  String get hsWorks;
+
+  /// 331 Under the average of the stars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no ratings yet} =1{rating} other{{count} ratings}}'**
+  String hsRatings(int count);
+
+  /// 331 Under how many jobs someone did.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{job} other{jobs}}'**
+  String hsJobs(int count);
+
+  /// 331 Beside how many prices came.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{price} other{prices}}'**
+  String hsPrices(int count);
+
+  /// 331 Until the first price comes.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve asked the nearest to you. Their prices will come here.'**
+  String get hsAsking;
+
+  /// 331 How long a request waits for prices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices come in until {time}'**
+  String hsUntil(String time);
+
+  /// 331 What sets a price apart.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest to you'**
+  String get hsTagNearest;
+
+  /// 331 What sets a price apart.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get hsTagCheapest;
+
+  /// 331 What sets a price apart.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rated'**
+  String get hsTagRated;
+
+  /// 331 The price's button, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {price}'**
+  String hsChoosePrice(String price);
+
+  /// 331 When the professional can be there.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives in'**
+  String get hsArrival;
+
+  /// 331 How long the repair is under warranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get hsWarranty;
+
+  /// 331 How the job is paid, after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid after'**
+  String get hsPaying;
+
+  /// 331 A number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String hsDays(int count);
+
+  /// 331 Beside the minutes left, as a huge number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{minute} other{minutes}}'**
+  String hsMinutes(int count);
+
+  /// 331 Cancels the request.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get hsCancelRequest;
+
+  /// 331 Asks before cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this request?'**
+  String get hsCancelSure;
+
+  /// 331 A request waits for prices.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for prices'**
+  String get hsWaitingPrices;
+
+  /// 331 The professional took the job. {name}: their first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is getting ready'**
+  String hsChosen(String name);
+
+  /// 331 The professional is coming.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the way'**
+  String hsOnTheWay(String name);
+
+  /// 331 The professional is at the door.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at the door'**
+  String hsArrived(String name);
+
+  /// 331 The professional is working.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is working'**
+  String hsWorking(String name);
+
+  /// 331 The job is done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get hsDone;
+
+  /// 331 The request was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get hsCancelled;
+
+  /// 331 Nobody sent a price in time.
+  ///
+  /// In en, this message translates to:
+  /// **'No one answered in time'**
+  String get hsExpired;
+
+  /// 331 Sends the same request again.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get hsAskAgain;
+
+  /// 331 Writes to the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get hsMessage;
+
+  /// 331 The page of messages about a job.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get hsMessages;
+
+  /// 331 No messages yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write anything that helps: the gate, parking, the floor.'**
+  String get hsMessagesEmpty;
+
+  /// 331 The job is over, so nobody can write.
+  ///
+  /// In en, this message translates to:
+  /// **'This job is over, so the conversation is closed.'**
+  String get hsMessagesClosed;
+
+  /// 331 Hint where a message is written.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get hsWrite;
+
+  /// 331 Asks for a rating. {name}: first name.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {name}?'**
+  String hsHowWas(String name);
+
+  /// 331 Hint: words with a rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to add? (optional)'**
+  String get hsRateHint;
+
+  /// 331 Sends the rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get hsSendRating;
+
+  /// 331 After a rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get hsThanks;
+
+  /// 331 Pays the job by card.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {price}'**
+  String hsPayNow(String price);
+
+  /// 331 The job is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get hsPaid;
+
+  /// 331 The job isn't paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get hsNotPaid;
+
+  /// 331 The job's warranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Under warranty until {date}'**
+  String hsWarrantyUntil(String date);
+
+  /// 331 The warranty is over.
+  ///
+  /// In en, this message translates to:
+  /// **'The warranty is over'**
+  String get hsWarrantyOver;
+
+  /// 331 A job done again, free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, under warranty'**
+  String get hsWarrantyJob;
+
+  /// 331 Asks for the job again under its warranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair it again, free'**
+  String get hsRepairAgain;
+
+  /// 331 Hint: what broke again.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened again?'**
+  String get hsRepairHint;
+
+  /// 331 Complains to the company about a job.
+  ///
+  /// In en, this message translates to:
+  /// **'File a complaint'**
+  String get hsComplain;
+
+  /// 331 Hint: what went wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the company what happened'**
+  String get hsComplainHint;
+
+  /// 331 After a complaint.
+  ///
+  /// In en, this message translates to:
+  /// **'The company has your complaint'**
+  String get hsComplaintSent;
+
+  /// 331 A complaint without an answer yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your complaint is being looked at'**
+  String get hsComplaintOpen;
+
+  /// 331 Above the company's answer to a complaint.
+  ///
+  /// In en, this message translates to:
+  /// **'The company\'s answer'**
+  String get hsComplaintReply;
+
+  /// 331 Calls the company.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the company'**
+  String get hsCallCompany;
+
+  /// 331 No requests yet.
+  ///
+  /// In en, this message translates to:
+  /// **'What you ask for will be here, with its warranty.'**
+  String get hsOrdersEmpty;
 }
 
 class _AppLocalizationsDelegate

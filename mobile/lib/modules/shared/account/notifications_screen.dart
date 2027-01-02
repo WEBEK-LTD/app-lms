@@ -16,6 +16,7 @@ import '../../../core/services/push_service.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
+import '../../home_services/hs_paths.dart' show HsIcons;
 import '../../lms/courses/sheet_catalog.dart' show sheetCaps, sheetKicker;
 import '../../lms/data/lms_providers.dart';
 import 'account_scaffold.dart';
@@ -85,6 +86,8 @@ IconData _iconFor(NotificationType type) => switch (type) {
   NotificationType.travelAlert => AppIcons.notifications,
   NotificationType.showroomUpdate => AppIcons.car,
   NotificationType.realtyUpdate => AppIcons.home,
+  NotificationType.homeServiceUpdate ||
+  NotificationType.homeServiceJob => HsIcons.tools,
   NotificationType.groupUpdate => AppIcons.group,
   NotificationType.announcement ||
   NotificationType.unknown => AppIcons.notifications,

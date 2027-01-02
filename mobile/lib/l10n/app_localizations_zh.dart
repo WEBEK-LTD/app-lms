@@ -14704,4 +14704,298 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get realtyOffice => '联系我们';
+
+  @override
+  String get hsTabHome => '服务';
+
+  @override
+  String get hsTabOrders => '我的请求';
+
+  @override
+  String get hsTabWork => '我的工作';
+
+  @override
+  String get hsYourAddress => '您的地址';
+
+  @override
+  String get hsSetAddress => '设置地址';
+
+  @override
+  String get hsChangeAddress => '更改地址';
+
+  @override
+  String hsNearestJob(String job) {
+    return '最近的$job';
+  }
+
+  @override
+  String get hsNearYou => '离您最近';
+
+  @override
+  String get hsTopRated => '评分最高';
+
+  @override
+  String get hsNew => '新加入';
+
+  @override
+  String hsMeters(String m) {
+    return '$m 米';
+  }
+
+  @override
+  String get hsAway => '距离';
+
+  @override
+  String get hsNotServed => '该地址暂不在服务范围内。';
+
+  @override
+  String get hsNobodyNear => '目前该地址附近没有空闲人员。';
+
+  @override
+  String get hsConfirmAddress => '确认地址';
+
+  @override
+  String get hsMoveMap => '将地图移到您家门口';
+
+  @override
+  String get hsSearchStreet => '搜索街道';
+
+  @override
+  String get hsNoStreet => '没有找到该地点';
+
+  @override
+  String get hsDoor => '楼层、房号或地标';
+
+  @override
+  String get hsWhatProblem => '出了什么问题？';
+
+  @override
+  String get hsWhichService => '您需要什么？';
+
+  @override
+  String get hsOtherProblem => '其他问题';
+
+  @override
+  String get hsDescribe => '用几句话描述';
+
+  @override
+  String get hsSend => '发送请求';
+
+  @override
+  String get hsAddPhoto => '添加照片';
+
+  @override
+  String get hsCamera => '拍照';
+
+  @override
+  String get hsGallery => '从相册选择';
+
+  @override
+  String get hsNow => '现在';
+
+  @override
+  String get hsWhen => '什么时候？';
+
+  @override
+  String get hsDayOver => '今天已没有时段，请选择其他日期。';
+
+  @override
+  String hsFirstTo(String name) {
+    return '将首先发送给$name';
+  }
+
+  @override
+  String get hsCash => '现金';
+
+  @override
+  String get hsCard => '刷卡';
+
+  @override
+  String hsAskFor(String name) {
+    return '请$name上门';
+  }
+
+  @override
+  String get hsWorks => '以往作品照片';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 条评价',
+      zero: '暂无评价',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    return '次服务';
+  }
+
+  @override
+  String hsPrices(int count) {
+    return '个报价';
+  }
+
+  @override
+  String get hsAsking => '已询问离您最近的人员，报价会显示在这里。';
+
+  @override
+  String hsUntil(String time) {
+    return '报价截止到 $time';
+  }
+
+  @override
+  String get hsTagNearest => '离您最近';
+
+  @override
+  String get hsTagCheapest => '价格最低';
+
+  @override
+  String get hsTagRated => '评分最高';
+
+  @override
+  String hsChoosePrice(String price) {
+    return '选择 $price';
+  }
+
+  @override
+  String get hsArrival => '到达需';
+
+  @override
+  String get hsWarranty => '保修';
+
+  @override
+  String get hsPaying => '完工后付款';
+
+  @override
+  String hsDays(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    return '分钟';
+  }
+
+  @override
+  String get hsCancelRequest => '取消请求';
+
+  @override
+  String get hsCancelSure => '取消此请求？';
+
+  @override
+  String get hsWaitingPrices => '等待报价';
+
+  @override
+  String hsChosen(String name) {
+    return '$name正在准备出发';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name正在路上';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name已到门口';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name正在作业';
+  }
+
+  @override
+  String get hsDone => '已完成';
+
+  @override
+  String get hsCancelled => '已取消';
+
+  @override
+  String get hsExpired => '没有人及时回复';
+
+  @override
+  String get hsAskAgain => '再次请求';
+
+  @override
+  String get hsMessage => '发消息';
+
+  @override
+  String get hsMessages => '消息';
+
+  @override
+  String get hsMessagesEmpty => '写下有用的信息：入口、停车位、楼层。';
+
+  @override
+  String get hsMessagesClosed => '工作已结束，对话已关闭。';
+
+  @override
+  String get hsWrite => '输入消息';
+
+  @override
+  String hsHowWas(String name) {
+    return '$name的服务怎么样？';
+  }
+
+  @override
+  String get hsRateHint => '还有要补充的吗？（可选）';
+
+  @override
+  String get hsSendRating => '提交评价';
+
+  @override
+  String get hsThanks => '谢谢';
+
+  @override
+  String hsPayNow(String price) {
+    return '支付 $price';
+  }
+
+  @override
+  String get hsPaid => '已支付';
+
+  @override
+  String get hsNotPaid => '尚未支付';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return '保修至 $date';
+  }
+
+  @override
+  String get hsWarrantyOver => '保修已过期';
+
+  @override
+  String get hsWarrantyJob => '保修期内免费';
+
+  @override
+  String get hsRepairAgain => '免费返修';
+
+  @override
+  String get hsRepairHint => '又出现了什么问题？';
+
+  @override
+  String get hsComplain => '提交投诉';
+
+  @override
+  String get hsComplainHint => '告诉公司发生了什么';
+
+  @override
+  String get hsComplaintSent => '公司已收到您的投诉';
+
+  @override
+  String get hsComplaintOpen => '正在处理您的投诉';
+
+  @override
+  String get hsComplaintReply => '公司的回复';
+
+  @override
+  String get hsCallCompany => '致电公司';
+
+  @override
+  String get hsOrdersEmpty => '您的请求及其保修会显示在这里。';
 }

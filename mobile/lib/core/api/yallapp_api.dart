@@ -1265,6 +1265,17 @@ abstract class YallappApi {
     bool signedIn = false,
   });
 
+  /// 331 Home services companies: the hosted API's /home-services and
+  /// /me/home-services endpoints, as they answer (the home services
+  /// module's hs_api.dart types them). [signedIn] for the person's own.
+  Future<dynamic> homeServices(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  });
+
   /// 310 Real estate companies: the hosted API's /realty and /me/realty
   /// endpoints, as they answer (the realty module's realty_api.dart types
   /// them). [signedIn] for the person's own (`/me/realty`).
@@ -4194,6 +4205,24 @@ class HttpYallappApi implements YallappApi {
 
   @override
   Future<dynamic> travel(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  }) => _send(
+    method,
+    path,
+    signedIn ? _required : _optional,
+    (data) => data,
+    body: body,
+    query: query,
+  );
+
+  // 331 Home services companies.
+
+  @override
+  Future<dynamic> homeServices(
     String method,
     String path, {
     Map<String, dynamic>? query,

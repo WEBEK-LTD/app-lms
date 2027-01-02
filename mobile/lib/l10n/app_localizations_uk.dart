@@ -15508,4 +15508,334 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get realtyOffice => 'Зв\'яжіться з нами';
+
+  @override
+  String get hsTabHome => 'Послуги';
+
+  @override
+  String get hsTabOrders => 'Мої заявки';
+
+  @override
+  String get hsTabWork => 'Моя робота';
+
+  @override
+  String get hsYourAddress => 'Ваша адреса';
+
+  @override
+  String get hsSetAddress => 'Вкажіть адресу';
+
+  @override
+  String get hsChangeAddress => 'Змінити адресу';
+
+  @override
+  String hsNearestJob(String job) {
+    return '$job поруч з вами';
+  }
+
+  @override
+  String get hsNearYou => 'Найближче до вас';
+
+  @override
+  String get hsTopRated => 'Найкращі за відгуками';
+
+  @override
+  String get hsNew => 'Новий';
+
+  @override
+  String hsMeters(String m) {
+    return '$m м';
+  }
+
+  @override
+  String get hsAway => 'відстань';
+
+  @override
+  String get hsNotServed => 'За цією адресою ми поки не працюємо.';
+
+  @override
+  String get hsNobodyNear => 'Зараз біля цієї адреси ніхто не вільний.';
+
+  @override
+  String get hsConfirmAddress => 'Підтвердити адресу';
+
+  @override
+  String get hsMoveMap => 'Пересуньте мапу до ваших дверей';
+
+  @override
+  String get hsSearchStreet => 'Знайти вулицю';
+
+  @override
+  String get hsNoStreet => 'Такого місця немає';
+
+  @override
+  String get hsDoor => 'Поверх, квартира або орієнтир';
+
+  @override
+  String get hsWhatProblem => 'Що сталося?';
+
+  @override
+  String get hsWhichService => 'Що вам потрібно?';
+
+  @override
+  String get hsOtherProblem => 'Інше';
+
+  @override
+  String get hsDescribe => 'Опишіть кількома словами';
+
+  @override
+  String get hsSend => 'Надіслати заявку';
+
+  @override
+  String get hsAddPhoto => 'Додати фото';
+
+  @override
+  String get hsCamera => 'Зробити знімок';
+
+  @override
+  String get hsGallery => 'Вибрати з фото';
+
+  @override
+  String get hsNow => 'Зараз';
+
+  @override
+  String get hsWhen => 'Коли?';
+
+  @override
+  String get hsDayOver => 'На сьогодні часу немає. Оберіть інший день.';
+
+  @override
+  String hsFirstTo(String name) {
+    return 'Спершу її отримає $name';
+  }
+
+  @override
+  String get hsCash => 'Готівкою';
+
+  @override
+  String get hsCard => 'Карткою';
+
+  @override
+  String hsAskFor(String name) {
+    return 'Обрати: $name';
+  }
+
+  @override
+  String get hsWorks => 'Фото попередньої роботи';
+
+  @override
+  String hsRatings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count оцінки',
+      many: '$count оцінок',
+      few: '$count оцінки',
+      one: '$count оцінка',
+      zero: 'ще немає оцінок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'роботи',
+      many: 'робіт',
+      few: 'роботи',
+      one: 'робота',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsPrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ціни',
+      many: 'цін',
+      few: 'ціни',
+      one: 'ціна',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsAsking => 'Ми запитали найближчих. Їхні ціни з\'являться тут.';
+
+  @override
+  String hsUntil(String time) {
+    return 'Ціни надходять до $time';
+  }
+
+  @override
+  String get hsTagNearest => 'Найближче';
+
+  @override
+  String get hsTagCheapest => 'Найнижча ціна';
+
+  @override
+  String get hsTagRated => 'Найкращі відгуки';
+
+  @override
+  String hsChoosePrice(String price) {
+    return 'Обрати $price';
+  }
+
+  @override
+  String get hsArrival => 'Приїде за';
+
+  @override
+  String get hsWarranty => 'Гарантія';
+
+  @override
+  String get hsPaying => 'Оплата після';
+
+  @override
+  String hsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count днів',
+      few: '$count дні',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hsMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'хвилини',
+      many: 'хвилин',
+      few: 'хвилини',
+      one: 'хвилина',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hsCancelRequest => 'Скасувати заявку';
+
+  @override
+  String get hsCancelSure => 'Скасувати заявку?';
+
+  @override
+  String get hsWaitingPrices => 'Чекаємо ціни';
+
+  @override
+  String hsChosen(String name) {
+    return '$name збирається до вас';
+  }
+
+  @override
+  String hsOnTheWay(String name) {
+    return '$name у дорозі';
+  }
+
+  @override
+  String hsArrived(String name) {
+    return '$name біля дверей';
+  }
+
+  @override
+  String hsWorking(String name) {
+    return '$name працює';
+  }
+
+  @override
+  String get hsDone => 'Готово';
+
+  @override
+  String get hsCancelled => 'Скасовано';
+
+  @override
+  String get hsExpired => 'Ніхто не відповів вчасно';
+
+  @override
+  String get hsAskAgain => 'Надіслати ще раз';
+
+  @override
+  String get hsMessage => 'Повідомлення';
+
+  @override
+  String get hsMessages => 'Повідомлення';
+
+  @override
+  String get hsMessagesEmpty =>
+      'Напишіть, що допоможе: вхід, паркування, поверх.';
+
+  @override
+  String get hsMessagesClosed => 'Роботу завершено, листування закрито.';
+
+  @override
+  String get hsWrite => 'Напишіть повідомлення';
+
+  @override
+  String hsHowWas(String name) {
+    return 'Як вам $name?';
+  }
+
+  @override
+  String get hsRateHint => 'Хочете щось додати? (необов\'язково)';
+
+  @override
+  String get hsSendRating => 'Надіслати оцінку';
+
+  @override
+  String get hsThanks => 'Дякуємо';
+
+  @override
+  String hsPayNow(String price) {
+    return 'Сплатити $price';
+  }
+
+  @override
+  String get hsPaid => 'Сплачено';
+
+  @override
+  String get hsNotPaid => 'Ще не сплачено';
+
+  @override
+  String hsWarrantyUntil(String date) {
+    return 'На гарантії до $date';
+  }
+
+  @override
+  String get hsWarrantyOver => 'Гарантія закінчилася';
+
+  @override
+  String get hsWarrantyJob => 'Безкоштовно за гарантією';
+
+  @override
+  String get hsRepairAgain => 'Полагодити знову безкоштовно';
+
+  @override
+  String get hsRepairHint => 'Що сталося знову?';
+
+  @override
+  String get hsComplain => 'Подати скаргу';
+
+  @override
+  String get hsComplainHint => 'Розкажіть компанії, що сталося';
+
+  @override
+  String get hsComplaintSent => 'Компанія отримала вашу скаргу';
+
+  @override
+  String get hsComplaintOpen => 'Вашу скаргу розглядають';
+
+  @override
+  String get hsComplaintReply => 'Відповідь компанії';
+
+  @override
+  String get hsCallCompany => 'Зателефонувати в компанію';
+
+  @override
+  String get hsOrdersEmpty => 'Тут будуть ваші заявки та гарантії на них.';
 }

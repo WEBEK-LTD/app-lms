@@ -109,6 +109,9 @@ String studioActionLabel(
       BuiltInScreen.realtySearch => l10n.tabSearch,
       BuiltInScreen.realtySaved => l10n.tabSaved,
       BuiltInScreen.myRealty => l10n.realtyTabMine,
+      BuiltInScreen.hsHome => l10n.hsTabHome,
+      BuiltInScreen.hsOrders => l10n.hsTabOrders,
+      BuiltInScreen.hsWork => l10n.hsTabWork,
     };
   }
   if (action.type == PageActionType.page) {

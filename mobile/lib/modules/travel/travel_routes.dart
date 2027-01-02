@@ -56,7 +56,10 @@ final travelModule = AppModule(
     BuiltInScreen.realtyHome ||
     BuiltInScreen.realtySearch ||
     BuiltInScreen.realtySaved ||
-    BuiltInScreen.myRealty => null,
+    BuiltInScreen.myRealty ||
+    BuiltInScreen.hsHome ||
+    BuiltInScreen.hsOrders ||
+    BuiltInScreen.hsWork => null,
     BuiltInScreen.messages => config?.chat == null ? null : Paths.chat,
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,
