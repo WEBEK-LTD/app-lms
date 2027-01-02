@@ -33,6 +33,17 @@ describe("/llms.txt", () => {
     });
   }
 
+  it("names every guide in Arabic in the Arabic file (322.11)", () => {
+    for (const regular of [true, false]) {
+      const guides = [...llmsText("ar", BASE, regular).matchAll(/^- \[([^\]]+)\]\(\S+\/ar\/docs\/\S+?\): (.+)$/gm)];
+      expect(guides.length).toBeGreaterThan(10);
+      for (const [, title, about] of guides) {
+        expect(title).toMatch(/[\u0600-\u06FF]/);
+        expect(about).toMatch(/[\u0600-\u06FF]/);
+      }
+    }
+  });
+
   it("links each language's file from the other", () => {
     expect(llmsText("en", BASE)).toContain(`(${BASE}/ar/llms.txt)`);
     expect(llmsText("ar", BASE)).toContain(`(${BASE}/llms.txt)`);

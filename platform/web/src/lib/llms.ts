@@ -26,6 +26,15 @@ const KEY_DOCS = [
   "getting-started",
   "app-types",
   "content-sources",
+  // 322.11 What people ask assistants by name: the platform their shop is on, the languages, and where the money goes.
+  "wordpress-plugin",
+  "shopify",
+  "ikas",
+  "ticimax",
+  "ideasoft",
+  "wix",
+  "languages",
+  "card-payments",
   "no-website",
   "yallapp-studio",
   "yallapp-courier",
@@ -155,7 +164,7 @@ export function llmsText(lang: LlmsLang, base: string, regular = true): string {
   const solutions = say(allSolutionsFor(lang));
   const docTitle = (slug: string) => {
     const doc = DOCS.find((d) => d.slug === slug)!;
-    const t = lang === "en" ? null : LOCALIZED[lang].docs[doc.key];
+    const t = lang === "en" ? null : LOCALIZED[lang].docs[doc.slug];
     const said = { title: t?.title ?? doc.title, description: t?.description ?? doc.description };
     return regular ? said : { ...said, ...studioOnlyContent(doc.key, t ? lang : "en", said) };
   };

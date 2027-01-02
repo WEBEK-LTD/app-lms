@@ -940,7 +940,9 @@ test("322 the blog, from the footer to an article and back from a guide, in Arab
   const links = await page.getByRole("main").locator('a[href^="/ar"]').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname))]);
   expect(links.length).toBeGreaterThan(5);
   for (const link of links) expect((await page.request.get(link)).status(), link).toBe(200);
-  // The guide it names leads back to it.
-  await page.goto("/ar/docs/wordpress-plugin");
+  // The guide it names leads back to it, by its Arabic name.
+  const guide = BLOG_POSTS[0]!.related.find((path) => path.startsWith("/docs/"))!;
+  await expect(page.getByRole("main").locator(`a[href="/ar${guide}"]`).last()).toHaveText(/[\u0600-\u06FF]/);
+  await page.goto(`/ar${guide}`);
   await expect(page.getByRole("main").locator(`a[href="/ar/blog/${BLOG_POSTS[0]!.slug}"]`).first()).toBeVisible();
 });

@@ -10,6 +10,7 @@ const { parseMarkdown } = await import("@/lib/content/markdown");
 const { siteSitemap, robotsRules } = await import("@/lib/sitemap");
 const { BRAND, SEPARATOR } = await import("@/lib/seo-bot/text");
 const { llmsText } = await import("@/lib/llms");
+const { LOCALIZED } = await import("@/content/localized");
 const { LANGS } = await import("@/i18n/config");
 const { APP_SCREENS } = await import("@/lib/marketing");
 
@@ -84,6 +85,8 @@ describe("322 the blog's articles", () => {
       for (const path of post.related) {
         expect(pages.has(path), `${post.slug}: ${path}`).toBe(true);
         expect(relatedLabel(lang, path), `${name}: ${path}`).toBeTruthy();
+        // 322.11 A guide's name is in the reader's language.
+        if (lang !== "en" && path.startsWith("/docs/")) expect(relatedLabel(lang, path), `${name}: ${path}`).toBe(LOCALIZED[lang].docs[path.slice("/docs/".length)]?.title);
       }
     }
   });

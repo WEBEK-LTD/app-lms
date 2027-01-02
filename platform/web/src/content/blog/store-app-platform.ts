@@ -220,7 +220,7 @@ Yallapp uygulaması Arapçada menüleri, listeleri ve simgeleriyle birlikte sağ
 
 Tek bir soru sorun: müşteri ödediğinde para önce kimin hesabına gider? Platformun hesabıysa size ne zaman aktarıldığını ve ne kadar kesildiğini öğrenin.
 
-Yallapp'te para her zaman sizin hesabınıza gelir. Bağlı mağazada, bugünkü ödeme yöntemleriyle mağazanızın kendi ödeme sayfası kullanılır. Web sitesi olmayan mağaza, kendi [ödeme kuruluşu](/docs/card-payments) hesabını kullanır: Türkiye'de iyzico, Mısır'da Kashier veya Fawaterk, ayrıca Stripe ya da PayPal. Havale kabul edebilir veya kapıda ödeme gibi kendi yöntemini de ekleyebilir. Yallapp satışlarınızdan pay almaz.
+Yallapp'te para her zaman sizin hesabınıza gelir. Bağlı mağazada, bugünkü ödeme yöntemleriyle mağazanızın kendi ödeme sayfası kullanılır. Web sitesi olmayan mağaza, kendi [ödeme sağlayıcısı](/docs/card-payments) hesabını kullanır: Türkiye'de iyzico, Mısır'da Kashier veya Fawaterk, ayrıca Stripe ya da PayPal. Havale kabul edebilir veya kapıda ödeme gibi kendi yöntemini de ekleyebilir. Yallapp satışlarınızdan pay almaz.
 
 > Dijital ürünlerde durum farklıdır. Apple'ın kuralları nedeniyle Yallapp uygulaması bunları yalnızca Android'de satar; fiziksel ürünler ikisinde de satılır. Hangi platformu seçerseniz seçin, iPhone uygulaması için ödeme yapmadan önce bunu sorun.
 
@@ -265,7 +265,7 @@ Kendi ürünlerinizle, kendi telefonunuzda bir saat ayırın:
 Hesabınızın kartla ödenen ilk Yallapp paketi 7 gün ücretsiz başlar. Bu sürede denemeniz için Android dosyasını alırsınız; yayınlama ilk tahsilatla açılır.`,
       faq: [
         { q: "WooCommerce mağazası için Türkçe destekli mobil uygulama platformu hangisi?", a: "WooCommerce'i canlı okuyan, kendi ödeme sayfanızı açan ve Türkçe olan bir platform arayın. Yallapp üçünü de karşılar. Karar vermeden önce her platformu bir telefonda, kendi ürün adlarınızla deneyin." },
-        { q: "Web sitem olmadan mağaza uygulaması yapabilir miyim?", a: "Evet. Yallapp'te ürünleri, seçenekleri, stoku ve kargoyu panelden eklersiniz. Müşteriler ödeme kuruluşundaki kendi hesabınıza, havaleyle ya da kapıda öder." },
+        { q: "Web sitem olmadan mağaza uygulaması yapabilir miyim?", a: "Evet. Yallapp'te ürünleri, seçenekleri, stoku ve kargoyu panelden eklersiniz. Müşteriler, ödeme sağlayıcınızdaki hesabınıza kartla, havaleyle ya da kapıda öder." },
         { q: "Uygulamada kapıda ödeme olur mu?", a: "Evet. WooCommerce mağazasında, ödeme sayfanız sunuyorsa görünür. Web sitesi olmayan mağaza, uygulama içi ödemeyi içeren her pakette bunu kendi ödeme yöntemi olarak ekleyebilir." },
         { q: "Kod bilmem gerekir mi?", a: "Hayır. Resimleri, düğmeleri ve ürün listelerini sayfaya yerleştirir, renkleri seçer ve yayınlarsınız. Uygulamayı derleyip mağazalara biz yükleriz." },
         { q: "Sonradan platform değiştirebilir miyim?", a: "Önce uygulamanın kimin geliştirici hesabında olduğunu sorun. Yallapp'te hesaplar sizindir; uygulamanın mağaza sayfası sizde kalır, bağlı mağaza da ürünlerini ve siparişlerini kendi sitesinde tutar." },
