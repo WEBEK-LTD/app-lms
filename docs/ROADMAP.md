@@ -6645,6 +6645,7 @@ The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
 | [x] | 322.9 The blog's first page describes itself and its articles to search engines, as each article does (the live check of 31 December: the three pages without it) | `phase322-blog.test.ts` |
 | [x] | 322.10 The run of 2 January: an article on choosing the platform for a store's app, in Arabic above all (searches 11, 23 and 29 had no page that answers them), what comes before paying and where our own answer is no; `/ar/sitemap.xml` and `/tr/sitemap.xml`, which Google's crawler asked for and didn't find, lead to the site's one sitemap | `phase322-blog.test.ts`, `public.spec.ts` |
 | [x] | 322.11 The guides are named in the reader's language at the end of the Arabic and Turkish articles and in /ar/llms.txt, which assistants read: both had the English names and descriptions (found on 2 January). The file also names the guides of each shop platform, the languages and card payments | `phase322-blog.test.ts`, `llms.test.ts`, `public.spec.ts` |
+| [x] | 322.12 The guide about signing in to an app gave the email services' steps (Google, Microsoft, Zoho, Yandex) in English on its Arabic and Turkish pages, from before the dashboard was translated: they're in the dashboard's own words now. Found by reading the 300 Arabic and Turkish pages of the sitemap for English sentences; no other sentence of ours turned up | `phase322-mail-steps.test.ts` |
 
 ## Phase 323: new customers see Yallapp Studio only
 

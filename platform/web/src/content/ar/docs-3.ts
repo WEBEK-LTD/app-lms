@@ -1,7 +1,7 @@
-import { MAIL_PRESET_STEPS } from "../docs";
+import { AR_MAIL_PRESET_STEPS } from "./mail-steps";
 import type { DocTranslation } from "../translation-types";
 
-/** 55 The documentation in Arabic, part 3: your app. The email services' steps stay as the dashboard shows them. */
+/** 55 The documentation in Arabic, part 3: your app. The email services' steps are in the dashboard's words (mail-steps.ts). */
 export const AR_DOCS_3: Record<string, DocTranslation> = {
   "setup-steps": {
     title: "خطوات الإعداد",
@@ -319,7 +319,7 @@ export const AR_DOCS_3: Record<string, DocTranslation> = {
 
 تُرسل رسائل البريد الإلكتروني إلى مستخدمي تطبيقك، مثل رموز تسجيل الدخول بالبريد، من عنوان Yallapp باسم تطبيقك. ولإرسالها من عنوانك الخاص، مثل hello@your-site.com، افتح **تسجيل الدخول إلى التطبيق**، وانتقل إلى **بريد تطبيقك**، واختر **خادم البريد الخاص بي** ثم اختر خدمة بريدك. تُملأ إعدادات الخادم لك؛ اتبع الخطوات المعروضة لخدمتك (كما تظهر في لوحة التحكم):
 
-${MAIL_PRESET_STEPS}
+${AR_MAIL_PRESET_STEPS}
 
 ثم اكتب اسم المستخدم وكلمة المرور، و**اسم المرسِل** الذي يراه الناس (عادةً اسم تطبيقك)، و**عنوان المرسِل**، واحفظ. تُخزَّن كلمة المرور مشفّرة ولا تُعرض مرة أخرى؛ اتركها فارغة لاحقًا للإبقاء عليها. استخدم عنوان صندوق البريد نفسه كعنوان للمرسِل: كثير من الخدمات ترفض العناوين الأخرى، وتنبّهك الصفحة عندما يختلف عن اسم المستخدم. و**عنوان الرد** اختياري.
 
