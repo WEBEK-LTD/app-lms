@@ -216,6 +216,8 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
         showroom: hasFeature(plan, "car_showroom") || app.demo === true,
         // 310 A real estate company (its own store, read only for its apps).
         ...(app.connector?.kind === "realty" ? { realty: { ...(await import("@/lib/realty/hosted")).realtyHosted(store, client), on: hasFeature(plan, "realty") || app.demo === true } } : {}),
+        // 331 Home services (its own store, read only for its apps).
+        ...(app.connector?.kind === "home_services" ? { homeServices: { ...(await import("@/lib/home-services/hosted")).homeServicesHosted(store, client), on: hasFeature(plan, "home_services") || app.demo === true } } : {}),
         // 289 A store's boutiques, on a plan with marketplaces.
         boutiques: boutiquesOn(app, plan),
         // 45 Lessons saved for offline viewing: offline mode in the plan and the owner's choice.

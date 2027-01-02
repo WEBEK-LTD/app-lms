@@ -2,6 +2,7 @@ import { ENGINES, isAppType } from "../app/kinds";
 import type { DataStore } from "../data/store";
 import { DEFAULT_BOOKING_SETUP, DEFAULT_COURSE_SETUP, type App } from "../data/types";
 import type { ItemSource } from "../pages/types";
+import { getHomeServicesStore } from "../home-services/store/get";
 import { getRealtyStore } from "../realty/store/get";
 
 /**
@@ -10,7 +11,7 @@ import { getRealtyStore } from "../realty/store/get";
  * products, a salon's services, its team, …).
  */
 
-export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights", "showroom_cars", "realty_projects"] as const;
+export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights", "showroom_cars", "realty_projects", "home_services"] as const;
 export type SampleList = (typeof SAMPLE_LISTS)[number];
 
 export function isSampleList(value: unknown): value is SampleList {
@@ -37,6 +38,8 @@ const LISTS_OF_SOURCE: Partial<Record<ItemSource, SampleList[]>> = {
   showroom_cars: ["showroom_cars"],
   // 310 A real estate company's projects, with its properties by themselves.
   realty_projects: ["realty_projects"],
+  // 331 A home services company's services, with the professionals who do them.
+  home_services: ["home_services"],
 };
 
 /** The dashboard page of each list, where its banner shows. */
@@ -59,6 +62,7 @@ export const LIST_PAGE: Record<SampleList, string> = {
   flights: "/dashboard/travel/flights",
   showroom_cars: "/dashboard/showroom/vehicles",
   realty_projects: "/dashboard/realty/projects",
+  home_services: "/dashboard/home-services/services",
 };
 
 /**
@@ -147,6 +151,10 @@ export async function countList(store: DataStore, app: App, list: SampleList): P
     case "realty_projects": {
       const realty = await getRealtyStore();
       return counted([...(await realty.listProjects(app.id)), ...(await realty.listUnits({ appId: app.id, projectId: null }))]);
+    }
+    case "home_services": {
+      const hs = await getHomeServicesStore();
+      return counted([...(await hs.listServices(app.id)), ...(await hs.listPros(app.id))]);
     }
   }
 }

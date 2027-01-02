@@ -21,7 +21,7 @@ import type { Action, BlockType, ItemSource, LayoutBlock, LayoutTab, ScreenName 
 export const APP_VERTICALS = ["restaurant", "clinic", "fitness", "charity", "services", "instructors", "taxi", "marketplace"] as const satisfies readonly AppVertical[];
 
 /** Content the client manages in the dashboard, served by the hosted API (a connector kind). */
-export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community" | "showroom" | "realty">;
+export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community" | "showroom" | "realty" | "home_services">;
 
 /** The Website step's choices: where the app's content comes from. */
 export type WebsiteChoice = "wordpress" | "custom_api" | "setup_requested" | "shopify" | "catalog" | "platform";
@@ -1141,6 +1141,71 @@ export const ENGINES: Record<AppType, EngineInfo> = {
     // 310.7 Nasma (lib/demo/realty.ts), shown once the kind is.
     demo: { slug: "real-estate-company" },
   },
+  // 331 Home services: a company that sends professionals to people's homes, on the hosted API only. Customers ask, the professionals near them send prices, and one is followed to the door.
+  home_services: {
+    id: "home_services",
+    name: "Home services",
+    icon: "build",
+    homePath: "/home-services/home",
+    configCheck: { label: "Config has the home services settings", fix: "Add `home_services` to /config.", key: "home_services", in: "root", type: "object" },
+    websites: ["catalog"],
+    sitePlaceholder: "https://your-company.com",
+    platformChoice: { title: "Another platform", text: "Your services come from another platform." },
+    platformPhoneNote: null,
+    ownContent: {
+      kind: "home_services",
+      choice: {
+        title: "Services and professionals managed in Yallapp",
+        text: "Add the services you offer and the professionals who do them, each with where they work from. Customers ask in the app, the nearest professionals send their prices, and you take your share of every job.",
+      },
+      next: "After this step, set your share and how customers pay on the **Settings** page, then add your professionals on the **Professionals** page. Customers and professionals sign in to the app with",
+      switchLabel: "No website: a home services company in the dashboard",
+      adminLabel: "Home services: services, professionals and requests in the dashboard",
+      nav: {
+        label: "Your company",
+        items: [
+          { href: "/dashboard/home-services/requests", label: "Requests", icon: "receipt_long" },
+          { href: "/dashboard/home-services/professionals", label: "Professionals", icon: "groups" },
+          { href: "/dashboard/home-services/map", label: "Map", icon: "map" },
+          { href: "/dashboard/home-services/services", label: "Services", icon: "build" },
+          { href: "/dashboard/home-services/money", label: "Wallets", icon: "payments" },
+          { href: "/dashboard/home-services/complaints", label: "Complaints", icon: "flag" },
+          { href: "/dashboard/home-services/reports", label: "Reports", icon: "monitoring" },
+          { href: "/dashboard/home-services/settings", label: "Settings", icon: "tune" },
+        ],
+      },
+    },
+    pages: {
+      // 331 Its screens (mobile/lib/modules/home_services): every service with who is nearest, the person's requests, and a professional's work.
+      source: "home_services",
+      read: null,
+      blocks: [],
+      screens: ["hs_home", "hs_orders", "hs_work", "messages", "account", "settings", "notifications"],
+      aliases: { services: "hs_home", orders: "hs_orders" },
+      tabs: [tab("requests", "Requests", "receipt_long", "hs_orders")],
+      home: [
+        {
+          id: "services",
+          type: "items",
+          visibility: "everyone",
+          title: "Our services",
+          source: "home_services",
+          layout: "grid",
+          see_all: { type: "screen", screen: "hs_home" },
+          query: newest(12),
+        },
+      ],
+    },
+    categories: { play: "House & Home", appStore: "Lifestyle" },
+    words: {
+      items: "services",
+      storeDescription: "Describe your company: the services you do at home, where you work, and how people ask for a professional and choose a price in the app.",
+      ratingExample: "For example: a company that sends plumbers and electricians to homes. No violence, gambling or dating. People can message the professional who comes. No ads.",
+      iphone: null,
+      cardPayments: "Take the price of a job by card once it is done, through your payment page.",
+    },
+    demo: null,
+  },
 };
 
 /** What the app type picker offers, in its order. The first kind of each engine is its default (vertical null). */
@@ -1570,6 +1635,20 @@ export const KINDS: readonly KindInfo[] = [
     marketing: { slug: "real-estate-company", icon: "location_city" },
     reviewNote: "People explore the company's projects and properties, work out their instalments and ask for a visit. No account is needed to browse.",
   },
+  {
+    // 331 The home services engine's one kind.
+    id: "home_services",
+    engine: "home_services",
+    vertical: null,
+    name: "Home services",
+    description: "Plumbing, electricity, cleaning and every other trade: customers ask, the nearest professionals send their prices, and the one they choose is followed to the door.",
+    requires: "No website needed: you add your services and professionals here in the dashboard · Your own iyzico, Kashier, Fawaterk, Stripe or PayPal account for cards",
+    icon: "build",
+    tile: "bg-tile-1 text-[#24476B]",
+    building: true,
+    marketing: { slug: "home-services", icon: "build" },
+    reviewNote: "People choose a service and a fault, give an address and get prices from the professionals near it; they choose one, follow them on the map, write to them or call, and rate the work. A professional signs in to the same app to send prices and do the jobs. No account is needed to browse.",
+  },
 ];
 
 /** 310 The kinds Yallapp says it makes: all but one still being built. */
@@ -1674,6 +1753,7 @@ const MAIN_SCREENS: Readonly<Record<string, ScreenName>> = {
   car_showroom: "showroom_cars",
   // 310 The company's projects and homes.
   realty: "realty_home",
+  home_services: "hs_home",
   rides: "ride",
   taxi: "ride",
   school: "school",

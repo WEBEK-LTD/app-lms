@@ -10,6 +10,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { getMediaStorage } from "@/lib/media/storage";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { getHomeServicesStore } from "@/lib/home-services/store/server";
 import { getRealtyStore } from "@/lib/realty/store/server";
 import { recordTeamActivity } from "@/lib/team/activity";
 
@@ -36,7 +37,7 @@ export async function copyAgencyAppAction(formData: FormData): Promise<void> {
   const now = new Date();
   // A copy is heavy (every table, every picture): as rare as starting a payment.
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, run.agency.clientId, now)).allowed) back({ app: appId, error: "busy" });
-  const copied = await copyAgencyApp({ store, now, copyBlob, media: getMediaStorage(), realty: await getRealtyStore(), agency: run.agency }, { appId, toClientId, name });
+  const copied = await copyAgencyApp({ store, now, copyBlob, media: getMediaStorage(), realty: await getRealtyStore(), homeServices: await getHomeServicesStore(), agency: run.agency }, { appId, toClientId, name });
   if (!copied.ok) back({ app: appId, error: copied.refusal });
   const { result, from } = copied as Extract<typeof copied, { ok: true }>;
   const into = toClientId === run.agency.clientId ? "the agency's own account" : "a client's account";

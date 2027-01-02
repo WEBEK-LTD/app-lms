@@ -6,7 +6,7 @@
  * shows its places: the restaurants' list (Zad's places and Zad Market).
  */
 /** 128 The list the app's screens of delivery and rides show, which a page drawn around them needs filled; 295 and travel's, whose second look lists its hotels nowhere else; 310.8 and the real estate company's, whose home is its own screen. */
-const SCREEN_LISTS: Partial<Record<string, string>> = { send_parcel: "delivery_services", ride: "vehicle_types", stays: "hotels", hotel_results: "hotels", realty_home: "realty_projects" };
+const SCREEN_LISTS: Partial<Record<string, string>> = { send_parcel: "delivery_services", ride: "vehicle_types", stays: "hotels", hotel_results: "hotels", realty_home: "realty_projects", hs_home: "home_services" };
 
 export function sourcesIn(value: unknown, found = new Set<string>()): Set<string> {
   if (Array.isArray(value)) {

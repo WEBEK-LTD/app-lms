@@ -36,6 +36,7 @@ export const CONNECTOR_VERSIONS: Record<ConnectorId, ConnectorVersion> = {
   // 126
   travel: { name: "Travel: hotels, rooms, flights and bookings", version: "1.0.0", api: "Yallapp" },
   // 310
+  home_services: { name: "Home services: services, professionals and requests", version: "1.0.0", api: "Yallapp" },
   realty: { name: "Real estate company: projects, units and clients", version: "1.0.0", api: "Yallapp" },
   // 260
   showroom: { name: "Car showroom: cars for sale and for rent, rentals, test drives and inquiries", version: "1.0.0", api: "Yallapp" },

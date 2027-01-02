@@ -392,6 +392,7 @@ const GALLERY_ITEMS: Record<ItemSource, [string, string, string][]> = {
   // 260 B
   showroom_cars: [["Porsche 911 Carrera S", "2019 · 38,400 km", "/showroom-photos/porsche-rain.jpg"], ["Mercedes-Benz CLS 400", "2018 · 61,000 km", "/showroom-photos/mercedes-silhouette.jpg"], ["Land Rover Defender 110", "2015 · 92,000 km", "/showroom-photos/defender.jpg"], ["BMW M4 Coupe", "2021 · 24,000 km", "/showroom-photos/bmw-m4.jpg"]],
   realty_projects: [],
+  home_services: [],
 };
 
 /** Each landing shown for a kind of its own, in a colour of its own (the project's). */
@@ -416,7 +417,7 @@ describe("130.63 the gallery for the owner's review (mobile/test/support/new_pre
   it("is Monochrome luxe for every kind and the six landings, as the app draws them", () => {
     const base = appUrl();
     // 235 The Community kind's designs are its own three (lib/pages/designs/community.ts), not in this gallery; 310 nor is the real estate company, whose approved look is its template Nasma.
-    const mono = KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty").map((kind) => {
+    const mono = KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty" && k.engine !== "home_services").map((kind) => {
       const file = makeDesign(monoOf(kind), context(projectApp(kind)), words, LANGS);
       return { kind: kind.id, engine: kind.engine, vertical: kind.vertical, tabs: tabsOf(kind.id), font: file.look?.font, secondary: file.look?.secondary_color, accent: PREMIUM_PALETTES.mono.brand, tab_bar: file.look?.tab_bar, system: file.look?.screens?.system, home: file.pages[0]!.studio };
     });

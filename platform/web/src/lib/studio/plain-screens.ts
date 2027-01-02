@@ -40,6 +40,7 @@ const LISTS: Partial<Record<AppType, ItemSource>> = {
   travel: "hotels",
   car_showroom: "showroom_cars",
   realty: "realty_projects",
+  home_services: "home_services",
 };
 
 const rows = (from: PlainRows, most = 6): PlainScreen => ({ look: "rows", from, most });
@@ -174,6 +175,10 @@ const SCREENS: Record<string, PlainScreen> = {
   realty_compare: cards("realty_projects", 2),
   realty_contract: own("description"),
   my_realty: own("key"),
+  // 331 Home services.
+  hs_home: cards("home_services"),
+  hs_orders: own("receipt_long"),
+  hs_work: own("build"),
   // The other kinds a designer's template can be for.
   services: rows("services"),
   classes: rows("services"),
@@ -224,6 +229,7 @@ const ICONS: Partial<Record<PlainRows, IconName>> = {
   vehicle_types: "directions_car",
   showroom_cars: "directions_car",
   realty_projects: "apartment",
+  home_services: "build",
   hotels: "hotel",
   rooms: "bed",
   flights: "flight_takeoff",

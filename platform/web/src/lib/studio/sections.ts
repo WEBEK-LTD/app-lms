@@ -6,6 +6,7 @@ import { ACADEMY_PROJECT, academyHome, type TemplateProject } from "./academy";
 import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
 import { showroomTemplates } from "./showroom-templates";
 import { showroomPremiumTemplates } from "./showroom-premium";
+import { homeServicesTemplates } from "./home-services-template";
 import { realtyTemplates } from "./realty-template";
 import { maaradTemplates } from "./maarad";
 import { storeLookTemplates } from "./store-looks";
@@ -1440,6 +1441,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   ...showroomPremiumTemplates(),
   // 310 The real estate company: Nasma, daylight and calm (lib/studio/realty-template.ts).
   ...realtyTemplates(),
+  // 331 Home services: Osta (lib/studio/home-services-template.ts).
+  ...homeServicesTemplates(),
   // 289 Maarad, the clothes marketplace: the whole project, its boutiques, sale and codes (lib/studio/maarad.ts).
   ...maaradTemplates(),
   // 311 The seven store looks with living scenes, once they open.

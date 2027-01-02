@@ -49,6 +49,7 @@ import { SAMPLE_RIDER_NAME } from "../rides/sample";
 import { membershipToUse } from "../bookings/memberships";
 import { clientAccountState, longestLicense } from "../license/status";
 import type { BuildConfig } from "../build-config/types";
+import * as homeServicesSchema from "../db/home-services-schema";
 import * as realtySchema from "../db/realty-schema";
 import * as schema from "../db/schema";
 import { planFamily, STUDIO_PLANS } from "../plans";
@@ -11574,6 +11575,9 @@ export class MysqlStore implements DataStore {
         db.select({ data: realtySchema.realtyProjects.data }).from(realtySchema.realtyProjects).where(eq(realtySchema.realtyProjects.appId, appId)),
         db.select({ data: realtySchema.realtyModels.data }).from(realtySchema.realtyModels).where(eq(realtySchema.realtyModels.appId, appId)),
         db.select({ data: realtySchema.realtyUnits.data }).from(realtySchema.realtyUnits).where(eq(realtySchema.realtyUnits.appId, appId)),
+        // 331 A home services company's services and professionals.
+        db.select({ data: homeServicesSchema.hsServices.data }).from(homeServicesSchema.hsServices).where(eq(homeServicesSchema.hsServices.appId, appId)),
+        db.select({ data: homeServicesSchema.hsPros.data }).from(homeServicesSchema.hsPros).where(eq(homeServicesSchema.hsPros.appId, appId)),
       ]),
     );
     return assetIdsIn(JSON.stringify(rows));
@@ -15125,7 +15129,7 @@ function liveLicense() {
 
 /** 132.112 The tables by their names. */
 const TABLES_BY_NAME = new Map<string, MySqlTable>(
-  ([...Object.values(schema), ...Object.values(realtySchema)] as unknown[])
+  ([...Object.values(schema), ...Object.values(realtySchema), ...Object.values(homeServicesSchema)] as unknown[])
     .filter((value): value is MySqlTable => is(value, MySqlTableClass))
     .map((table) => [getTableName(table), table]),
 );

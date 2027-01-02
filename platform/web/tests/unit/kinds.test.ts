@@ -177,11 +177,11 @@ const appOf = (appType: AppType, patch: Partial<App> = {}): App => ({ ...newApp(
 describe("20 app kinds registry", () => {
   it("lists the four engines and kinds with the values they had", () => {
     // 126 Travel, last.
-    expect(APP_TYPES).toEqual([...FOUR, "news", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom", "realty"]);
+    expect(APP_TYPES).toEqual([...FOUR, "news", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom", "realty", "home_services"]);
     // 21 Clinic is the first kind with a vertical; the four default kinds are as they were. 23 News is a new engine. 26 Restaurant & café after Store.
     // 27 Gym & fitness: the bookings engine with the fitness vertical, after Clinic. 28 Events & tickets, a new engine. 29 Charity & donations, a new
     // engine whose only kind has the charity vertical, last. 84.1 Services & companies: the bookings engine, after Gym & fitness.
-    expect(KINDS.map((k) => k.id)).toEqual(["academy", "store", "restaurant", "bookings", "clinic", "fitness", "services", "real_estate", "news", "events", "charity", "delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "travel", "community", "car_showroom", "realty"]);
+    expect(KINDS.map((k) => k.id)).toEqual(["academy", "store", "restaurant", "bookings", "clinic", "fitness", "services", "real_estate", "news", "events", "charity", "delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "travel", "community", "car_showroom", "realty", "home_services"]);
     for (const type of FOUR) {
       expect(ENGINES[type].name).toBe(BEFORE.names[type]);
       expect(ENGINES[type].icon).toBe(BEFORE.icons[type]);
@@ -239,6 +239,7 @@ describe("20 app kinds registry", () => {
       community: "No website: a community run in the dashboard",
       showroom: "No website: a car showroom in the dashboard",
       realty: "No website: a real estate company in the dashboard",
+      home_services: "No website: a home services company in the dashboard",
     });
     for (const [kind, [label, ...items]] of Object.entries(BEFORE.contentNav)) {
       const nav = engineOfContent(kind)!.ownContent.nav;
@@ -306,7 +307,7 @@ describe("20 app kinds registry", () => {
 
   it("keeps Real estate on the hosted API only", () => {
     // 28 Events & tickets and 29 Charity & donations are hosted only too, for now.
-    expect(APP_TYPES.filter(hostedOnly)).toEqual(["real_estate", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom", "realty"]);
+    expect(APP_TYPES.filter(hostedOnly)).toEqual(["real_estate", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom", "realty", "home_services"]);
     const wordpress = appOf("real_estate", { websiteDoneAt: NOW });
     expect(websiteReady(wordpress)).toBe(false);
     expect(previewContentSource(wordpress, true)).toBe("none");
@@ -388,6 +389,7 @@ describe("20 app kinds registry", () => {
       { id: "community", label: "Community" },
       { id: "car_showroom", label: "Car showroom" },
       { id: "realty", label: "Real estate company" },
+      { id: "home_services", label: "Home services" },
     ]);
     expect(describeAudience({ kind: "app_type", appTypes: ["real_estate", "store"] }, planNames)).toBe("App types: Real estate, Store");
   });
@@ -524,6 +526,7 @@ describe("31 each engine's screens match its Flutter module", () => {
     community: "community",
     car_showroom: "car_showroom",
     realty: "realty",
+    home_services: "home_services",
   };
   const snake = (name: string) => name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
 

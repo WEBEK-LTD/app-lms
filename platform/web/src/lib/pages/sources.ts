@@ -23,12 +23,12 @@ export function itemSourcesFor(app: Pick<App, "appType" | "backend"> & Partial<P
 /** Sources with categories the app can show (29 campaigns have none). */
 export function categorySourcesFor(app: Pick<App, "appType" | "backend"> & Partial<Pick<App, "connector">>): ItemSource[] {
   // 180.14 Not events: their categories are named, not numbered, so the block had nothing to show (the events screens have their own chips).
-  return itemSourcesFor(app).filter((s) => s !== "listings" && s !== "campaigns" && s !== "events" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars" && s !== "realty_projects");
+  return itemSourcesFor(app).filter((s) => s !== "listings" && s !== "campaigns" && s !== "events" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars" && s !== "realty_projects" && s !== "home_services");
 }
 
 /** 29 Sources the app can search: campaigns are a short list, without a search. */
 export function searchSourcesFor(app: Pick<App, "appType" | "backend"> & Partial<Pick<App, "connector">>): ItemSource[] {
-  return itemSourcesFor(app).filter((s) => s !== "campaigns" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars" && s !== "realty_projects");
+  return itemSourcesFor(app).filter((s) => s !== "campaigns" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars" && s !== "realty_projects" && s !== "home_services");
 }
 
 /** Block types the app's pages can use. */
@@ -63,6 +63,7 @@ export const SOURCE_NAMES: Record<ItemSource, string> = {
   bundles: "Course bundles",
   showroom_cars: "Cars",
   realty_projects: "Projects",
+  home_services: "Services",
 };
 
 // 31 Screens and orders per app
@@ -201,6 +202,8 @@ export const SOURCE_SORTS: Record<ItemSource, readonly ItemsSort[]> = {
   showroom_cars: ["newest", "price_asc", "price_desc"],
   // 310 In the company's order, or by what a home in it starts from.
   realty_projects: ["newest", "price_asc", "price_desc"],
+  // 331 In the company's order.
+  home_services: ["newest"],
 };
 
 /** The list's order, or the first one when the source can't be sorted that way. */

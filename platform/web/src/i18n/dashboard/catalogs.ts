@@ -55,6 +55,7 @@ import * as food from "./food";
 import * as market from "./market";
 import * as rides from "./rides";
 import * as travel from "./travel";
+import * as homeServices from "./home-services";
 import * as realty from "./realty";
 import * as showroom from "./showroom";
 import * as downloadPage from "./download-page";
@@ -145,7 +146,7 @@ import * as phoneStudio from "./phone-studio";
 import * as trial from "./trial";
 
 /** Every area. A new area is one import and one entry here. */
-export const AREAS = { common, nav, lib, forms, kinds, overview, license, setup, pages, media, languages, health, preview, analytics, notify, signin, builds, publishing, stores, courses, shop, orders, articles, events, bookings, donations, listings, checks, emails, owner, team, providers, community, door, freeze, account, security, apps, chat, integrations, imports, campaigns, inapp, studio, delivery, food, market, rides, teachers, school, taxi, samples, lms, reports, bus, library, salaries, schoolLife, learning, parents, university, bot, start, travel, selling, studioMarket, marketMoney, gateways, studioKit, studioPage, manage, working, addons, yalla, money, inAppPay, zones, apns, autoShots, stories, marketDiscounts, marketPage, shopTypes, tech, shopFeatures, appCommunity, contracts, customApps, customLook, showroom, downloadPage, boutiques, agency, offers, wheel, groups, lives, cards, phoneApp, phoneShop, phoneLearn, phoneBook, phoneMove, phoneSchool, phoneStay, phoneMore, phoneLook, phonePublish, phoneAccount, phoneStudio, realty, trial } as const;
+export const AREAS = { homeServices, common, nav, lib, forms, kinds, overview, license, setup, pages, media, languages, health, preview, analytics, notify, signin, builds, publishing, stores, courses, shop, orders, articles, events, bookings, donations, listings, checks, emails, owner, team, providers, community, door, freeze, account, security, apps, chat, integrations, imports, campaigns, inapp, studio, delivery, food, market, rides, teachers, school, taxi, samples, lms, reports, bus, library, salaries, schoolLife, learning, parents, university, bot, start, travel, selling, studioMarket, marketMoney, gateways, studioKit, studioPage, manage, working, addons, yalla, money, inAppPay, zones, apns, autoShots, stories, marketDiscounts, marketPage, shopTypes, tech, shopFeatures, appCommunity, contracts, customApps, customLook, showroom, downloadPage, boutiques, agency, offers, wheel, groups, lives, cards, phoneApp, phoneShop, phoneLearn, phoneBook, phoneMove, phoneSchool, phoneStay, phoneMore, phoneLook, phonePublish, phoneAccount, phoneStudio, realty, trial } as const;
 
 // 92.14 The texts in other words for a white-labelled agency's client: here so they stay in the same chunk.
 export { OTHER_WORDS, staysOurs } from "./white-label";

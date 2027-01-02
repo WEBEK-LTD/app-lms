@@ -102,7 +102,7 @@ export class MysqlHomeServicesStore implements HomeServicesStore {
   async createPro({ services: ids, ...input }: HsProInput, now: Date) {
     try {
       const id = await this.db.transaction(async (tx) => {
-        const { columns, data } = split(input, PRO_COLUMNS);
+        const { columns, data } = split(input as Omit<HsPro, "services" | "id" | "createdAt">, PRO_COLUMNS);
         const [r] = await tx.insert(pros).values({ ...columns, data, createdAt: now });
         await this.setServices(tx, input.appId, Number(r.insertId), ids);
         return Number(r.insertId);
@@ -118,7 +118,7 @@ export class MysqlHomeServicesStore implements HomeServicesStore {
       return await this.db.transaction(async (tx) => {
         const [row] = await tx.select().from(pros).where(and(eq(pros.appId, appId), eq(pros.id, id))).limit(1).for("update");
         if (!row) return false;
-        const { columns, data } = split(patch as Partial<HsProInput>, PRO_COLUMNS);
+        const { columns, data } = split(patch as Partial<Omit<HsPro, "services" | "id" | "createdAt">>, PRO_COLUMNS);
         await tx.update(pros).set({ ...columns, appId, data: { ...row.data, ...data } }).where(eq(pros.id, id));
         if (ids) await this.setServices(tx, appId, id, ids);
         return true;

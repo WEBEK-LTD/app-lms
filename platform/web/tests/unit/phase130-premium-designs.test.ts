@@ -258,13 +258,14 @@ const GALLERY_ITEMS: Record<ItemSource, [string, string, string][]> = {
   // 260 B
   showroom_cars: [["Porsche 911 Carrera S", "2019 · 38,400 km", "/showroom-photos/porsche-rain.jpg"], ["Mercedes-Benz CLS 400", "2018 · 61,000 km", "/showroom-photos/mercedes-silhouette.jpg"], ["Land Rover Defender 110", "2015 · 92,000 km", "/showroom-photos/defender.jpg"], ["BMW M4 Coupe", "2021 · 24,000 km", "/showroom-photos/bmw-m4.jpg"]],
   realty_projects: [],
+  home_services: [],
 };
 
 describe("130.38 the gallery for the owner's review (mobile/test/support/premium_designs.json)", () => {
   it("is every kind's premium designs as the app draws them", () => {
     const base = appUrl();
     // 235 The Community kind's designs are its own three (lib/pages/designs/community.ts), not in this gallery.
-    const kinds = KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty").map((kind) => {
+    const kinds = KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty" && k.engine !== "home_services").map((kind) => {
       const app = projectApp(kind);
       const ctx = context(app);
       return {

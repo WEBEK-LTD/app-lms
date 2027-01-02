@@ -66,6 +66,8 @@ const EXPECTED: Record<SampleList, [number, number]> = {
   showroom_cars: [11, 11],
   // 310 Two projects (a tower and six villas) and three properties by themselves.
   realty_projects: [5, 5],
+  // 331 Nine services and twelve professionals.
+  home_services: [21, 21],
 };
 
 /** The lists 110.2's samples fill: all but the school demo's own. */

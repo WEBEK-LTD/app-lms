@@ -60,6 +60,8 @@ const SESSION_MARGIN_MS = 24 * 3600_000;
 const USER_AGENT = "Yallapp taxi (https://yallapp.com.tr)";
 /** 112.6 Shorter for the address at a position: the field stays as it is without one. */
 const ADDRESS_MS = 4000;
+/** 331 Shorter still for who is nearest: the list has its estimates without it. */
+const TABLE_MS = 2500;
 
 export interface MapDeps {
   /** Google's own servers. */
@@ -340,6 +342,22 @@ async function osmRoute(routingUrl: string, from: LatLng, to: LatLng, deps: MapD
   };
 }
 
+/** 331 The roads from one place to several, in one question (OSRM's table); null for one no road reaches. */
+async function osmTable(routingUrl: string, to: LatLng, from: LatLng[], deps: MapDeps): Promise<({ distanceKm: number; minutes: number } | null)[]> {
+  const places = [to, ...from].map((p) => `${p.lng},${p.lat}`).join(";");
+  const body = (await companyCall(deps, `${routingUrl}/table/v1/driving/${places}?destinations=0&sources=${from.map((_, i) => i + 1).join(";")}&annotations=distance,duration`, TABLE_MS)) as {
+    code?: string;
+    distances?: (number | null)[][];
+    durations?: (number | null)[][];
+  };
+  if (body.code !== "Ok" || !Array.isArray(body.distances)) throw new MapError("There's no road between these places.", "no_route");
+  return from.map((_, i) => {
+    const metres = body.distances?.[i]?.[0];
+    const seconds = body.durations?.[i]?.[0];
+    return typeof metres === "number" ? { distanceKm: metres / 1000, minutes: Math.max(1, Math.round((seconds ?? 0) / 60)) } : null;
+  });
+}
+
 // Either
 
 export interface MapAccess {
@@ -413,6 +431,17 @@ export async function routeBetween(access: MapAccess, from: LatLng, to: LatLng, 
 }
 
 /** One line of the Maps & live page's test. */
+/** 331 How far each of these is from a place by road, when the map's own routing server says; null when it can't (Google's asks for each pair apart). */
+export async function roadsTo(access: MapAccess | null, to: LatLng, from: LatLng[], deps: MapDeps = {}): Promise<({ distanceKm: number; minutes: number } | null)[] | null> {
+  if (!access || access.settings.provider === "google" || !access.settings.routingUrl || from.length === 0) return null;
+  try {
+    return await osmTable(access.settings.routingUrl, to, from, deps);
+  } catch (e) {
+    if (e instanceof MapError) return null;
+    throw e;
+  }
+}
+
 export interface MapCheck {
   part: "tiles" | "search" | "routes";
   ok: boolean;

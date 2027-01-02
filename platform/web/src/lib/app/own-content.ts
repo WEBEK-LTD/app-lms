@@ -33,6 +33,7 @@ export function ownContentSetup(kind: OwnContentKind, app: App, starting?: Catal
     case "showroom":
     // 310 A real estate company takes no payment in the app; its currency starts as the owner's country's.
     case "realty":
+    case "home_services":
       return { connector: { kind }, catalogSettings: catalog };
     case "listings":
     case "articles":

@@ -5,6 +5,8 @@ import { saveTravelPhoto } from "../demo/travel";
 import { makeShowroomSamples, saveShowroomPhoto } from "../showroom/samples";
 // 310 A real estate company's samples.
 import { makeRealtySamples, saveRealtyPhoto } from "../realty/samples";
+import { makeHomeServicesSamples } from "../home-services/samples";
+import { getHomeServicesStore } from "../home-services/store/get";
 import { getRealtyStore } from "../realty/store/get";
 // 289 Maarad's boutiques and their pieces.
 import { isMaarad, makeMaaradSamples, saveMaaradLogo } from "./maarad";
@@ -132,6 +134,8 @@ const SEEDERS: Record<SampleList, (s: Seeding) => Promise<boolean>> = {
   showroom_cars: seedShowroom,
   // 310 The real estate company's projects and properties (lib/realty/samples.ts).
   realty_projects: seedRealty,
+  // 331 A home services company's services and professionals (lib/home-services/samples.ts).
+  home_services: async (s) => (await makeHomeServicesSamples({ hs: await getHomeServicesStore(), app: s.app, now: s.deps.now, lang: s.lang, sample: true })) > 0,
 };
 
 async function seedShowroom(s: Seeding): Promise<boolean> {

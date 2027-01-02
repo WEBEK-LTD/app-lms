@@ -5,6 +5,7 @@ import type { App, Asset } from "../data/types";
 import { extensionOf } from "../media/files";
 import type { MediaStorage } from "../media/storage";
 import { storageKeyOf } from "../media/signing";
+import type { HomeServicesStore } from "../home-services/store";
 import type { RealtyStore } from "../realty/store";
 import { isSecretField } from "../admin/audit";
 import { APP_TABLES } from "./app-tables";
@@ -35,6 +36,8 @@ export interface CopyDeps {
   media: MediaStorage | null;
   /** 310 The real estate company's own store; left out, its content isn't copied. */
   realty?: RealtyStore;
+  /** 331 */
+  homeServices?: HomeServicesStore;
 }
 
 export interface CopyTarget {
@@ -731,6 +734,24 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
       }
       for (const unit of await realty.listUnits({ appId: from, projectId: null })) {
         if (await realty.createUnit(u(ctx, { ...free(omit(unit, "id", "createdAt", "updatedAt")), appId: to, modelId: null, buildingId: null }), now)) count(ctx, "realty_units");
+      }
+    },
+  },
+  {
+    // 331 A home services company's settings and services (never its professionals, its customers' requests or its money).
+    tables: ["hs_settings", "hs_services"],
+    copy: async (ctx) => {
+      const hs = ctx.deps.homeServices;
+      if (!hs || ctx.from.appType !== "home_services") return;
+      const settings = await hs.getSettings(ctx.from.id);
+      if (settings) {
+        await hs.saveSettings(ctx.to.id, settings, ctx.now);
+        count(ctx, "hs_settings");
+      }
+      for (const service of await hs.listServices(ctx.from.id)) {
+        const made = await hs.createService(u(ctx, { ...omit(service, "id"), appId: ctx.to.id }));
+        mapOf(ctx, "hs_services").set(service.id, made.id);
+        count(ctx, "hs_services");
       }
     },
   },

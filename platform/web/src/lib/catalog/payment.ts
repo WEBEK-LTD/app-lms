@@ -13,6 +13,8 @@ import { pushOwnerSafely } from "../owner/push-env";
 import { payFee } from "../school/fees";
 import { tellFeePaid } from "../school/flow";
 import { settleFee } from "../rides/flow";
+import { payHomeService } from "../home-services/payment";
+import { getHomeServicesStore } from "../home-services/store/get";
 import { payRide } from "../rides/payment";
 import { payTravelBooking } from "../travel/payment";
 import { tellTraveller } from "../hosted/connectors/travel";
@@ -538,6 +540,8 @@ export async function deliverPaidOrder(store: DataStore, app: App, order: Catalo
   // 105.2 A card ride's fare is paid, and the cancellation fee it carried with it.
   const ride = await payRide(store, app, order, now);
   if (ride) await settleFee({ store, app, now }, ride);
+  // 331 A home services job paid by card: the professional's part is theirs.
+  if (app.connector?.kind === "home_services") await payHomeService(store, getHomeServicesStore, app, order, now);
   // 126 A travel booking paid online is confirmed, and the traveller told.
   const trip = await payTravelBooking(store, app, order, now);
   if (trip?.status === "confirmed") {

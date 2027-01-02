@@ -13,6 +13,7 @@ import { DeliveryConnector } from "./delivery";
 import { FoodConnector } from "./food";
 import { TaxiConnector } from "./taxi";
 import { TravelConnector } from "./travel";
+import { HomeServicesConnector, type HomeServicesConnectorDeps } from "./home-services";
 import { RealtyConnector, type RealtyConnectorDeps } from "./realty";
 import { ShowroomConnector } from "./showroom";
 import { serviceAccountOf } from "../notify";
@@ -102,6 +103,8 @@ export function connectorFor(
     showroom?: boolean;
     /** 310 A real estate company's store, settings and team (lib/realty/hosted.ts); left out, its app has no content here. */
     realty?: Pick<RealtyConnectorDeps, "realty" | "settings" | "people" | "onNews" | "on">;
+    /** 331 A home services company's store, settings and its phones (lib/home-services/hosted.ts); left out, its app has no content here. */
+    homeServices?: Pick<HomeServicesConnectorDeps, "services" | "settings" | "onNews" | "on">;
     /** 289 A store's boutiques are in the app's plan (lib/market/plan.ts `boutiquesOn`). */
     boutiques?: boolean;
     /** 91.3 A customer asked to return an order. */
@@ -163,6 +166,8 @@ function sourceConnector(app: App, key: Buffer, deps: Parameters<typeof connecto
   if (app.connector?.kind === "showroom") return new ShowroomConnector({ ...deps, app });
   // 310 A real estate company: its projects and properties, visits, questions and contracts.
   if (app.connector?.kind === "realty") return deps.realty ? new RealtyConnector({ store: deps.store, app, assetUrl: deps.assetUrl, ...deps.realty }) : null;
+  // 331 Home services: what customers ask for, the professionals near them, their prices and their jobs.
+  if (app.connector?.kind === "home_services") return deps.homeServices ? new HomeServicesConnector({ store: deps.store, app, assetUrl: deps.assetUrl, platformUrl: deps.platformUrl, cardPayments: deps.cardPayments, uploads: deps.uploads, ...deps.homeServices }) : null;
   if (app.connector?.kind === "platform") return platformConnector(app, key, deps, fetcher);
   if (app.connector?.kind === "shopify") {
     const token = shopifyToken(app, key);

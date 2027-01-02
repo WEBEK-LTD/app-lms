@@ -480,7 +480,7 @@ export const HEADER_ICONS = ["search", "cart", "notifications", "chat", "account
 export const MAX_HEADER_ICONS = 4;
 /** 43 The languages Yallapp ships its own translations in; an app can offer any of `LOCALES` (lib/i18n/locales.ts). */
 export const LANGUAGE_CODES = BUILT_IN_LANGUAGES;
-export const ITEM_SOURCES = ["courses", "products", "services", "posts", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school_news", "bundles", "hotels", "showroom_cars", "realty_projects"] as const;
+export const ITEM_SOURCES = ["courses", "products", "services", "posts", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school_news", "bundles", "hotels", "showroom_cars", "realty_projects", "home_services"] as const;
 export const BLOCK_TYPES = [
   "banner",
   "text",
@@ -581,6 +581,10 @@ export const SCREENS = [
   "realty_search",
   "realty_saved",
   "my_realty",
+  // 331 Home services: every service with who is nearest, the person's requests, and a professional's work.
+  "hs_home",
+  "hs_orders",
+  "hs_work",
 ] as const;
 /**
  * 120 The app's screens a Studio page can be drawn around (`StudioPage.screen`):

@@ -104,9 +104,9 @@ export function parseMediaLink(url: string | null | undefined, baseUrl: string):
   }
 }
 
-/** Whether anyone may open the file from its link: pictures always, other files once the owner shared them. */
-export function isPublic(file: Pick<MediaFile, "kind" | "public">): boolean {
-  return file.kind === "image" || file.public;
+/** Whether anyone may open the file from its link: pictures always (331 but someone's papers never), other files once the owner shared them. */
+export function isPublic(file: Pick<MediaFile, "kind" | "public" | "source">): boolean {
+  return file.source !== "private" && (file.kind === "image" || file.public);
 }
 
 export function extensionOf(file: Pick<MediaFile, "storageKey">): MediaExtension {
@@ -193,7 +193,7 @@ export async function startUpload(
     storageKey: storageKeyOf(input.appId, id, type.extension),
     status: "uploading",
     public: false,
-    source: chat ? "chat" : "library",
+    source: input.source ?? "library",
     createdAt: deps.now,
     updatedAt: deps.now,
   };

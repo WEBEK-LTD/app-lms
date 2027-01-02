@@ -2639,6 +2639,236 @@
       ]
     },
     {
+      "name": "HomeServices",
+      "description": "Home services apps (plumbers, electricians, cleaners and any other trade), on Yallapp's hosted API. People see every service with the professional nearest to their address, say what is wrong and ask; the professionals near them send their prices, one is chosen, followed on the map to the door, paid in cash or by card once the work is done, rated, and called back free under their warranty. A professional uses the same app: they join (the company checks them), say where they work from and how far they go, and get the requests near them. Until a request is theirs they see what is wanted and the street's surroundings, never whose it is or the door. Distances are by road when the app's map has a routing server (`by_road`), else estimated. News comes as `home_service_update` (the customer) and `home_service_job` (the professional) pushes with `order_id`.",
+      "endpoints": [
+        {
+          "id": "getHomeServicesHome",
+          "method": "GET",
+          "path": "/home-services/home",
+          "summary": "Every service, and who is nearest",
+          "description": "Each service with the professional nearest to the address who does it now, and the 12 nearest of all. Without an address, the best rated and no distances. `served` is false outside the company's areas.",
+          "access": "public"
+        },
+        {
+          "id": "listHomeServicesPros",
+          "method": "GET",
+          "path": "/home-services/pros",
+          "summary": "Professionals, the nearest first",
+          "description": null,
+          "access": "public"
+        },
+        {
+          "id": "getHomeServicesPro",
+          "method": "GET",
+          "path": "/home-services/pros/{pro_id}",
+          "summary": "One professional",
+          "description": null,
+          "access": "public"
+        },
+        {
+          "id": "listHomeServicesOrders",
+          "method": "GET",
+          "path": "/me/home-services/orders",
+          "summary": "My requests",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "createHomeServicesOrder",
+          "method": "POST",
+          "path": "/me/home-services/orders",
+          "summary": "Ask for a professional",
+          "description": "The nearest professionals who do it are told. `409`: `out_of_area`, `not_available` (the one asked for by name isn't taking requests), `too_many` (3 waiting already).",
+          "access": "signed-in"
+        },
+        {
+          "id": "getHomeServicesOrder",
+          "method": "GET",
+          "path": "/me/home-services/orders/{order_id}",
+          "summary": "One of my requests",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "chooseHomeServicesOffer",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/choose",
+          "summary": "Take a price",
+          "description": "`409`: `offer_gone` or `invalid_status`.",
+          "access": "signed-in"
+        },
+        {
+          "id": "cancelHomeServicesOrder",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/cancel",
+          "summary": "Cancel a request",
+          "description": "Until the work starts. `409 not_cancellable` otherwise.",
+          "access": "signed-in"
+        },
+        {
+          "id": "payHomeServicesOrder",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/pay",
+          "summary": "Pay a job by card",
+          "description": "Once it is done. The company's payment page.",
+          "access": "signed-in"
+        },
+        {
+          "id": "rateHomeServicesOrder",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/rating",
+          "summary": "Rate the professional",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "complainHomeServicesOrder",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/complaint",
+          "summary": "Complain about a job",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "askHomeServicesWarranty",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/warranty",
+          "summary": "Call them back under the warranty",
+          "description": "`409 no_warranty` once it is over, or while they are already coming back.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listHomeServicesMessages",
+          "method": "GET",
+          "path": "/me/home-services/orders/{order_id}/messages",
+          "summary": "What the two wrote",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "writeHomeServicesMessage",
+          "method": "POST",
+          "path": "/me/home-services/orders/{order_id}/messages",
+          "summary": "Write to the other",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "startHomeServicesUpload",
+          "method": "POST",
+          "path": "/me/home-services/uploads",
+          "summary": "Send a photo",
+          "description": "As `/showroom/uploads`: the bytes are sent in parts to `upload_url`, then `complete`. A `document` opens only from the company's dashboard.",
+          "access": "signed-in"
+        },
+        {
+          "id": "resumeHomeServicesUpload",
+          "method": "POST",
+          "path": "/me/home-services/uploads/{upload_id}/resume",
+          "summary": "Go on sending a photo",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "completeHomeServicesUpload",
+          "method": "POST",
+          "path": "/me/home-services/uploads/{upload_id}/complete",
+          "summary": "The photo is sent",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "getMyHomeServicesPro",
+          "method": "GET",
+          "path": "/me/home-services/pro",
+          "summary": "Am I one of the professionals?",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "joinHomeServices",
+          "method": "POST",
+          "path": "/me/home-services/pro",
+          "summary": "Join the professionals",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "updateMyHomeServicesPro",
+          "method": "PATCH",
+          "path": "/me/home-services/pro",
+          "summary": "Change my page, where I work, or whether I am on",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "sendHomeServicesPosition",
+          "method": "PUT",
+          "path": "/me/home-services/pro/position",
+          "summary": "Where I am, on the way to a customer",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "listMyHomeServicesJobs",
+          "method": "GET",
+          "path": "/me/home-services/pro/orders",
+          "summary": "Requests near me, and my jobs",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "getMyHomeServicesJob",
+          "method": "GET",
+          "path": "/me/home-services/pro/orders/{order_id}",
+          "summary": "One of them",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "offerHomeServices",
+          "method": "PUT",
+          "path": "/me/home-services/pro/orders/{order_id}/offer",
+          "summary": "Send my price, or change it",
+          "description": "`409`: `no_room` (it has all its prices, or it ended) or `taken`.",
+          "access": "signed-in"
+        },
+        {
+          "id": "withdrawHomeServicesOffer",
+          "method": "DELETE",
+          "path": "/me/home-services/pro/orders/{order_id}/offer",
+          "summary": "Take my price back",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "passHomeServices",
+          "method": "POST",
+          "path": "/me/home-services/pro/orders/{order_id}/pass",
+          "summary": "Not for me",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "moveHomeServicesJob",
+          "method": "POST",
+          "path": "/me/home-services/pro/orders/{order_id}/status",
+          "summary": "Move the job on",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "getHomeServicesEarnings",
+          "method": "GET",
+          "path": "/me/home-services/pro/earnings",
+          "summary": "What I earned",
+          "description": null,
+          "access": "signed-in"
+        }
+      ]
+    },
+    {
       "name": "Rides",
       "description": "Ride hailing, on Yallapp's hosted API. The rider sets the pickup and the drop-off, sees each of the company's vehicle types with its fare (`POST /rides/estimate`) and asks for a ride now or, when the company allows it, at a later time (`POST /rides`). The company's drivers get the request one at a time, nearest first, each with a few seconds to accept (`RidesConfig.matching`), or the company gives it to a driver from the dashboard. The rider follows the driver to the pickup and along the ride on the map, can share the ride with a link, call the company's emergency number, cancel (with the company's fee once the free minutes after a driver accepted are over), pay the fare in cash to the driver or by card on the company's payment page, and rate the driver. Fares, fees and the company's share are the company's: Yallapp sets none of them.",
       "endpoints": [

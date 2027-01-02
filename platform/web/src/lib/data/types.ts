@@ -373,7 +373,7 @@ export interface AutoScreenshots {
  * donations app (29, hosted API only). What each engine is and offers is in
  * lib/app/kinds.ts.
  */
-export type AppType = "lms" | "store" | "booking" | "real_estate" | "news" | "events" | "donations" | "delivery" | "food" | "rides" | "school" | "travel" | "community" | "car_showroom" | "realty";
+export type AppType = "lms" | "store" | "booking" | "real_estate" | "news" | "events" | "donations" | "delivery" | "food" | "rides" | "school" | "travel" | "community" | "car_showroom" | "realty" | "home_services";
 
 /** 20 The kind of business, on top of the engine: wording, defaults, the demo and marketing, never routes (lib/app/kinds.ts). */
 export type AppVertical = "restaurant" | "clinic" | "fitness" | "charity" | "services" | "instructors" | "taxi" | "marketplace";
@@ -423,6 +423,8 @@ export type ConnectorConfig =
   | { kind: "showroom" }
   /** 310 The real estate company: projects, units, properties and its CRM in the realty_* tables (lib/realty). */
   | { kind: "realty" }
+  /** 331 Home services: services, professionals, requests, prices and money in the hs_* tables (lib/home-services). */
+  | { kind: "home_services" }
   /**
    * A platform connected with keys (ikas, Ticimax, IdeaSoft, Wix, Teachable,
    * Thinkific, SimplyBook) or with OAuth through Yallapp's partner app
@@ -6565,7 +6567,7 @@ export type ApiWebhookPatch = Partial<Pick<ApiWebhook, "status" | "attempts" | "
 export type MediaKind = "video" | "image" | "pdf" | "audio" | "file";
 
 /** 77 Where a Media file came from: the Media library, or a message in the app's chat. */
-export type MediaSource = "library" | "chat";
+export type MediaSource = "library" | "chat" | "private";
 
 /** "uploading" until the browser's upload is checked and completed; its size counts (reserved) all along. */
 export type MediaStatus = "uploading" | "ready";
@@ -6589,7 +6591,7 @@ export interface MediaFile {
    * may open the lesson.
    */
   public: boolean;
-  /** 77 Uploaded to the Media library, or sent in the chat. */
+  /** 77 Uploaded to the Media library, or sent in the chat; 331 `private`: someone's papers, opened only from the dashboard's signed links. */
   source: MediaSource;
   createdAt: Date;
   updatedAt: Date;

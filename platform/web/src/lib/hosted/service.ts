@@ -722,6 +722,8 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
     ...(extra.showroom ? { showroom: extra.showroom } : {}),
     // 310 A real estate company
     ...(extra.realty ? { realty: extra.realty } : {}),
+    // 331 Home services
+    ...(extra.home_services ? { home_services: extra.home_services } : {}),
     // 235 A community app: its community is the Community API under this app (/api/app/{app_id}/community/v1).
     ...(app.appType === "community" ? { community: {} } : {}),
     // 105.9 Live taxi on the map

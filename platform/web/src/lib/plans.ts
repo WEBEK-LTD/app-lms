@@ -134,11 +134,11 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * 251 `yalla_exams`: Yalla Exams, the same way. 321 `yalla_seasons`: Yalla Seasons, which comes with any of them; `yalla_editor`: Yalla Editor, which comes with the theme; `yalla_store`: Yalla Store, and the templates (lib/yalla/templates.ts), each on its own. What a plan includes of these is set in Admin › Yalla LMS &
  * theme's rule table, which keeps these features in step (lib/yalla/rules.ts); the plans' forms no longer tick them.
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "yalla_agency", "yalla_photo", "yalla_home", "yalla_boards", "yalla_fashion", "yalla_flora", "yalla_menswear", "yalla_mens_next", "leng"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "home_services", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "yalla_agency", "yalla_photo", "yalla_home", "yalla_boards", "yalla_fashion", "yalla_flora", "yalla_menswear", "yalla_mens_next", "leng"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
-export const STUDIO_ONLY_FEATURES: readonly PlanFeature[] = ["studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "realty"];
+export const STUDIO_ONLY_FEATURES: readonly PlanFeature[] = ["studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "realty", "home_services"];
 
 /**
  * 138 What every plan includes, regular and Studio, whatever the team saved
@@ -175,7 +175,7 @@ export const STUDIO_DEFAULT_FEATURES: readonly PlanFeature[] = [...STUDIO_BASE_F
 export const SECOND_APP_KINDS: readonly PlanFeature[] = ["delivery", "food", "market", "rides", "taxi"];
 
 /** 103R The features the team ticks for each Studio plan, as the admin's design lists them (138 publishing is in every plan, so not a choice). */
-export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "realty", "studio_motion", "studio_templates", "yalla_lms", "yalla_theme"];
+export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "realty", "home_services", "studio_motion", "studio_templates", "yalla_lms", "yalla_theme"];
 
 export type SupportLevel = "email" | "whatsapp" | "priority" | "dedicated";
 export const SUPPORT_LEVELS: SupportLevel[] = ["email", "whatsapp", "priority", "dedicated"];
@@ -665,6 +665,13 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     label: "Real estate company",
     description: "Projects with their buildings, units and prices, properties for sale and rent, visits, contracts and instalments, and a CRM: everyone who asks in the app becomes a client the team follows up to the sale.",
     enforced: "The hosted API's /realty and /me/realty endpoints; the office's dashboard pages say so until the plan has it.",
+  },
+  // 331 Off on every plan until the team ticks it.
+  {
+    id: "home_services",
+    label: "Home services",
+    description: "Plumbers, electricians, cleaners and any other trade: customers say what is wrong, the professionals nearest to them send their prices, and the one they choose is followed on the map to the door.",
+    enforced: "The hosted API's /home-services and /me/home-services endpoints; the company's dashboard pages say so until the plan has it.",
   },
   // 237
   {

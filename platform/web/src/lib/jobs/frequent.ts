@@ -30,6 +30,7 @@ import { planHasStoreBilling } from "../store-billing/access";
 import { runStoreProductSync, type StoreProductsRunReport } from "../store-billing/sync";
 import { runStorePurchases, type PurchasesRunReport } from "../store-billing/jobs";
 import { appPlan } from "../entitlements";
+import { runHomeServicesTicks } from "../home-services/tick";
 import { runRideTicks } from "../rides/tick";
 import { runLibraryReminders } from "../school/library";
 import { runSchoolReminders } from "../school/reminders";
@@ -327,6 +328,13 @@ export async function runFrequentJobs(deps: {
     console.error("[frequent] rides", error instanceof Error ? error.message : String(error));
   }
   done("rides");
+  // 331 Home services: requests nobody chose a price for in time end, and their customers are told.
+  try {
+    await runHomeServicesTicks({ store: deps.store, now: deps.now, send: deps.send });
+  } catch (error) {
+    console.error("[frequent] home services", error instanceof Error ? error.message : String(error));
+  }
+  done("home services");
   // 115.21 Marketplaces: orders for later reach their vendor when their preparation should start.
   let market = { apps: 0, released: 0 };
   try {

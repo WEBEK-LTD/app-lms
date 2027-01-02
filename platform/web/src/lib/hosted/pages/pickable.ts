@@ -1,4 +1,5 @@
 // 208 A clothes shop's size chart.
+import { getHomeServicesStore } from "../../home-services/store/get";
 import { getRealtyStore } from "../../realty/store/get";
 import { fashionOf, sizeChartJson } from "../../selling/fashion";
 // 211 An electronics shop's trade-in and Build your PC.
@@ -369,6 +370,10 @@ async function pickableOwn(
     // 310 A real estate company's published projects.
     if (engine.source === "realty_projects") {
       out.items.realty_projects = (await (await getRealtyStore()).listProjects(app.id)).filter((p) => p.status === "published").map((p) => ({ id: String(p.id), title: p.name }));
+    }
+    // 331 A home services company's services.
+    if (engine.source === "home_services") {
+      out.items.home_services = (await (await getHomeServicesStore()).listServices(app.id)).filter((s) => s.active).map((s) => ({ id: String(s.id), title: s.name.text }));
     }
     // 260 A car showroom's cars shown in the app.
     if (engine.source === "showroom_cars") {

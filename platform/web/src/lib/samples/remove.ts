@@ -1,3 +1,5 @@
+import { removeHomeServicesSamples } from "../home-services/samples";
+import { getHomeServicesStore } from "../home-services/store/get";
 import { getRealtyStore } from "../realty/store/get";
 import { syncClassSessions } from "../bookings/classes";
 import { bookingSetup } from "../bookings/setup";
@@ -230,6 +232,10 @@ const REMOVERS: Record<SampleList, (deps: RemoveDeps, app: App) => Promise<Remov
     const samples = (await store.listShowroomVehicles(app.id)).filter((v) => v.sample);
     for (const v of samples) await store.deleteShowroomVehicle(app.id, v.id);
     return { removed: samples.length, assets: samples.flatMap((v) => v.photos) };
+  },
+  // 331 Sample services and professionals; the ones a request names stay.
+  async home_services(_, app) {
+    return { removed: await removeHomeServicesSamples(await getHomeServicesStore(), app.id), assets: [] };
   },
   // 310 A sample project goes with its buildings, models and homes, and a sample property; the ones a client took stay, theirs.
   async realty_projects(_, app) {

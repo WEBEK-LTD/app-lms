@@ -118,6 +118,8 @@ export const SAMPLES_AT: Record<SampleList, string | null> = {
   showroom_cars: "vehicles",
   // The real estate office has screens of its own on the phone.
   realty_projects: null,
+  // 331 As the home services company's.
+  home_services: null,
 };
 
 /** A way out of the page, not an end of what was asked (run.ts answers those). */
