@@ -60,6 +60,7 @@ const EXPECTED: Record<string, string> = {
   delivery: "send_parcel",
   car_showroom: "showroom_cars",
   realty: "realty_home",
+  home_services: "hs_home",
 };
 
 let store: MemoryStore;

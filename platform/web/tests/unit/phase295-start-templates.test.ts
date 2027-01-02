@@ -5,6 +5,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RealtyStore } from "@/lib/realty/store";
 import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { getDashT, type DashKey } from "@/i18n/dashboard";
+import { KINDS } from "@/lib/app/kinds";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_TYPES, demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
@@ -61,7 +62,9 @@ const every = shelves.flatMap((s) => s.templates);
 
 describe("the templates the page shows", () => {
   it("are every template for a whole app that any account may take, each once", () => {
-    const whole = TEMPLATES.filter((t) => t.project && !t.sites).map((t) => t.id);
+    // 331 One of a kind still being built waits with it.
+    const building = new Set<string>(KINDS.filter((k) => k.building).map((k) => k.engine));
+    const whole = TEMPLATES.filter((t) => t.project && !t.sites && !t.fits?.types?.some((type) => building.has(type))).map((t) => t.id);
     const shown = every.map((t) => t.id);
     expect(new Set(shown).size).toBe(shown.length);
     // All but the premium academy's first template: its demo's look A draws the same home, with the newer headers.

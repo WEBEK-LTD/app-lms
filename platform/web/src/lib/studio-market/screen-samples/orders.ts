@@ -183,6 +183,27 @@ export const DELIVERY: Samples = {
 };
 
 /** Messages in any other app: its team. */
+/** 331 A home services company: what a customer asked for, and a professional's requests nearby. */
+export const HOME_SERVICES: Samples = {
+  hs_orders: ({ w, t, date }) => [
+    { kind: "card", person: true, title: t("A leak", "تسريب ماء", "Su kaçağı"), sub: w("hsOnTheWay", { name: t("Hassan Abdullah", "حسن عبد الله", "Hasan Aydın") }), end: "E£250", label: [t("Plumbing", "سباكة", "Tesisat"), "good"], facts: [["schedule", "12:40"]] },
+    {
+      kind: "rows",
+      rows: [
+        { icon: "bolt", title: t("Fit a light", "تركيب إضاءة", "Aydınlatma takma"), sub: w("hsWarrantyUntil", { date: date(12) }), end: "E£180" },
+        { icon: "format_paint", title: t("A room", "غرفة", "Bir oda"), sub: w("hsWarrantyOver"), end: "E£900" },
+      ],
+    },
+  ],
+  hs_work: ({ w, t }) => [
+    { kind: "card", person: true, title: t("A blocked drain", "انسداد", "Tıkanıklık"), sub: t("Salma Karim", "سلمى كريم", "Selma Kerim"), end: t("0.6 km", "0.6 كم", "0,6 km"), label: [w("hsAskedForYou"), "good"], buttons: [w("hsSendPrice")] },
+    { kind: "card", person: true, title: t("Water heater", "سخّان", "Şofben"), sub: t("Adam Hussein", "آدم حسين", "Adem Hüseyin"), end: t("1.4 km", "1.4 كم", "1,4 km"), buttons: [w("hsSendPrice")] },
+  ],
+  messages: ({ t }) => [
+    { kind: "rows", rows: [{ person: true, title: t("Hassan Abdullah", "حسن عبد الله", "Hasan Aydın"), sub: t("I'm ten minutes away.", "سأصل بعد عشر دقائق.", "On dakikaya oradayım."), end: "12:31", unread: 1 }] },
+  ],
+};
+
 export const COMMON: Samples = {
   messages: ({ t }) => [
     { kind: "rows", rows: [{ icon: "support_agent", title: t("Support", "الدعم", "Destek"), sub: t("Hello! How can we help you?", "مرحبًا! كيف يمكننا مساعدتك؟", "Merhaba! Nasıl yardımcı olabiliriz?"), end: "09:30", unread: 1 }] },

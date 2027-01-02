@@ -189,6 +189,7 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  * 320 Yallapp Studio's page again on 30 December 2026: only React's ids, after the free trial's place under the plans.
  * 302 The developers page counts one more endpoint, the courier's days.
+ * 331 And the home services' own group of them.
  * 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 312 And Nakhla School's look D among the school's: its only change.
  * 313 The Studio demos page shows the flower shop's looks C to F too, under its "More looks".
@@ -200,7 +201,7 @@ const BEFORE: Record<string, Record<L, string>> = {
   demo: { en: "84baaaa604dde7b61669a4476fe222fafb2533a150c61e61a033716db1671d55", ar: "3fab0742b3526fb8409b5bbe3d14c5e57d4c08a56a6a497490966fa7e35d5f98", tr: "ed7a4252664093cb68d8315e2c289a9a00f2f8e64e7b3cdae49416e345ffab9b" },
   "demo-studio": { en: "7fd454767ce820b460c18b925c433f7eed8fd4f1a9e39af08833f68d72ce03c7", ar: "efd60411f8b5620027d52f7d59cfbaf5cbf2ea3411ded450034a828dbc80130d", tr: "f7d5211e13d9e65cd1eabfd4990c2ae4eae198415727c784c22ff6d93a1c546f" },
   designers: { en: "7170150b146e4c18346860736d3db1157d7bc0d78ca4b7279ae5cc6d498689cb", ar: "1d05b7a85fc5613cf84d65cf13fc8fc565d3f9599c324929f79f79eb64091fae", tr: "3c7e8d9b83b969db518f0b58c135b27ad0cc14349acec9a8f802b2f6cf27f0f9" },
-  developers: { en: "937290dd31c7b38bab456df97a048c1bb7c0c4321f1b6faf9df7566e3dddd8ee", ar: "cf5f6b9961fcf997305eee0a58335a61a6c9eabcba786b85ab1d64db38fa2f02", tr: "e8d2898aec8e81ebf70c9ff1936ccdf081de3a34862ecefb4a46ca7fcf65c705" },
+  developers: { en: "0a1f2fe343555a80203c78deeb0cb1052fae9076571106a1c37a25f60a0ced6a", ar: "173e68be96dc17fb0aeef9699c7c2e5ba3eaa57faffcf5eea33de1e4bbebeb4c", tr: "70252100beea28c7c8f62abc27b1fff10d1292fb9a4792bec30edfaa613eab0a" },
   compare: { en: "adf90074f83ca91cce94ba01db5ceb44250585ce266e80ccd574ee94259c49bd", ar: "c395ada1aae39a8b327acfff4a0ddb01f06c9089520a59277e5c3623ee5860c8", tr: "e51d09904df531a37ca6ebc715ffdfb19877d0ed03a49d67ce5a4d7ec16ee4aa" },
   "demo-unavailable": { en: "b0abf6b945d5ea40b5a08e30da5a0565bb4b6d9870a7e392c186bfa398d36355", ar: "52a44c91e1cd1db5da779b67c3cebf1859ac4ca3b0294b75ef483ef0d8b62853", tr: "9c8a16beab17c4dc1f44aebf28cd10b0eb498abcdb20bd6a10b89391940db527" },
   "demo-studio-unavailable": { en: "0e8f1c5dcff906362f9f7d598affd6516e913baa2c9fc318e8c21dbf17b7a322", ar: "d055f468c9b12149476fd485bbdcdb78f4640c5f5c7752e27e4d87e25f61f217", tr: "c9ef832821e7f364d67e9d1d0ddd463c1702e5ac6ec9f2a67e6cf532e2d28230" },

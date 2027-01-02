@@ -42,6 +42,7 @@ const OWN_PAGES: Record<string, string[]> = {
   // 260 B Selling your car to the showroom.
   car_showroom: ["sell"],
   realty: [],
+  home_services: [],
 };
 
 const words = (html: string) => html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;

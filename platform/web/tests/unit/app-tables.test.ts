@@ -3,6 +3,7 @@ import { getTableConfig, MySqlTable } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
 import { APP_TABLES } from "@/lib/apps/app-tables";
 import { COPIERS, tablesWithoutCopier } from "@/lib/apps/copy";
+import * as homeServicesSchema from "@/lib/db/home-services-schema";
 import * as realtySchema from "@/lib/db/realty-schema";
 import * as schema from "@/lib/db/schema";
 
@@ -11,7 +12,7 @@ import * as schema from "@/lib/db/schema";
  * a table added to the schema without one fails here, and so does a
  * content table without a copier (lib/apps/copy.ts).
  */
-const tables = ([...Object.values(schema), ...Object.values(realtySchema)] as unknown[]).filter((value): value is MySqlTable => is(value, MySqlTable));
+const tables = ([...Object.values(schema), ...Object.values(realtySchema), ...Object.values(homeServicesSchema)] as unknown[]).filter((value): value is MySqlTable => is(value, MySqlTable));
 
 describe("132 the tables of an app, for copies and moves", () => {
   it("places every table of the schema", () => {

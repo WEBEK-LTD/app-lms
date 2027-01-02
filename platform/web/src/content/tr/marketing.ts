@@ -338,6 +338,7 @@ export const TR_MARKETING: MarketingTranslation = {
     Community: "Topluluk",
     "Car showroom": "Otomobil galerisi",
     "Real estate company": "Gayrimenkul şirketi",
+    "Home services": "Ev hizmetleri",
   },
   solutions: {
     food: {

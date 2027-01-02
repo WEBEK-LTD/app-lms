@@ -252,10 +252,10 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   // 260 A car showroom's cars and settings.
   showroom_settings: "content",
   showroom_vehicles: "content",
-  // 310 A real estate company's settings, projects and units (lib/db/realty-schema.ts).
   // 331 Home services (lib/db/home-services-schema.ts): its settings and services; its professionals are the company's people.
   hs_settings: "content",
   hs_services: "content",
+  // 310 A real estate company's settings, projects and units (lib/db/realty-schema.ts).
   realty_settings: "content",
   realty_projects: "content",
   realty_buildings: "content",

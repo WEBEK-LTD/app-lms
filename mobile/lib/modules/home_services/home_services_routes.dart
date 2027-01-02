@@ -45,7 +45,53 @@ final hsModule = AppModule(
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,
     BuiltInScreen.notifications => Paths.notifications,
-    _ => null,
+    BuiltInScreen.courses ||
+    BuiltInScreen.myCourses ||
+    BuiltInScreen.favorites ||
+    BuiltInScreen.cart ||
+    BuiltInScreen.appointments ||
+    BuiltInScreen.articles ||
+    BuiltInScreen.bookmarks ||
+    BuiltInScreen.classes ||
+    BuiltInScreen.memberships ||
+    BuiltInScreen.events ||
+    BuiltInScreen.tickets ||
+    BuiltInScreen.campaigns ||
+    BuiltInScreen.myDonations ||
+    BuiltInScreen.sendParcel ||
+    BuiltInScreen.shipments ||
+    BuiltInScreen.courier ||
+    BuiltInScreen.restaurants ||
+    BuiltInScreen.foodOrders ||
+    BuiltInScreen.restaurant ||
+    BuiltInScreen.club ||
+    BuiltInScreen.ride ||
+    BuiltInScreen.myRides ||
+    BuiltInScreen.driver ||
+    BuiltInScreen.teachers ||
+    BuiltInScreen.teacher ||
+    BuiltInScreen.school ||
+    BuiltInScreen.classroom ||
+    BuiltInScreen.explore ||
+    BuiltInScreen.stays ||
+    BuiltInScreen.flights ||
+    BuiltInScreen.trips ||
+    BuiltInScreen.saved ||
+    BuiltInScreen.priceAlerts ||
+    BuiltInScreen.communityFeed ||
+    BuiltInScreen.communityQuestions ||
+    BuiltInScreen.communityGroups ||
+    BuiltInScreen.communityProfile ||
+    BuiltInScreen.communityMessages ||
+    BuiltInScreen.showroomCars ||
+    BuiltInScreen.showroomRent ||
+    BuiltInScreen.showroomSell ||
+    BuiltInScreen.showroomSaved ||
+    BuiltInScreen.myShowroom ||
+    BuiltInScreen.realtyHome ||
+    BuiltInScreen.realtySearch ||
+    BuiltInScreen.realtySaved ||
+    BuiltInScreen.myRealty => null,
   },
   routes: _pushedRoutes,
 );

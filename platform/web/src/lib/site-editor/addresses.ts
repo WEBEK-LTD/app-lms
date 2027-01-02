@@ -112,6 +112,7 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "flower-photos",
   "gift-cards",
   "furniture-photos",
+  "home-services-photos",
   "kids-photos",
   "looks-photos",
   "looks-scenes",

@@ -2603,6 +2603,9 @@ electricity, AC, beauty…): the customer books a service at a time and an
 address, a professional of the company takes it. Built on bookings
 (7.4–7.6) and 104's jobs and tracking.
 
+Built as phase 331 instead, as the owner asked on 1 January 2027: requests and
+prices from the professionals nearby, its own engine `home_services`.
+
 | Done | Step | Checked by |
 | --- | --- | --- |
 | [ ] | 105.5.1 Contract, platform and dashboard: services with their options and prices (fixed, per hour, or a quote after a visit), areas, professionals (skills, areas, hours), bookings and their stages, the company's share per professional | redocly lint, unit tests, e2e |
@@ -6763,3 +6766,23 @@ page was asked for and redirected to the project; the click followed that.
 | Done | Item | Checked by |
 |---|---|---|
 | [x] | 330.1 The proxy runs for the signed-in pages when they are read ahead too, so every one is told its own address (the same held for the other account pages opened from Studio) | `phase330-prefetch-path.test.ts`; `studio-plugins-link.spec.ts`, which fails on the build before it and passes on this one |
+
+## Phase 331: Home services, a new kind of app
+
+The owner, 1 January, with a well-known app of this kind: "I want an app like it
+inside Yallapp", for any client, with a customer's app, a professional's app and
+a dashboard, in a look of our own. The look was agreed on a prototype (Osta:
+white, black and one blue, real photos, the nearest professional first). It is
+built beside the other kinds and shown to nobody (`building: true`) until its
+price in the plans and its launch are the owner's word.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 331.1 The hosted API and its tables (migration 0223): services, who is nearest to an address by road, requests, prices, jobs step by step, cash and cards, ratings, warranty, complaints, messages, a professional's own side and their wallet | `phase331-home-services-app.test.ts`, `phase331-home-services-store.test.ts` (in memory and on MariaDB), `isolation.test.ts`, redocly |
+| [x] | 331.2 The customer's app: every service and the nearest on the first page, the address on the map, a request in three taps, prices side by side, the way to the door, paying, rating, warranty and complaints, in 13 languages | `phase331_home_services_test.dart`, the demo walked in a browser |
+| [x] | 331.3 The professional's side: applying with papers, the requests nearby, a price, the job's steps, their page and photos, their area, their earnings | `phase331_home_services_pro_test.dart`, the demo walked in a browser |
+| [x] | 331.4 The company's dashboard: requests (and giving one by hand), professionals and their papers, the live map, services, wallets, complaints, reports, settings with the areas, in English, Arabic and Turkish | `phase331-home-services-office.test.ts`; every page opened on a local database on a computer and a phone, light and dark, and each button pressed |
+| [x] | 331.5 Its template Osta, samples, three ready designs, words of the API and of the pushes in every language, the developers page | `phase331-home-services-shots.test.ts`, `designs.test.ts`, `translations.test.ts`, `languages-more.test.ts`, `api-reference*.test.ts` |
+| [ ] | 331.6 The professionals' app as a second app of its own in the stores (the app already opens as theirs alone; the builds' side is left) | |
+| [ ] | 331.7 In Studio: offered in the new project's list, a demo to open, the marketing pages; its price in the plans (the owner's decision) | |
+| [ ] | 331.8 On real phones, with a real map and a real card payment | the owner |

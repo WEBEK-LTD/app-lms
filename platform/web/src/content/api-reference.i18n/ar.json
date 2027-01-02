@@ -234,6 +234,11 @@
    "name": "شركة العقارات",
    "description": "تطبيقات شركات العقارات، على واجهة API المستضافة لدى Yallapp. تُدخل الشركة في لوحة التحكم مشاريعها (بعماراتها ونماذجها ووحداتها) والعقارات التي تبيعها أو تؤجرها منفردة. يراها الأشخاص، ويتجولون في غرف البيت، ويبحثون، ويحفظون البيوت، ويسألون عن بيت، ويحجزون معاينة في ساعات عمل المكتب؛ وكل من يسأل أو يحجز يصبح عميلًا يتابعه فريق الشركة. ويظهر البيت الموقوف أو المحجوز أو المبيع بحالته من دون سعره. يُقرأ العقد الذي يرسله المكتب ويوافق عليه العميل باسمه في التطبيق، ثم يعرض ما دُفع وما يُستحق بعده؛ ولا يُدفع شيء في التطبيق. تصل ردود المكتب كإشعارات `realty_update`. وتتم المراسلة مع المكتب عبر المحادثة (`/chat`). المبالغ بأجزاء المئة من عملة المكتب.",
    "source": "ac8e4b2e"
+  },
+  "HomeServices": {
+   "name": "الخدمات المنزلية",
+   "description": "تطبيقات الخدمات المنزلية (السباكة والكهرباء والتنظيف وأي حرفة أخرى)، على واجهة API المستضافة لدى Yallapp. يرى الأشخاص كل خدمة مع أقرب فني إلى عنوانهم، ويذكرون المشكلة ويطلبون؛ فيرسل الفنيون القريبون أسعارهم، ويُختار أحدهم، ويُتابَع على الخريطة حتى الباب، ويُدفع له نقدًا أو بالبطاقة بعد انتهاء العمل، ويُقيَّم، ويُطلب مجددًا مجانًا ضمن ضمانه. ويستخدم الفني التطبيق نفسه: ينضم (وتراجعه الشركة)، ويحدد مكان عمله والمسافة التي يصل إليها، وتصله الطلبات القريبة منه. وإلى أن يصبح الطلب له، يرى المطلوب والمنطقة المحيطة بالشارع، ولا يرى صاحبه ولا بابه. المسافات عبر الطريق حين يكون لخريطة التطبيق خادم مسارات (`by_road`)، وإلا فهي تقديرية. تصل الأخبار كإشعارات `home_service_update` (للعميل) و`home_service_job` (للفني) مع `service_request_id`.",
+   "source": "b393af6f"
   }
  },
  "endpoints": {
@@ -2656,6 +2661,126 @@
    "summary": "الموافقة على عقد",
    "description": "`409 not_available` عندما يغيّره المكتب في هذه الأثناء. وإن كان مُوقَّعًا بالفعل، يُعاد كما هو.",
    "source": "b99250d7"
+  },
+  "getHomeServicesHome": {
+   "summary": "كل خدمة وأقرب فني إليها",
+   "description": "كل خدمة مع أقرب فني يقدّمها إلى العنوان الآن، وأقرب 12 فنيًا على الإطلاق. ومن دون عنوان: الأعلى تقييمًا بلا مسافات. تكون `served` بقيمة false خارج مناطق عمل الشركة.",
+   "source": "f5378362"
+  },
+  "listHomeServicesPros": {
+   "summary": "الفنيون، الأقرب أولًا",
+   "source": "2336463a"
+  },
+  "getHomeServicesPro": {
+   "summary": "فني واحد",
+   "source": "d3c4dcbe"
+  },
+  "listHomeServicesOrders": {
+   "summary": "طلباتي",
+   "source": "788c5445"
+  },
+  "createHomeServicesOrder": {
+   "summary": "طلب فني",
+   "description": "يُبلَّغ أقرب الفنيين الذين يقدّمون الخدمة. `409`: `out_of_area`، أو `not_available` (الفني المطلوب بالاسم لا يستقبل طلبات)، أو `too_many` (3 طلبات تنتظر بالفعل).",
+   "source": "dc037aa0"
+  },
+  "getHomeServicesOrder": {
+   "summary": "طلب من طلباتي",
+   "source": "85152e70"
+  },
+  "chooseHomeServicesOffer": {
+   "summary": "قبول سعر",
+   "description": "`409`: `offer_gone` أو `invalid_status`.",
+   "source": "c4a12e70"
+  },
+  "cancelHomeServicesOrder": {
+   "summary": "إلغاء طلب",
+   "description": "حتى يبدأ العمل. وإلا `409 not_cancellable`.",
+   "source": "cc696841"
+  },
+  "payHomeServicesOrder": {
+   "summary": "دفع ثمن العمل بالبطاقة",
+   "description": "بعد انتهائه. صفحة الدفع الخاصة بالشركة.",
+   "source": "b95f647b"
+  },
+  "rateHomeServicesOrder": {
+   "summary": "تقييم الفني",
+   "source": "ba5c79a9"
+  },
+  "complainHomeServicesOrder": {
+   "summary": "تقديم شكوى على عمل",
+   "source": "e3098a15"
+  },
+  "askHomeServicesWarranty": {
+   "summary": "طلب الفني مجددًا ضمن الضمان",
+   "description": "`409 no_warranty` بعد انتهاء الضمان، أو حين يكون الفني عائدًا بالفعل.",
+   "source": "55838562"
+  },
+  "listHomeServicesMessages": {
+   "summary": "ما كتبه الطرفان",
+   "source": "eab3f529"
+  },
+  "writeHomeServicesMessage": {
+   "summary": "الكتابة إلى الطرف الآخر",
+   "source": "4c29ca7c"
+  },
+  "startHomeServicesUpload": {
+   "summary": "إرسال صورة",
+   "description": "مثل `/showroom/uploads`: تُرسل البايتات أجزاءً إلى `upload_url`، ثم `complete`. ولا تُفتح صورة من نوع `document` إلا من لوحة تحكم الشركة.",
+   "source": "3039c9aa"
+  },
+  "resumeHomeServicesUpload": {
+   "summary": "متابعة إرسال صورة",
+   "source": "45ccf98f"
+  },
+  "completeHomeServicesUpload": {
+   "summary": "اكتمال إرسال الصورة",
+   "source": "c1dc664a"
+  },
+  "getMyHomeServicesPro": {
+   "summary": "هل أنا أحد الفنيين؟",
+   "source": "1dbbc189"
+  },
+  "joinHomeServices": {
+   "summary": "الانضمام إلى الفنيين",
+   "source": "3baa580e"
+  },
+  "updateMyHomeServicesPro": {
+   "summary": "تغيير صفحتي أو مكان عملي أو استقبالي للطلبات",
+   "source": "74457b4b"
+  },
+  "sendHomeServicesPosition": {
+   "summary": "موقعي وأنا في الطريق إلى العميل",
+   "source": "a5c81410"
+  },
+  "listMyHomeServicesJobs": {
+   "summary": "الطلبات القريبة مني وأعمالي",
+   "source": "0595f0ca"
+  },
+  "getMyHomeServicesJob": {
+   "summary": "واحد منها",
+   "source": "4ec84556"
+  },
+  "offerHomeServices": {
+   "summary": "إرسال سعري أو تغييره",
+   "description": "`409`: `no_room` (وصلته كل الأسعار أو انتهى) أو `taken`.",
+   "source": "8db15c33"
+  },
+  "withdrawHomeServicesOffer": {
+   "summary": "سحب سعري",
+   "source": "00edbd64"
+  },
+  "passHomeServices": {
+   "summary": "لا يناسبني",
+   "source": "89aceb1b"
+  },
+  "moveHomeServicesJob": {
+   "summary": "نقل العمل إلى خطوته التالية",
+   "source": "ba6b10ef"
+  },
+  "getHomeServicesEarnings": {
+   "summary": "ما كسبته",
+   "source": "5ec5cc55"
   }
  }
 }

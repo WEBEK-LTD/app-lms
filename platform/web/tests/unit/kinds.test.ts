@@ -202,7 +202,7 @@ describe("20 app kinds registry", () => {
       expect(suggestedCategories({ appType: type })).toEqual(BEFORE.categories[type]);
       expect(noWebsiteFor(type)).toBe(BEFORE.noWebsite[type]);
     }
-    expect(KINDS.filter((k) => k.vertical === null && k.engine !== "news" && k.engine !== "events" && k.engine !== "delivery" && k.engine !== "food" && k.engine !== "rides" && k.engine !== "school" && k.engine !== "travel" && k.engine !== "community" && k.engine !== "car_showroom" && k.engine !== "realty").map((k) => [k.engine, k.name, k.icon, k.tile, k.description, k.requires])).toEqual(BEFORE.picker);
+    expect(KINDS.filter((k) => k.vertical === null && k.engine !== "news" && k.engine !== "events" && k.engine !== "delivery" && k.engine !== "food" && k.engine !== "rides" && k.engine !== "school" && k.engine !== "travel" && k.engine !== "community" && k.engine !== "car_showroom" && k.engine !== "realty" && k.engine !== "home_services").map((k) => [k.engine, k.name, k.icon, k.tile, k.description, k.requires])).toEqual(BEFORE.picker);
   });
 
   it("gives the same demo slugs, switches, sidebar groups and admin labels", () => {
@@ -221,7 +221,7 @@ describe("20 app kinds registry", () => {
       expect(engineOfDemoSlug(slug)).toBe(type);
     }
     expect(demoTypeOfSlug("salon")).toBeNull();
-    expect(APP_TYPE_SWITCHES).toEqual([...Object.entries(BEFORE.names).map(([id, label]) => ({ id, label })), { id: "news", label: "News & blog" }, { id: "events", label: "Events & tickets" }, { id: "donations", label: "Charity & donations" }, { id: "delivery", label: "Delivery & couriers" }, { id: "food", label: "Food delivery" }, { id: "rides", label: "Ride hailing" }, { id: "school", label: "School" }, { id: "travel", label: "Travel" }, { id: "community", label: "Community" }, { id: "car_showroom", label: "Car showroom" }, { id: "realty", label: "Real estate company" }]);
+    expect(APP_TYPE_SWITCHES).toEqual([...Object.entries(BEFORE.names).map(([id, label]) => ({ id, label })), { id: "news", label: "News & blog" }, { id: "events", label: "Events & tickets" }, { id: "donations", label: "Charity & donations" }, { id: "delivery", label: "Delivery & couriers" }, { id: "food", label: "Food delivery" }, { id: "rides", label: "Ride hailing" }, { id: "school", label: "School" }, { id: "travel", label: "Travel" }, { id: "community", label: "Community" }, { id: "car_showroom", label: "Car showroom" }, { id: "realty", label: "Real estate company" }, { id: "home_services", label: "Home services" }]);
     const websites = switchGroups().find((g) => g.kind === "website")!.items;
     expect(Object.fromEntries(websites.filter((w) => isOwnContent(w.id)).map((w) => [w.id, w.label]))).toEqual({
       catalog: "No website: products in the dashboard",

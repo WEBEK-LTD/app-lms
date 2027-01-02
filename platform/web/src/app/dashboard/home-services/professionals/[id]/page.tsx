@@ -45,7 +45,11 @@ export default async function HsProPage({ params }: { params: Promise<{ id: stri
     <HsPage
       title={pro.name}
       back={{ href: `${base}/professionals`, label: t("homeServices.pros") }}
-      actions={<Face url={hsPictureUrl(pro.photo)} name={pro.name} size={84} radius={28} />}
+      actions={
+        <span className="max-sm:hidden">
+          <Face url={hsPictureUrl(pro.photo)} name={pro.name} size={84} radius={28} />
+        </span>
+      }
       intro={
         <>
           <Stars pro={pro} t={t} /> · {t("homeServices.jobsN", { count: pro.jobs })}

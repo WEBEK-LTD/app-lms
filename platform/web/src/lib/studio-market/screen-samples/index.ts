@@ -1,7 +1,7 @@
 import type { ScreenSample } from "../../studio/screen-sample";
 import { ACADEMY } from "./academy";
 import { ACCOUNT } from "./account";
-import { COMMON, DELIVERY, MARKET, REALTY, RIDES, SHOWROOM } from "./orders";
+import { COMMON, DELIVERY, HOME_SERVICES, MARKET, REALTY, RIDES, SHOWROOM } from "./orders";
 import { OTHERS } from "./others";
 import { SCHOOL } from "./school";
 import { TRAVEL } from "./travel";
@@ -16,9 +16,9 @@ import { sayIn, type SampleLang, type Samples } from "./words";
  * (phones.ts), and only the screens and languages a page's phones show.
  */
 // (Of the messages, those of any app: the last.)
-export const SAMPLES: Samples = { ...ACCOUNT, ...SCHOOL, ...UNIVERSITY, ...ACADEMY, ...TRAVEL, ...MARKET, ...SHOWROOM, ...REALTY, ...RIDES, ...DELIVERY, ...OTHERS, ...COMMON };
+export const SAMPLES: Samples = { ...ACCOUNT, ...SCHOOL, ...UNIVERSITY, ...ACADEMY, ...TRAVEL, ...MARKET, ...SHOWROOM, ...REALTY, ...HOME_SERVICES, ...RIDES, ...DELIVERY, ...OTHERS, ...COMMON };
 /** Where an app's own differs from another's: by whose content the phone shows. */
-export const OWN_SAMPLES: Partial<Record<string, Samples>> = { travel: TRAVEL, car_showroom: SHOWROOM, realty: REALTY };
+export const OWN_SAMPLES: Partial<Record<string, Samples>> = { travel: TRAVEL, car_showroom: SHOWROOM, realty: REALTY, home_services: HOME_SERVICES };
 
 /** The screens there is a sample of. */
 export const SAMPLED_SCREENS: readonly string[] = Object.keys(SAMPLES);

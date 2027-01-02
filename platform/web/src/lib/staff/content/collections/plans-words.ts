@@ -31,6 +31,7 @@ export const FEATURE_WORDS: Words = {
   travel: ["Travel: hotels and flights", "السفر: فنادق ورحلات طيران", "Seyahat: oteller ve uçuşlar"],
   car_showroom: ["Car showroom", "معرض سيارات", "Oto galeri"],
   realty: ["Real estate company", "شركة عقارية", "Gayrimenkul şirketi"],
+  home_services: ["Home services", "خدمات منزلية", "Ev hizmetleri"],
   yalla_lms: ["Yalla LMS", "Yalla LMS", "Yalla LMS"],
   yalla_theme: ["Yalla theme", "قالب Yalla", "Yalla teması"],
   yalla_exams: ["Yalla Exams", "Yalla Exams", "Yalla Exams"],
@@ -75,6 +76,7 @@ const ENFORCED: Partial<Record<PlanFeature, readonly [arabic: string, turkish: s
     "Barındırılan API'nin /showroom ve /me/showroom adresleri; galerinin panel sayfaları: araçlar, kiralamalar, test sürüşleri, galeriye satılan araçlar ve sorular.",
   ],
   realty: ["عنوانا ‎/realty و‎/me/realty في الخادم المستضاف، وصفحات المكتب في لوحة التحكم توضح ذلك حتى تشملها الباقة.", "Barındırılan API'nin /realty ve /me/realty adresleri; ofisin panel sayfaları, plan içerene kadar bunu belirtir."],
+  home_services: ["عنوانا ‎/home-services و‎/me/home-services في الخادم المستضاف، وصفحات الشركة في لوحة التحكم توضح ذلك حتى تشملها الباقة.", "Barındırılan API'nin /home-services ve /me/home-services adresleri; şirketin panel sayfaları, plan içerene kadar bunu belirtir."],
   university: ["عنوانا ‎/school/students/{id}/university و‎/classroom/university في الخادم المستضاف، وصفحات الجامعة.", "Barındırılan API'nin /school/students/{id}/university ve /classroom/university adresleri ve Üniversite sayfaları."],
   taxi: [
     "عناوين ‎/rides و‎/me/rides و‎/driver و‎/taxi لتطبيقات التاكسي المباشر في الخادم المستضاف، وصفحات الرحلات والسائقين وأنواع السيارات والخريطة المباشرة والخرائط.",
@@ -149,6 +151,7 @@ const SWITCH_WORDS: Words = {
   "app_type:community": ["Community", "مجتمع", "Topluluk"],
   "app_type:car_showroom": ["Car showroom", "معرض سيارات", "Oto galeri"],
   "app_type:realty": ["Real estate company", "شركة عقارية", "Gayrimenkul şirketi"],
+  "app_type:home_services": ["Home services", "خدمات منزلية", "Ev hizmetleri"],
   "website:wordpress": ["WordPress site", "موقع WordPress", "WordPress sitesi"],
   "website:custom_api": ["Their own API", "واجهة API خاصة بهم", "Kendi API'leri"],
   "website:setup_requested": ["WordPress set up by our team", "موقع WordPress يجهزه فريقنا", "Ekibimizin kurduğu WordPress"],
@@ -167,6 +170,7 @@ const SWITCH_WORDS: Words = {
   "website:community": ["No website: a community run in the dashboard", "بدون موقع: المجتمع يُدار من لوحة التحكم", "Web sitesi yok: topluluk panelden yönetilir"],
   "website:showroom": ["No website: a car showroom in the dashboard", "بدون موقع: معرض السيارات في لوحة التحكم", "Web sitesi yok: oto galeri panelde"],
   "website:realty": ["No website: a real estate company in the dashboard", "بدون موقع: الشركة العقارية في لوحة التحكم", "Web sitesi yok: gayrimenkul şirketi panelde"],
+  "website:home_services": ["No website: a home services company in the dashboard", "بدون موقع: شركة خدمات منزلية في لوحة التحكم", "Web sitesi yok: ev hizmetleri şirketi panelde"],
   "website:rss": ["RSS feed", "خلاصة RSS", "RSS akışı"],
   "feature:plan_card_payments": ["Paying plans by card", "دفع الباقات بالبطاقة", "Planları kartla ödeme"],
 };

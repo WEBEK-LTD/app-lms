@@ -120,7 +120,7 @@ const named = (lang: Lang, page: string) => [
   ...new Set(
     said(page)
       .split("\n")
-      .filter((line) => (NAMES[lang].test(line.replace(/Studio App \w+/g, "")) && !OTHERS.test(line)) || APART[lang].test(line.replace(/&#x27;/g, "'")))
+      .filter((line) => (NAMES[lang].test(line.replace(/Studio App \w+|\/me\/home-services\/pro\b/g, "")) && !OTHERS.test(line)) || APART[lang].test(line.replace(/&#x27;/g, "'")))
       .map((line) => line.trim().slice(0, 220)),
   ),
   ...[...page.matchAll(/href="([^"]*regular-vs-studio[^"]*)"/g)].map((m) => m[1]!),

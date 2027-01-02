@@ -234,6 +234,11 @@
    "name": "Gayrimenkul şirketi",
    "description": "Yallapp'in barındırdığı API üzerinde gayrimenkul şirketi uygulamaları. Şirket, projelerini (binaları, tipleri ve daireleriyle) ve tek tek sattığı veya kiraladığı mülkleri panelde girer. İnsanlar bunları görür, bir evin odalarını gezer, arama yapar, ev kaydeder, bir ev hakkında soru sorar ve ofisin saatlerinde ziyaret ayarlar; soran veya ziyaret ayarlayan herkes, şirket ekibinin takip ettiği bir müşteri olur. Beklemede, rezerve veya satılmış bir ev bunu fiyatı olmadan söyler. Ofisin gönderdiği sözleşme uygulamada okunur ve müşterinin adıyla onaylanır, sonra neyin ödendiğini ve sırada neyin olduğunu gösterir; uygulamada hiçbir şey ödenmez. Ofisin yanıtları `realty_update` bildirimleri olarak gelir. Ofisle mesajlaşma sohbeti kullanır (`/chat`). Tutarlar ofisin para biriminin yüzde biri cinsindendir.",
    "source": "ac8e4b2e"
+  },
+  "HomeServices": {
+   "name": "Ev hizmetleri",
+   "description": "Yallapp'in barındırılan API'sinde ev hizmetleri uygulamaları (tesisat, elektrik, temizlik ve diğer her iş). Kullanıcılar her hizmeti adreslerine en yakın ustayla görür, sorunu söyler ve ister; yakındaki ustalar fiyat gönderir, biri seçilir, haritada kapıya kadar izlenir, iş bitince nakit veya kartla ödenir, puanlanır ve garantisi içinde ücretsiz geri çağrılır. Usta da aynı uygulamayı kullanır: katılır (şirket onu inceler), nereden çalıştığını ve ne kadar uzağa gittiğini söyler, yakınındaki talepleri alır. Talep onun olana kadar ne istendiğini ve sokağın çevresini görür; kimin olduğunu veya kapıyı asla görmez. Uygulamanın haritasında rota sunucusu varsa mesafeler yoldandır (`by_road`), yoksa tahminidir. Haberler `service_request_id` ile `home_service_update` (müşteri) ve `home_service_job` (usta) bildirimleri olarak gelir.",
+   "source": "b393af6f"
   }
  },
  "endpoints": {
@@ -2656,6 +2661,126 @@
    "summary": "Sözleşmeyi onayla",
    "description": "Ofis bu arada değiştirdiyse `409 not_available`. Zaten imzalıysa olduğu gibi yanıtlanır.",
    "source": "b99250d7"
+  },
+  "getHomeServicesHome": {
+   "summary": "Her hizmet ve en yakındaki usta",
+   "description": "Her hizmet, onu şu anda yapan ve adrese en yakın ustayla birlikte; ayrıca genel olarak en yakın 12 usta. Adres olmadan en yüksek puanlılar gelir, mesafe olmaz. Şirketin bölgeleri dışında `served` false olur.",
+   "source": "f5378362"
+  },
+  "listHomeServicesPros": {
+   "summary": "Ustalar, en yakın olan önce",
+   "source": "2336463a"
+  },
+  "getHomeServicesPro": {
+   "summary": "Tek bir usta",
+   "source": "d3c4dcbe"
+  },
+  "listHomeServicesOrders": {
+   "summary": "Taleplerim",
+   "source": "788c5445"
+  },
+  "createHomeServicesOrder": {
+   "summary": "Usta isteme",
+   "description": "Bu işi yapan en yakın ustalara haber verilir. `409`: `out_of_area`, `not_available` (adıyla istenen usta talep almıyor), `too_many` (bekleyen 3 talep var).",
+   "source": "dc037aa0"
+  },
+  "getHomeServicesOrder": {
+   "summary": "Taleplerimden biri",
+   "source": "85152e70"
+  },
+  "chooseHomeServicesOffer": {
+   "summary": "Bir fiyatı kabul etme",
+   "description": "`409`: `offer_gone` veya `invalid_status`.",
+   "source": "c4a12e70"
+  },
+  "cancelHomeServicesOrder": {
+   "summary": "Talebi iptal etme",
+   "description": "İş başlayana kadar. Sonrasında `409 not_cancellable`.",
+   "source": "cc696841"
+  },
+  "payHomeServicesOrder": {
+   "summary": "İşi kartla ödeme",
+   "description": "İş bittikten sonra. Şirketin ödeme sayfası.",
+   "source": "b95f647b"
+  },
+  "rateHomeServicesOrder": {
+   "summary": "Ustayı puanlama",
+   "source": "ba5c79a9"
+  },
+  "complainHomeServicesOrder": {
+   "summary": "Bir işten şikâyet etme",
+   "source": "e3098a15"
+  },
+  "askHomeServicesWarranty": {
+   "summary": "Garanti kapsamında yeniden çağırma",
+   "description": "Garanti bittiğinde veya usta zaten geri geliyorsa `409 no_warranty`.",
+   "source": "55838562"
+  },
+  "listHomeServicesMessages": {
+   "summary": "İki tarafın yazdıkları",
+   "source": "eab3f529"
+  },
+  "writeHomeServicesMessage": {
+   "summary": "Karşı tarafa yazma",
+   "source": "4c29ca7c"
+  },
+  "startHomeServicesUpload": {
+   "summary": "Fotoğraf gönderme",
+   "description": "`/showroom/uploads` gibi: baytlar parçalar hâlinde `upload_url` adresine, ardından `complete` gönderilir. `document` yalnızca şirketin panelinden açılır.",
+   "source": "3039c9aa"
+  },
+  "resumeHomeServicesUpload": {
+   "summary": "Fotoğraf göndermeye devam etme",
+   "source": "45ccf98f"
+  },
+  "completeHomeServicesUpload": {
+   "summary": "Fotoğraf gönderildi",
+   "source": "c1dc664a"
+  },
+  "getMyHomeServicesPro": {
+   "summary": "Ustalardan biri miyim?",
+   "source": "1dbbc189"
+  },
+  "joinHomeServices": {
+   "summary": "Ustalara katılma",
+   "source": "3baa580e"
+  },
+  "updateMyHomeServicesPro": {
+   "summary": "Sayfamı, çalıştığım yeri veya müsait olup olmadığımı değiştirme",
+   "source": "74457b4b"
+  },
+  "sendHomeServicesPosition": {
+   "summary": "Müşteriye giderken konumum",
+   "source": "a5c81410"
+  },
+  "listMyHomeServicesJobs": {
+   "summary": "Yakınımdaki talepler ve işlerim",
+   "source": "0595f0ca"
+  },
+  "getMyHomeServicesJob": {
+   "summary": "Bunlardan biri",
+   "source": "4ec84556"
+  },
+  "offerHomeServices": {
+   "summary": "Fiyatımı gönderme veya değiştirme",
+   "description": "`409`: `no_room` (bütün fiyatlarını aldı veya sona erdi) ya da `taken`.",
+   "source": "8db15c33"
+  },
+  "withdrawHomeServicesOffer": {
+   "summary": "Fiyatımı geri çekme",
+   "source": "00edbd64"
+  },
+  "passHomeServices": {
+   "summary": "Bana uygun değil",
+   "source": "89aceb1b"
+  },
+  "moveHomeServicesJob": {
+   "summary": "İşi bir sonraki adıma geçirme",
+   "source": "ba6b10ef"
+  },
+  "getHomeServicesEarnings": {
+   "summary": "Kazancım",
+   "source": "5ec5cc55"
   }
  }
 }

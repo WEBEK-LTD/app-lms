@@ -188,6 +188,7 @@ export const ANALYTICS_NAMES: readonly Says[] = [
   ["No website: a community run in the dashboard", "بدون موقع: مجتمع يُدار من لوحة التحكم", "Web sitesi yok: panelden yönetilen topluluk"],
   ["No website: a car showroom in the dashboard", "بدون موقع: معرض سيارات في لوحة التحكم", "Web sitesi yok: panelde araç galerisi"],
   ["No website: a real estate company in the dashboard", "بدون موقع: شركة عقارات في لوحة التحكم", "Web sitesi yok: panelde emlak şirketi"],
+  ["No website: a home services company in the dashboard", "بدون موقع: شركة خدمات منزلية في لوحة التحكم", "Web sitesi yok: panelde ev hizmetleri şirketi"],
   ["Hosted API, nothing connected", "API مستضاف بدون ربط", "Barındırılan API, bağlı bir şey yok"],
   ["Like our demo: {}", "مثل تطبيقنا التجريبي: {}", "Demomuz gibi: {}"],
   // What people do in the apps.

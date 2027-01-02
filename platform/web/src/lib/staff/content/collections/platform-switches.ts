@@ -58,6 +58,7 @@ const NAMES: Record<string, readonly [arabic: string, turkish: string]> = {
   "website:community": ["بدون موقع: مجتمع يُدار من لوحة التحكم", "Web sitesi yok: panelden yönetilen topluluk"],
   "website:showroom": ["بدون موقع: معرض سيارات في لوحة التحكم", "Web sitesi yok: otomobil galerisi panelde"],
   "website:realty": ["بدون موقع: شركة عقارات في لوحة التحكم", "Web sitesi yok: emlak şirketi panelde"],
+  "website:home_services": ["بدون موقع: شركة خدمات منزلية في لوحة التحكم", "Web sitesi yok: ev hizmetleri şirketi panelde"],
   "website:rss": ["خلاصة RSS", "RSS akışı"],
   "feature:studio_templates": ["حفظ الصفحات كقوالب خاصة", "Sayfaları kendi şablonu olarak kaydetme"],
   "feature:courier_app": ["تطبيق ثانٍ للمناديب", "Kuryeler için ikinci uygulama"],

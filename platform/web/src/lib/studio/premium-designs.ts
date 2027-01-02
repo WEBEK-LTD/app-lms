@@ -192,6 +192,9 @@ export function designedPack(p: KindPack, design: PremiumDesignId): KindPack {
   return { ...p, photos, voice };
 }
 
+/** 331 A home services company: the words and the photos of services (this gallery's are CC0 alone; its template Osta has its own), on its own screens. */
+const HOME_SERVICES: KindPack = { ...PACKS.Se, main: ["hs_home"], opens: ["hs_home", "hs_home", "hs_orders", "messages"], icons: ["category", "receipt_long", "schedule", "chat"] };
+
 /** The kind's words, photos, links and live card; a project without a kind gets the general ones. */
 export function packOf(kind: ProjectKind | null): KindPack {
   if (!kind) return PACKS.Ge;
@@ -224,6 +227,8 @@ export function packOf(kind: ProjectKind | null): KindPack {
       return PACKS.Cs;
     case "realty":
       return PACKS.Rc;
+    case "home_services":
+      return HOME_SERVICES;
     default:
       return PACKS.Ge;
   }

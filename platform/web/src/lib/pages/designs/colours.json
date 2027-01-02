@@ -266,5 +266,17 @@
   "realty-sea": {
     "primary": "#1F4459",
     "secondary": "#3F8FA8"
+  },
+  "home-services-clear": {
+    "primary": "#111111",
+    "secondary": "#0071E3"
+  },
+  "home-services-workshop": {
+    "primary": "#24483C",
+    "secondary": "#8A6D3B"
+  },
+  "home-services-brick": {
+    "primary": "#3B2A24",
+    "secondary": "#B5532F"
   }
 }

@@ -1181,7 +1181,7 @@ export const ENGINES: Record<AppType, EngineInfo> = {
       read: null,
       blocks: [],
       screens: ["hs_home", "hs_orders", "hs_work", "messages", "account", "settings", "notifications"],
-      aliases: { services: "hs_home", orders: "hs_orders" },
+      aliases: { services: "hs_home", search: "hs_home", orders: "hs_orders" },
       tabs: [tab("requests", "Requests", "receipt_long", "hs_orders")],
       home: [
         {

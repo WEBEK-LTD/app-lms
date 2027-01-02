@@ -112,6 +112,7 @@ const MUST: Says[] = [
   ["Community: posts, questions and groups in the dashboard", "مجتمع: المنشورات والأسئلة والمجموعات في لوحة التحكم", "Topluluk: gönderiler, sorular ve gruplar panelde"],
   ["Car showroom: cars for sale and for rent in the dashboard", "معرض سيارات: سيارات البيع والإيجار في لوحة التحكم", "Oto galeri: satılık ve kiralık araçlar panelde"],
   ["Real estate company: projects, units and clients in the dashboard", "شركة عقارات: المشاريع والوحدات والعملاء في لوحة التحكم", "Emlak şirketi: projeler, birimler ve müşteriler panelde"],
+  ["Home services: services, professionals and requests in the dashboard", "خدمات منزلية: الخدمات والفنيون والطلبات في لوحة التحكم", "Ev hizmetleri: hizmetler, ustalar ve talepler panelde"],
   ["Products (no website)", "المنتجات (بلا موقع)", "Ürünler (sitesiz)"],
   ["Services and appointments (no website)", "الخدمات والمواعيد (بلا موقع)", "Hizmetler ve randevular (sitesiz)"],
   ["Courses (no website)", "الدورات (بلا موقع)", "Kurslar (sitesiz)"],
@@ -125,6 +126,7 @@ const MUST: Says[] = [
   ["School: classes, people, homework, grades and fees", "المدرسة: الفصول والأشخاص والواجبات والدرجات والرسوم", "Okul: sınıflar, kişiler, ödevler, notlar ve ücretler"],
   ["Travel: hotels, rooms, flights and bookings", "السفر: الفنادق والغرف والرحلات والحجوزات", "Seyahat: oteller, odalar, uçuşlar ve rezervasyonlar"],
   ["Real estate company: projects, units and clients", "شركة العقارات: المشاريع والوحدات والعملاء", "Emlak şirketi: projeler, birimler ve müşteriler"],
+  ["Home services: services, professionals and requests", "الخدمات المنزلية: الخدمات والفنيون والطلبات", "Ev hizmetleri: hizmetler, ustalar ve talepler"],
   ["Car showroom: cars for sale and for rent, rentals, test drives and inquiries", "معرض السيارات: البيع والإيجار وتجارب القيادة والاستفسارات", "Oto galeri: satılık ve kiralık araçlar, kiralamalar, test sürüşleri ve sorular"],
   ["Community: posts, questions, groups and messages", "المجتمع: المنشورات والأسئلة والمجموعات والرسائل", "Topluluk: gönderiler, sorular, gruplar ve mesajlar"],
   // The connection check.

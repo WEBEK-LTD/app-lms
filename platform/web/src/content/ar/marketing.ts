@@ -338,6 +338,7 @@ export const AR_MARKETING: MarketingTranslation = {
     Community: "مجتمع",
     "Car showroom": "معرض سيارات",
     "Real estate company": "شركة عقارات",
+    "Home services": "خدمات منزلية",
   },
   solutions: {
     food: {
