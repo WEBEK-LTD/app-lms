@@ -115,6 +115,7 @@ class _HsMapState extends ConsumerState<HsMap>
         _slide.forward(from: 0);
       }
     }
+    if (widget.onMoved == null) _centre = widget.centre;
     if (!_same(old.focus, widget.focus)) _fit();
   }
 

@@ -405,3 +405,190 @@ class HsFake {
       ..remove('days'),
   );
 }
+
+/// 331 The same company from a professional's side: the requests near them,
+/// a price sent and taken, each step of the job and what it left them.
+class HsProFake extends HsFake {
+  HsProFake(
+    super.all, {
+    super.language,
+    super.auto,
+    super.clock,
+    super.road,
+    this.status = 'active',
+  }) {
+    final pro = data['pro'] as Map;
+    me = HsFake.copy((pro['me'] as Map)['pro']);
+    steps = HsFake.copy(pro['jobs']);
+    near = [for (final j in pro['near'] as List) HsFake.copy(j)];
+    earnings = HsFake.copy(pro['earnings']);
+  }
+
+  /// Null: nobody here yet, who may apply.
+  String? status;
+  late Map<String, dynamic> me;
+  late final Map<String, dynamic> steps;
+  late final List<Map<String, dynamic>> near;
+  late final Map<String, dynamic> earnings;
+  final jobs = <Map<String, dynamic>>[];
+  DateTime? _applied;
+
+  Map<String, dynamic> get _me => {
+    'pro': status == null ? null : {...me, 'status': status},
+    'can_join': status == null,
+  };
+
+  void _clock() {
+    if (!auto) return;
+    if (status == 'waiting' &&
+        clock().difference(_applied!) > const Duration(seconds: 8)) {
+      status = 'active';
+    }
+    for (final job in [...near]) {
+      if (job['since'] case final DateTime since
+          when job['offer'] != null &&
+              clock().difference(since) > const Duration(seconds: 5)) {
+        choose(job);
+      }
+    }
+  }
+
+  /// The customer takes the price.
+  void choose(Map<String, dynamic> job) {
+    near.remove(job);
+    final given = HsFake.copy(steps['chosen']);
+    final price = HsFake.copy((job['offer'] as Map)['price']);
+    jobs.insert(0, {
+      ...given,
+      for (final key in [
+        'id',
+        'reference',
+        'service',
+        'problem',
+        'distance_km',
+        'minutes',
+      ])
+        key: job[key],
+      'offer': null,
+      'price': price,
+      'yours': _money(double.parse(price['amount'] as String) * 0.9),
+      'place': {
+        ...given['place'] as Map<String, dynamic>,
+        ...HsFake._json(
+          places[-(job['id'] as int)] ?? HsFake._point(job['place'] as Map),
+        ),
+      },
+    });
+  }
+
+  Map<String, dynamic> _money(double amount) {
+    final like =
+        ((steps['chosen'] as Map)['price'] as Map)['formatted'] as String;
+    return {
+      'amount': amount.toStringAsFixed(2),
+      'formatted': like.replaceFirst('250', '${amount.round()}'),
+    };
+  }
+
+  Map<String, dynamic> _job(Map<String, dynamic> job) {
+    final at = HsFake._point(job['place'] as Map);
+    final way = route(HsFake._point(me['base'] as Map), at);
+    return HsFake.copy(
+      {
+        ...job,
+        'distance_km': (way.km * 100).round() / 100,
+        'minutes': way.minutes,
+      }..remove('since'),
+    );
+  }
+
+  @override
+  Object? answer(
+    String method,
+    String path,
+    Map<String, dynamic>? query,
+    Object? body,
+  ) {
+    if (!path.startsWith('/me/home-services/')) {
+      return super.answer(method, path, query, body);
+    }
+    if (method != 'GET') sent.add(('$method $path', body));
+    _clock();
+    final part = path.split('/').skip(3).toList();
+    final said = (body as Map?)?.cast<String, dynamic>() ?? const {};
+    if (path == '/me/home-services/pro') {
+      if (method == 'POST') {
+        status = 'waiting';
+        _applied = clock();
+      }
+      if (method != 'GET') {
+        me = {
+          ...me,
+          'name': ?said['name'],
+          'online': ?said['online'],
+          'service_ids': ?said['service_ids'],
+          'bio': ?said['bio'],
+          'radius_km': ?said['radius_km'],
+          'base': ?said['base'],
+        };
+      }
+      return HsFake.copy(_me);
+    }
+    if (path == '/me/home-services/orders') return _page(const []);
+    if (part.first == 'orders' && part.last == 'messages') {
+      final job = jobs.firstWhere((j) => '${j['id']}' == part[1]);
+      if (method == 'POST') return _say(job, 'pro', '${said['text']}');
+      final after = query?['after'] as int? ?? 0;
+      return {
+        'you': 'pro',
+        'open': HsFake._busy(job),
+        'items': [
+          for (final m in messages)
+            if (m['order'] == job['id'] && (m['id'] as int) > after) m,
+        ],
+      };
+    }
+    if (part.length < 2) return const <String, dynamic>{};
+    if (part[1] == 'position') return {'kept': true};
+    if (part[1] == 'earnings') return HsFake.copy(earnings);
+    if (part[1] != 'orders') return const <String, dynamic>{};
+    if (part.length == 2) {
+      return {
+        'near': me['online'] == true
+            ? [for (final j in near) _job(j)]
+            : const <Object?>[],
+        'jobs': [
+          for (final j in jobs)
+            if (HsFake._busy(j)) _job(j),
+        ],
+        'past': [
+          for (final j in jobs)
+            if (!HsFake._busy(j)) _job(j),
+        ],
+      };
+    }
+    final job = [...near, ...jobs].firstWhere((j) => '${j['id']}' == part[2]);
+    switch (part.length > 3 ? part[3] : '') {
+      case 'offer' when method == 'DELETE':
+        job['offer'] = null;
+      case 'offer':
+        job
+          ..['since'] = clock()
+          ..['offer'] = {
+            'price': _money(double.parse('${said['price']}')),
+            'minutes': said['minutes'],
+            'warranty_days': said['warranty_days'],
+            'note': said['note'],
+          };
+      case 'pass':
+        near.remove(job);
+      case 'status':
+        job['status'] = said['status'];
+        if (said['status'] == 'done') {
+          job['paid'] = true;
+          (job['customer'] as Map)['phone'] = null;
+        }
+    }
+    return _job(job);
+  }
+}

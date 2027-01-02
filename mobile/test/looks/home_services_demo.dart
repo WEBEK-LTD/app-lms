@@ -52,6 +52,10 @@ external JSString get _base;
 @JS('hsLang')
 external JSString get _lang;
 
+/// `pro`: the professionals' app; `join`: for someone who isn't one yet.
+@JS('hsRole')
+external JSString get _role;
+
 /// The town's streets (`g.json`): points in metres from its north west
 /// corner, and which are joined.
 class _Streets {
@@ -250,12 +254,18 @@ Future<void> main() async {
   ) as Map<String, dynamic>;
 
   final streets = _Streets(await json('data/g.json'));
-  final hs = HsFake(
-    await json('data/api.json'),
-    language: lang,
-    auto: true,
-    road: streets.way,
-  );
+  final role = _role.toDart;
+  final works = role == 'pro' || role == 'join';
+  final answers = await json('data/api.json');
+  final hs = works
+      ? HsProFake(
+          answers,
+          language: lang,
+          auto: true,
+          road: streets.way,
+          status: role == 'join' ? null : 'active',
+        )
+      : HsFake(answers, language: lang, auto: true, road: streets.way);
   // Where each works from, on the town's streets.
   const spots = [
     (610, 905), (330, 1230), (860, 1330), (820, 1150), (480, 960), //
@@ -266,6 +276,21 @@ Future<void> main() async {
     hs.places[id] = streets.snap(streets.at(spots[i].$1, spots[i].$2));
   }
   final door = streets.snap(streets.at(432, 953));
+  if (hs is HsProFake) {
+    const doors = [(300, 1010), (560, 1160), (432, 953)];
+    final base = streets.snap(streets.at(480, 1190));
+    hs.me['base'] = {
+      'lat': base.lat,
+      'lng': base.lng,
+      'address': lang == 'ar' ? 'حي الزهور' : 'Al Zohour',
+    };
+    hs.me['radius_km'] = 1;
+    hs.places[hs.me['id'] as int] = base;
+    for (final (i, job) in hs.near.indexed) {
+      final at = streets.snap(streets.at(doors[i].$1, doors[i].$2));
+      job['place'] = {...job['place'] as Map, 'lat': at.lat, 'lng': at.lng};
+    }
+  }
 
   final osta = await json('data/osta.json');
   final layout = osta['layout'] as Map<String, dynamic>;
@@ -305,8 +330,14 @@ Future<void> main() async {
         )
         ..me = {
           ...userJson(),
-          'name': lang == 'ar' ? 'منى أحمد' : 'Mona Ahmed',
-          'display_name': lang == 'ar' ? 'منى أحمد' : 'Mona Ahmed',
+          for (final key in ['name', 'display_name'])
+            key: works
+                ? hs is HsProFake
+                      ? hs.me['name']
+                      : ''
+                : lang == 'ar'
+                ? 'منى أحمد'
+                : 'Mona Ahmed',
         }
         ..navigation = {
           'version': '1',
@@ -340,6 +371,7 @@ Future<void> main() async {
   await prefs.setString(
     'hs_place',
     jsonEncode({
+      if (works) 'details': null,
       'address': lang == 'ar' ? 'شارع النصر' : 'Al Nasr Street',
       'lat': door.lat,
       'lng': door.lng,
@@ -372,6 +404,7 @@ Future<void> main() async {
               template: AppTemplate.minimal,
               font: 'DM Sans',
               appType: AppType.homeServices,
+              role: works ? AppRole.driver : AppRole.customer,
             ),
             platform: DevicePlatform.ios,
             appVersion: '1.0.0',
@@ -381,6 +414,7 @@ Future<void> main() async {
         ),
         yallappApiProvider.overrideWithValue(api),
         hsUploadsProvider.overrideWithValue(_Uploads()),
+        hsPapersProvider.overrideWithValue(_Uploads()),
         tokenManagerProvider.overrideWithValue(
           TokenManager(store: tokens, refresh: api.refreshTokens),
         ),

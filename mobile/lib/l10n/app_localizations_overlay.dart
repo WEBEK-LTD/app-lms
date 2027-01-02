@@ -16536,4 +16536,248 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get hsOrdersEmpty =>
       overlay.text('hsOrdersEmpty') ?? base.hsOrdersEmpty;
+
+  @override
+  String get hsWorkWithUs => overlay.text('hsWorkWithUs') ?? base.hsWorkWithUs;
+
+  @override
+  String get hsJoinTitle => overlay.text('hsJoinTitle') ?? base.hsJoinTitle;
+
+  @override
+  String get hsJoinText => overlay.text('hsJoinText') ?? base.hsJoinText;
+
+  @override
+  String get hsJoin => overlay.text('hsJoin') ?? base.hsJoin;
+
+  @override
+  String get hsJoinAgain => overlay.text('hsJoinAgain') ?? base.hsJoinAgain;
+
+  @override
+  String get hsJoinClosed => overlay.text('hsJoinClosed') ?? base.hsJoinClosed;
+
+  @override
+  String get hsJoinClosedText =>
+      overlay.text('hsJoinClosedText') ?? base.hsJoinClosedText;
+
+  @override
+  String get hsWaiting => overlay.text('hsWaiting') ?? base.hsWaiting;
+
+  @override
+  String get hsWaitingText =>
+      overlay.text('hsWaitingText') ?? base.hsWaitingText;
+
+  @override
+  String get hsRefused => overlay.text('hsRefused') ?? base.hsRefused;
+
+  @override
+  String get hsRefusedText =>
+      overlay.text('hsRefusedText') ?? base.hsRefusedText;
+
+  @override
+  String get hsPaused => overlay.text('hsPaused') ?? base.hsPaused;
+
+  @override
+  String get hsPausedText => overlay.text('hsPausedText') ?? base.hsPausedText;
+
+  @override
+  String get hsOnline => overlay.text('hsOnline') ?? base.hsOnline;
+
+  @override
+  String get hsOffline => overlay.text('hsOffline') ?? base.hsOffline;
+
+  @override
+  String get hsNoneNear => overlay.text('hsNoneNear') ?? base.hsNoneNear;
+
+  @override
+  String get hsNoneNearText =>
+      overlay.text('hsNoneNearText') ?? base.hsNoneNearText;
+
+  @override
+  String get hsYouAreOff => overlay.text('hsYouAreOff') ?? base.hsYouAreOff;
+
+  @override
+  String get hsYouAreOffText =>
+      overlay.text('hsYouAreOffText') ?? base.hsYouAreOffText;
+
+  @override
+  String get hsWorkArea => overlay.text('hsWorkArea') ?? base.hsWorkArea;
+
+  @override
+  String get hsMoveMapWork =>
+      overlay.text('hsMoveMapWork') ?? base.hsMoveMapWork;
+
+  @override
+  String get hsChooseOnMap =>
+      overlay.text('hsChooseOnMap') ?? base.hsChooseOnMap;
+
+  @override
+  String get hsOnMap => overlay.text('hsOnMap') ?? base.hsOnMap;
+
+  @override
+  String get hsMyPage => overlay.text('hsMyPage') ?? base.hsMyPage;
+
+  @override
+  String get hsAskedForYou =>
+      overlay.text('hsAskedForYou') ?? base.hsAskedForYou;
+
+  @override
+  String get hsSendPrice => overlay.text('hsSendPrice') ?? base.hsSendPrice;
+
+  @override
+  String get hsChangePrice =>
+      overlay.text('hsChangePrice') ?? base.hsChangePrice;
+
+  @override
+  String get hsYourPrice => overlay.text('hsYourPrice') ?? base.hsYourPrice;
+
+  @override
+  String hsYourPriceIs(String price) =>
+      overlay.format('hsYourPriceIs', {'price': price}) ??
+      base.hsYourPriceIs(price);
+
+  @override
+  String get hsPriceSent => overlay.text('hsPriceSent') ?? base.hsPriceSent;
+
+  @override
+  String get hsOfferNote => overlay.text('hsOfferNote') ?? base.hsOfferNote;
+
+  @override
+  String get hsNone => overlay.text('hsNone') ?? base.hsNone;
+
+  @override
+  String get hsPass => overlay.text('hsPass') ?? base.hsPass;
+
+  @override
+  String get hsWithdraw => overlay.text('hsWithdraw') ?? base.hsWithdraw;
+
+  @override
+  String get hsGo => overlay.text('hsGo') ?? base.hsGo;
+
+  @override
+  String get hsIAmThere => overlay.text('hsIAmThere') ?? base.hsIAmThere;
+
+  @override
+  String get hsStart => overlay.text('hsStart') ?? base.hsStart;
+
+  @override
+  String get hsStepDone => overlay.text('hsStepDone') ?? base.hsStepDone;
+
+  @override
+  String get hsFinishSure => overlay.text('hsFinishSure') ?? base.hsFinishSure;
+
+  @override
+  String hsCollect(String price) =>
+      overlay.format('hsCollect', {'price': price}) ?? base.hsCollect(price);
+
+  @override
+  String get hsCollected => overlay.text('hsCollected') ?? base.hsCollected;
+
+  @override
+  String get hsGiveBack => overlay.text('hsGiveBack') ?? base.hsGiveBack;
+
+  @override
+  String get hsGiveBackSure =>
+      overlay.text('hsGiveBackSure') ?? base.hsGiveBackSure;
+
+  @override
+  String get hsDirections => overlay.text('hsDirections') ?? base.hsDirections;
+
+  @override
+  String get hsStepNew => overlay.text('hsStepNew') ?? base.hsStepNew;
+
+  @override
+  String get hsStepWay => overlay.text('hsStepWay') ?? base.hsStepWay;
+
+  @override
+  String get hsStepThere => overlay.text('hsStepThere') ?? base.hsStepThere;
+
+  @override
+  String get hsStepWorking =>
+      overlay.text('hsStepWorking') ?? base.hsStepWorking;
+
+  @override
+  String get hsYours => overlay.text('hsYours') ?? base.hsYours;
+
+  @override
+  String get hsNotRated => overlay.text('hsNotRated') ?? base.hsNotRated;
+
+  @override
+  String get hsYourPhoto => overlay.text('hsYourPhoto') ?? base.hsYourPhoto;
+
+  @override
+  String get hsYourName => overlay.text('hsYourName') ?? base.hsYourName;
+
+  @override
+  String get hsWhatYouDo => overlay.text('hsWhatYouDo') ?? base.hsWhatYouDo;
+
+  @override
+  String get hsPapers => overlay.text('hsPapers') ?? base.hsPapers;
+
+  @override
+  String get hsPapersText => overlay.text('hsPapersText') ?? base.hsPapersText;
+
+  @override
+  String get hsAboutYou => overlay.text('hsAboutYou') ?? base.hsAboutYou;
+
+  @override
+  String get hsAboutYouHint =>
+      overlay.text('hsAboutYouHint') ?? base.hsAboutYouHint;
+
+  @override
+  String get hsSendApplication =>
+      overlay.text('hsSendApplication') ?? base.hsSendApplication;
+
+  @override
+  String get hsYourWorks => overlay.text('hsYourWorks') ?? base.hsYourWorks;
+
+  @override
+  String get hsSaid => overlay.text('hsSaid') ?? base.hsSaid;
+
+  @override
+  String get hsJobsTitle => overlay.text('hsJobsTitle') ?? base.hsJobsTitle;
+
+  @override
+  String get hsNoJobs => overlay.text('hsNoJobs') ?? base.hsNoJobs;
+
+  @override
+  String get hsPastJobs => overlay.text('hsPastJobs') ?? base.hsPastJobs;
+
+  @override
+  String get hsEarnings => overlay.text('hsEarnings') ?? base.hsEarnings;
+
+  @override
+  String get hsOwedToYou => overlay.text('hsOwedToYou') ?? base.hsOwedToYou;
+
+  @override
+  String get hsOwedText => overlay.text('hsOwedText') ?? base.hsOwedText;
+
+  @override
+  String get hsYouOwe => overlay.text('hsYouOwe') ?? base.hsYouOwe;
+
+  @override
+  String get hsYouOweText => overlay.text('hsYouOweText') ?? base.hsYouOweText;
+
+  @override
+  String get hsToday => overlay.text('hsToday') ?? base.hsToday;
+
+  @override
+  String get hsWeek => overlay.text('hsWeek') ?? base.hsWeek;
+
+  @override
+  String get hsMonth => overlay.text('hsMonth') ?? base.hsMonth;
+
+  @override
+  String get hsRowJob => overlay.text('hsRowJob') ?? base.hsRowJob;
+
+  @override
+  String get hsRowShare => overlay.text('hsRowShare') ?? base.hsRowShare;
+
+  @override
+  String get hsRowPaid => overlay.text('hsRowPaid') ?? base.hsRowPaid;
+
+  @override
+  String get hsRowGiven => overlay.text('hsRowGiven') ?? base.hsRowGiven;
+
+  @override
+  String get hsRowOther => overlay.text('hsRowOther') ?? base.hsRowOther;
 }

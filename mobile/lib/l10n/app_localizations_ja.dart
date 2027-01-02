@@ -15042,4 +15042,236 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => '依頼とその保証がここに表示されます。';
+
+  @override
+  String get hsWorkWithUs => '一緒に働きませんか';
+
+  @override
+  String get hsJoinTitle => '近くで仕事を見つける';
+
+  @override
+  String get hsJoinText => '近くの人からの依頼に見積もりを送り、対応する距離は自分で決められます。';
+
+  @override
+  String get hsJoin => '応募する';
+
+  @override
+  String get hsJoinAgain => 'もう一度応募する';
+
+  @override
+  String get hsJoinClosed => '現在は募集していません';
+
+  @override
+  String get hsJoinClosedText => 'すでに登録済みの方は会社にお電話ください。';
+
+  @override
+  String get hsWaiting => '書類を確認しています';
+
+  @override
+  String get hsWaitingText => '開始できるようになったら通知します。';
+
+  @override
+  String get hsRefused => '応募は承認されませんでした';
+
+  @override
+  String get hsRefusedText => '内容を修正して再度応募できます。';
+
+  @override
+  String get hsPaused => 'アカウントは停止中です';
+
+  @override
+  String get hsPausedText => '会社が停止しました。理由はお電話でご確認ください。';
+
+  @override
+  String get hsOnline => '受付中';
+
+  @override
+  String get hsOffline => 'オフ';
+
+  @override
+  String get hsNoneNear => '近くに依頼はありません';
+
+  @override
+  String get hsNoneNearText => '次の依頼が届いたら通知します。';
+
+  @override
+  String get hsYouAreOff => '受付オフです';
+
+  @override
+  String get hsYouAreOffText => '上でオンにすると、近くの依頼がここに届きます。';
+
+  @override
+  String get hsWorkArea => '対応エリア';
+
+  @override
+  String get hsMoveMapWork => '地図を出発地点に合わせてください';
+
+  @override
+  String get hsChooseOnMap => '地図で選ぶ';
+
+  @override
+  String get hsOnMap => '地図上の地点';
+
+  @override
+  String get hsMyPage => 'あなたのページ';
+
+  @override
+  String get hsAskedForYou => 'あなたをご指名です';
+
+  @override
+  String get hsSendPrice => '見積もりを送る';
+
+  @override
+  String get hsChangePrice => '見積もりを変更';
+
+  @override
+  String get hsYourPrice => '見積もり額';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return '見積もり：$price';
+  }
+
+  @override
+  String get hsPriceSent => 'お客様に見積もりが届きました';
+
+  @override
+  String get hsOfferNote => 'お客様へのひとこと（任意）';
+
+  @override
+  String get hsNone => 'なし';
+
+  @override
+  String get hsPass => '見送る';
+
+  @override
+  String get hsWithdraw => '見積もりを取り下げる';
+
+  @override
+  String get hsGo => '出発する';
+
+  @override
+  String get hsIAmThere => '到着した';
+
+  @override
+  String get hsStart => '作業を始める';
+
+  @override
+  String get hsStepDone => '作業が完了した';
+
+  @override
+  String get hsFinishSure => '作業は終わりましたか？';
+
+  @override
+  String hsCollect(String price) {
+    return '現金で$priceを受け取ってください';
+  }
+
+  @override
+  String get hsCollected => '受け取り済み・作業完了';
+
+  @override
+  String get hsGiveBack => 'この仕事はできません';
+
+  @override
+  String get hsGiveBackSure => 'この仕事を辞退しますか？お客様に通知されます。';
+
+  @override
+  String get hsDirections => 'ルート';
+
+  @override
+  String get hsStepNew => '新規';
+
+  @override
+  String get hsStepWay => '移動中';
+
+  @override
+  String get hsStepThere => '到着';
+
+  @override
+  String get hsStepWorking => '作業中';
+
+  @override
+  String get hsYours => 'この仕事の取り分';
+
+  @override
+  String get hsNotRated => 'お客様の評価はまだありません';
+
+  @override
+  String get hsYourPhoto => 'あなたの写真';
+
+  @override
+  String get hsYourName => 'お名前';
+
+  @override
+  String get hsWhatYouDo => '対応できる仕事';
+
+  @override
+  String get hsPapers => '必要書類';
+
+  @override
+  String get hsPapersText => '本人確認のため会社だけが閲覧します。';
+
+  @override
+  String get hsAboutYou => '自己紹介';
+
+  @override
+  String get hsAboutYouHint => '経験年数と得意なこと（任意）';
+
+  @override
+  String get hsSendApplication => '応募を送信';
+
+  @override
+  String get hsYourWorks => '施工写真';
+
+  @override
+  String get hsSaid => 'お客様の声';
+
+  @override
+  String get hsJobsTitle => '予定と履歴';
+
+  @override
+  String get hsNoJobs => '予定はありません。依頼が決まるとここに表示されます。';
+
+  @override
+  String get hsPastJobs => 'これまでの仕事';
+
+  @override
+  String get hsEarnings => '収入';
+
+  @override
+  String get hsOwedToYou => '会社からの未払い分';
+
+  @override
+  String get hsOwedText => 'カード払いの仕事の取り分です。';
+
+  @override
+  String get hsYouOwe => '会社への支払い分';
+
+  @override
+  String get hsYouOweText => '受け取った現金のうち会社の取り分です。';
+
+  @override
+  String get hsToday => '今日';
+
+  @override
+  String get hsWeek => '7日間';
+
+  @override
+  String get hsMonth => '30日間';
+
+  @override
+  String get hsRowJob => 'カード払いの仕事';
+
+  @override
+  String get hsRowShare => '現金払いの仕事の会社取り分';
+
+  @override
+  String get hsRowPaid => 'あなたへの支払い';
+
+  @override
+  String get hsRowGiven => '会社への支払い';
+
+  @override
+  String get hsRowOther => '会社による調整';
 }

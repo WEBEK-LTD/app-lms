@@ -106,7 +106,22 @@ describe("331 the home services company's samples and template", () => {
       const worker = await person("+447700900102", hassan.name);
       await hs.updatePro(app.id, hassan.id, { userId: worker.id, phone: worker.phone }, NOW);
       const asked = await call("POST", "/me/home-services/orders", mona, { service_id: home.services[0].id, problem: home.services[0].problems[0], place: { address: lang === "ar" ? "شارع النصر" : "Al Nasr Street", details: lang === "ar" ? "الدور الثالث" : "Third floor", ...HOME } });
-      const look = async (name: string) => void (steps[name] = await call("GET", `/me/home-services/orders/${asked.id}`, mona));
+      // And as the professional sees it, beside two others near him.
+      const pro: Body = { jobs: {} };
+      const near = [
+        { service: 0, problem: 1, lat: 0.0019, lng: -0.0052, name: lang === "ar" ? "سلمى كريم" : "Salma Karim" },
+        { service: 3, problem: 1, lat: -0.0031, lng: -0.0014, name: lang === "ar" ? "آدم حسين" : "Adam Hussein" },
+      ];
+      for (const [i, n] of near.entries()) {
+        const who = await person(`+44770090011${i}`, n.name);
+        await call("POST", "/me/home-services/orders", who, { service_id: home.services[n.service].id, problem: home.services[n.service].problems[n.problem], place: { address: lang === "ar" ? "حي الزهور" : "Al Zohour", lat: HOME.lat + n.lat, lng: HOME.lng + n.lng } });
+      }
+      pro.me = await call("GET", "/me/home-services/pro", worker);
+      pro.near = (await call("GET", "/me/home-services/pro/orders", worker)).near;
+      const look = async (name: string) => {
+        steps[name] = await call("GET", `/me/home-services/orders/${asked.id}`, mona);
+        pro.jobs[name] = await call("GET", `/me/home-services/pro/orders/${asked.id}`, worker);
+      };
       await look("open");
       const terms: Record<number, [cents: number, minutes: number, days: number]> = { 0: [220_00, 14, 14], 1: [250_00, 30, 30], 2: [190_00, 45, 30] };
       for (const [i, p] of others.entries()) await hs.saveOffer({ appId: app.id, orderId: asked.id, proId: p.id, cents: terms[i]![0], minutes: terms[i]![1], warrantyDays: terms[i]![2], note: null }, 5, NOW);
@@ -119,7 +134,8 @@ describe("331 the home services company's samples and template", () => {
         if (status === "on_the_way") await call("PUT", "/me/home-services/pro/position", worker, { lat: HOME.lat + 0.004, lng: HOME.lng + 0.002 });
         await look(status);
       }
-      out[lang] = { app_name: app.appName, config: ((await connector.config()) as unknown as Body).home_services, home, pros, steps };
+      pro.earnings = await call("GET", "/me/home-services/pro/earnings", worker);
+      out[lang] = { app_name: app.appName, config: ((await connector.config()) as unknown as Body).home_services, home, pros, steps, pro };
     }
     check("api.json", `${JSON.stringify(out, null, 1)}\n`);
   });

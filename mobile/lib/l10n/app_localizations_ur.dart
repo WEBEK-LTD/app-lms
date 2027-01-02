@@ -15499,4 +15499,239 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => 'آپ کی درخواستیں وارنٹی کے ساتھ یہاں ہوں گی۔';
+
+  @override
+  String get hsWorkWithUs => 'ہمارے ساتھ کام کریں';
+
+  @override
+  String get hsJoinTitle => 'اپنے قریب کام پائیں';
+
+  @override
+  String get hsJoinText =>
+      'آپ کے قریب کے لوگ پوچھتے ہیں، آپ اپنی قیمت بھیجتے ہیں اور طے کرتے ہیں کہ کتنی دور جائیں گے۔';
+
+  @override
+  String get hsJoin => 'کام کے لیے درخواست دیں';
+
+  @override
+  String get hsJoinAgain => 'دوبارہ درخواست دیں';
+
+  @override
+  String get hsJoinClosed => 'ابھی ہم نئے لوگ نہیں لے رہے';
+
+  @override
+  String get hsJoinClosedText =>
+      'اگر آپ پہلے سے کمپنی کے ساتھ کام کرتے ہیں تو کال کریں۔';
+
+  @override
+  String get hsWaiting => 'ہم آپ کے کاغذات دیکھ رہے ہیں';
+
+  @override
+  String get hsWaitingText => 'جب آپ شروع کر سکیں گے تو اطلاع ملے گی۔';
+
+  @override
+  String get hsRefused => 'آپ کی درخواست قبول نہیں ہوئی';
+
+  @override
+  String get hsRefusedText => 'آپ معلومات بدل کر دوبارہ درخواست دے سکتے ہیں۔';
+
+  @override
+  String get hsPaused => 'آپ کا اکاؤنٹ روک دیا گیا ہے';
+
+  @override
+  String get hsPausedText => 'کمپنی نے اسے روکا ہے۔ وجہ جاننے کے لیے کال کریں۔';
+
+  @override
+  String get hsOnline => 'درخواستیں لے رہے ہیں';
+
+  @override
+  String get hsOffline => 'بند';
+
+  @override
+  String get hsNoneNear => 'ابھی قریب کوئی درخواست نہیں';
+
+  @override
+  String get hsNoneNearText => 'اگلی آنے پر اطلاع ملے گی۔';
+
+  @override
+  String get hsYouAreOff => 'آپ بند ہیں';
+
+  @override
+  String get hsYouAreOffText =>
+      'اوپر سے آن کریں، قریب کی درخواستیں یہاں آئیں گی۔';
+
+  @override
+  String get hsWorkArea => 'آپ کہاں کام کرتے ہیں';
+
+  @override
+  String get hsMoveMapWork => 'نقشے کو وہاں لے جائیں جہاں سے آپ نکلتے ہیں';
+
+  @override
+  String get hsChooseOnMap => 'نقشے پر چنیں';
+
+  @override
+  String get hsOnMap => 'نقشے پر';
+
+  @override
+  String get hsMyPage => 'آپ کا صفحہ';
+
+  @override
+  String get hsAskedForYou => 'آپ ہی کو بلایا ہے';
+
+  @override
+  String get hsSendPrice => 'اپنی قیمت بھیجیں';
+
+  @override
+  String get hsChangePrice => 'قیمت بدلیں';
+
+  @override
+  String get hsYourPrice => 'آپ کی قیمت';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return 'آپ کی قیمت: $price';
+  }
+
+  @override
+  String get hsPriceSent => 'گاہک کو آپ کی قیمت مل گئی';
+
+  @override
+  String get hsOfferNote => 'گاہک کے لیے پیغام (اختیاری)';
+
+  @override
+  String get hsNone => 'کوئی نہیں';
+
+  @override
+  String get hsPass => 'میرے لیے نہیں';
+
+  @override
+  String get hsWithdraw => 'قیمت واپس لیں';
+
+  @override
+  String get hsGo => 'میں راستے میں ہوں';
+
+  @override
+  String get hsIAmThere => 'میں دروازے پر ہوں';
+
+  @override
+  String get hsStart => 'کام شروع کریں';
+
+  @override
+  String get hsStepDone => 'کام مکمل ہوا';
+
+  @override
+  String get hsFinishSure => 'کیا کام مکمل ہو گیا؟';
+
+  @override
+  String hsCollect(String price) {
+    return '$price نقد لیں';
+  }
+
+  @override
+  String get hsCollected => 'مل گئی، کام مکمل ہوا';
+
+  @override
+  String get hsGiveBack => 'میں یہ کام نہیں کر سکتا';
+
+  @override
+  String get hsGiveBackSure => 'یہ کام چھوڑیں؟ گاہک کو بتایا جائے گا۔';
+
+  @override
+  String get hsDirections => 'راستہ';
+
+  @override
+  String get hsStepNew => 'نیا';
+
+  @override
+  String get hsStepWay => 'راستے میں';
+
+  @override
+  String get hsStepThere => 'دروازے پر';
+
+  @override
+  String get hsStepWorking => 'کام جاری';
+
+  @override
+  String get hsYours => 'اس کام سے آپ کا حصہ';
+
+  @override
+  String get hsNotRated => 'گاہک نے ابھی ریٹنگ نہیں دی';
+
+  @override
+  String get hsYourPhoto => 'آپ کی تصویر';
+
+  @override
+  String get hsYourName => 'آپ کا نام';
+
+  @override
+  String get hsWhatYouDo => 'آپ کیا کام کرتے ہیں؟';
+
+  @override
+  String get hsPapers => 'آپ کے کاغذات';
+
+  @override
+  String get hsPapersText => 'شناخت کی جانچ کے لیے صرف کمپنی دیکھتی ہے۔';
+
+  @override
+  String get hsAboutYou => 'آپ کے بارے میں';
+
+  @override
+  String get hsAboutYouHint => 'کتنے سال کا کام اور آپ کی خاصیت (اختیاری)';
+
+  @override
+  String get hsSendApplication => 'درخواست بھیجیں';
+
+  @override
+  String get hsYourWorks => 'آپ کے کام کی تصاویر';
+
+  @override
+  String get hsSaid => 'لوگوں نے کیا کہا';
+
+  @override
+  String get hsJobsTitle => 'میرے کام';
+
+  @override
+  String get hsNoJobs => 'کچھ طے نہیں۔ گاہکوں کے دیے ہوئے کام یہاں ہوں گے۔';
+
+  @override
+  String get hsPastJobs => 'پچھلے';
+
+  @override
+  String get hsEarnings => 'کمائی';
+
+  @override
+  String get hsOwedToYou => 'کمپنی پر آپ کا بقایا';
+
+  @override
+  String get hsOwedText => 'کارڈ سے ادا کیے گئے کاموں میں آپ کا حصہ۔';
+
+  @override
+  String get hsYouOwe => 'آپ پر کمپنی کا بقایا';
+
+  @override
+  String get hsYouOweText => 'آپ کے وصول کردہ نقد میں اس کا حصہ۔';
+
+  @override
+  String get hsToday => 'آج';
+
+  @override
+  String get hsWeek => '7 دن';
+
+  @override
+  String get hsMonth => '30 دن';
+
+  @override
+  String get hsRowJob => 'کارڈ سے ادا شدہ کام';
+
+  @override
+  String get hsRowShare => 'نقد کام میں کمپنی کا حصہ';
+
+  @override
+  String get hsRowPaid => 'آپ کو ادا کیا گیا';
+
+  @override
+  String get hsRowGiven => 'آپ نے کمپنی کو ادا کیا';
+
+  @override
+  String get hsRowOther => 'کمپنی کی تبدیلی';
 }

@@ -450,3 +450,287 @@ class HsMessage {
   final String text;
   final DateTime at;
 }
+
+enum HsProStatus { waiting, active, paused, refused }
+
+/// What a professional knows of themselves (`GET /me/home-services/pro`).
+class HsMe {
+  const HsMe({
+    required this.pro,
+    required this.status,
+    this.reason,
+    this.bio,
+    this.works = const [],
+    this.documents = const [],
+    required this.base,
+    this.address,
+    this.radiusKm = 10,
+    this.commissionPercent = 0,
+  });
+
+  factory HsMe.fromJson(Json json) {
+    final base = asJson(json['base']);
+    return HsMe(
+      pro: HsPro.fromJson(json),
+      status: enumFrom(
+        HsProStatus.values,
+        json['status'],
+        HsProStatus.waiting,
+      ),
+      reason: optString(json, 'reason'),
+      bio: optString(json, 'bio'),
+      works: listOf(
+        json,
+        'works',
+        (j) => (id: optString(j, 'id'), url: optString(j, 'url')),
+      ),
+      documents: stringList(json, 'documents'),
+      base: _point(base),
+      address: optString(base, 'address'),
+      radiusKm: optDouble(json, 'radius_km') ?? 10,
+      commissionPercent: optDouble(json, 'commission_percent') ?? 0,
+    );
+  }
+
+  final HsPro pro;
+  final HsProStatus status;
+
+  /// Why the company refused them.
+  final String? reason;
+  final String? bio;
+  final List<({String? id, String? url})> works;
+  final List<String> documents;
+
+  /// Where they work from, and how far they go.
+  final HsPoint base;
+  final String? address;
+  final double radiusKm;
+
+  /// The company's share.
+  final double commissionPercent;
+
+  bool get active => status == HsProStatus.active;
+}
+
+/// Someone's side of the work: who they are in it, or whether they may join.
+class HsMeAnswer {
+  const HsMeAnswer({this.me, this.canJoin = false});
+
+  factory HsMeAnswer.fromJson(Json json) => HsMeAnswer(
+    me: optObject(json, 'pro', HsMe.fromJson),
+    canJoin: boolOr(json, 'can_join', false),
+  );
+
+  final HsMe? me;
+  final bool canJoin;
+}
+
+/// What they offered for a request.
+class HsMyOffer {
+  const HsMyOffer({
+    required this.price,
+    required this.minutes,
+    required this.warrantyDays,
+    this.note,
+  });
+
+  factory HsMyOffer.fromJson(Json json) => HsMyOffer(
+    price: HsMoney.fromJson(asJson(json['price'])),
+    minutes: intOr(json, 'minutes', 0),
+    warrantyDays: intOr(json, 'warranty_days', 0),
+    note: optString(json, 'note'),
+  );
+
+  final HsMoney price;
+  final int minutes;
+  final int warrantyDays;
+  final String? note;
+}
+
+/// A request as a professional sees it: until it is theirs, about where it
+/// is and never whose.
+class HsJob {
+  const HsJob({
+    required this.id,
+    required this.reference,
+    required this.status,
+    this.service,
+    required this.problem,
+    this.note,
+    this.photos = const [],
+    this.at,
+    required this.createdAt,
+    this.expiresAt,
+    this.distanceKm,
+    this.minutes,
+    this.askedForYou = false,
+    this.customer,
+    this.customerPhone,
+    required this.place,
+    this.offer,
+    this.price,
+    this.yours,
+    this.payment = HsPayment.cash,
+    this.paid = false,
+    this.warrantyOf,
+    this.stars,
+    this.review,
+    this.lastMessageId,
+  });
+
+  factory HsJob.fromJson(Json json) {
+    final customer = optObject(json, 'customer', (j) => j);
+    final rating = optObject(json, 'rating', (j) => j);
+    return HsJob(
+      id: reqInt(json, 'id'),
+      reference: optString(json, 'reference') ?? '',
+      status: HsStatus.from(json['status']),
+      service: optObject(json, 'service', HsService.fromJson),
+      problem: optString(json, 'problem') ?? '',
+      note: optString(json, 'note'),
+      photos: stringList(json, 'photos'),
+      at: optDate(json, 'at'),
+      createdAt: reqDate(json, 'created_at'),
+      expiresAt: optDate(json, 'expires_at'),
+      distanceKm: optDouble(json, 'distance_km'),
+      minutes: optInt(json, 'minutes'),
+      askedForYou: boolOr(json, 'asked_for_you', false),
+      customer: customer == null ? null : optString(customer, 'name'),
+      customerPhone: customer == null ? null : optString(customer, 'phone'),
+      place: HsPlace.fromJson(asJson(json['place'])),
+      offer: optObject(json, 'offer', HsMyOffer.fromJson),
+      price: optObject(json, 'price', HsMoney.fromJson),
+      yours: optObject(json, 'yours', HsMoney.fromJson),
+      payment: enumFrom(HsPayment.values, json['payment'], HsPayment.cash),
+      paid: boolOr(json, 'paid', false),
+      warrantyOf: optInt(json, 'warranty_of'),
+      stars: rating == null ? null : optInt(rating, 'stars'),
+      review: rating == null ? null : optString(rating, 'text'),
+      lastMessageId: optInt(json, 'last_message_id'),
+    );
+  }
+
+  final int id;
+  final String reference;
+  final HsStatus status;
+  final HsService? service;
+  final String problem;
+  final String? note;
+  final List<String> photos;
+  final DateTime? at;
+  final DateTime createdAt;
+  final DateTime? expiresAt;
+  final double? distanceKm;
+  final int? minutes;
+
+  /// The customer asked for them by name.
+  final bool askedForYou;
+  final String? customer;
+  final String? customerPhone;
+  final HsPlace place;
+  final HsMyOffer? offer;
+  final HsMoney? price;
+
+  /// What is left to them after the company's share.
+  final HsMoney? yours;
+  final HsPayment payment;
+  final bool paid;
+  final int? warrantyOf;
+  final int? stars;
+  final String? review;
+  final int? lastMessageId;
+
+  /// It was given to them.
+  bool get mine => customer != null;
+}
+
+/// `GET /me/home-services/pro/orders`.
+class HsJobs {
+  const HsJobs({
+    this.near = const [],
+    this.jobs = const [],
+    this.past = const [],
+  });
+
+  factory HsJobs.fromJson(Json json) => HsJobs(
+    near: listOf(json, 'near', HsJob.fromJson),
+    jobs: listOf(json, 'jobs', HsJob.fromJson),
+    past: listOf(json, 'past', HsJob.fromJson),
+  );
+
+  /// To offer a price for: who asked for them first, then the nearest.
+  final List<HsJob> near;
+  final List<HsJob> jobs;
+  final List<HsJob> past;
+}
+
+enum HsMoneyKind { job, payout, adjust }
+
+class HsMoneyRow {
+  const HsMoneyRow({
+    required this.id,
+    required this.kind,
+    required this.amount,
+    this.orderId,
+    this.note,
+    required this.at,
+  });
+
+  factory HsMoneyRow.fromJson(Json json) => HsMoneyRow(
+    id: reqInt(json, 'id'),
+    kind: enumFrom(HsMoneyKind.values, json['kind'], HsMoneyKind.adjust),
+    amount: HsMoney.fromJson(asJson(json['amount'])),
+    orderId: optInt(json, 'order_id'),
+    note: optString(json, 'note'),
+    at: reqDate(json, 'at'),
+  );
+
+  final int id;
+  final HsMoneyKind kind;
+  final HsMoney amount;
+  final int? orderId;
+  final String? note;
+  final DateTime at;
+}
+
+typedef HsEarned = ({int jobs, HsMoney earned});
+
+/// `GET /me/home-services/pro/earnings`.
+class HsEarnings {
+  const HsEarnings({
+    required this.today,
+    required this.week,
+    required this.month,
+    required this.balance,
+    this.owes = false,
+    this.rows = const [],
+  });
+
+  factory HsEarnings.fromJson(Json json) {
+    HsEarned of(String key) {
+      final j = asJson(json[key]);
+      return (
+        jobs: intOr(j, 'jobs', 0),
+        earned: HsMoney.fromJson(asJson(j['earned'])),
+      );
+    }
+
+    return HsEarnings(
+      today: of('today'),
+      week: of('week'),
+      month: of('month'),
+      balance: HsMoney.fromJson(asJson(json['balance'])),
+      owes: boolOr(json, 'owes', false),
+      rows: listOf(json, 'rows', HsMoneyRow.fromJson),
+    );
+  }
+
+  final HsEarned today;
+  final HsEarned week;
+  final HsEarned month;
+
+  /// What the company owes them, or they owe it ([owes]).
+  final HsMoney balance;
+  final bool owes;
+  final List<HsMoneyRow> rows;
+}

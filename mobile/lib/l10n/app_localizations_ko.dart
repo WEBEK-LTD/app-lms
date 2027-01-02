@@ -15042,4 +15042,236 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => '요청과 보증이 여기에 표시됩니다.';
+
+  @override
+  String get hsWorkWithUs => '함께 일하기';
+
+  @override
+  String get hsJoinTitle => '가까운 곳의 일감';
+
+  @override
+  String get hsJoinText => '가까운 사람들이 요청하면 견적을 보내고, 얼마나 멀리 갈지는 직접 정합니다.';
+
+  @override
+  String get hsJoin => '지원하기';
+
+  @override
+  String get hsJoinAgain => '다시 지원하기';
+
+  @override
+  String get hsJoinClosed => '지금은 새로 모집하지 않습니다';
+
+  @override
+  String get hsJoinClosedText => '이미 함께 일하고 있다면 회사에 전화하세요.';
+
+  @override
+  String get hsWaiting => '서류를 확인하고 있습니다';
+
+  @override
+  String get hsWaitingText => '시작할 수 있을 때 알려 드립니다.';
+
+  @override
+  String get hsRefused => '지원이 승인되지 않았습니다';
+
+  @override
+  String get hsRefusedText => '내용을 수정해 다시 지원할 수 있습니다.';
+
+  @override
+  String get hsPaused => '계정이 일시 중지되었습니다';
+
+  @override
+  String get hsPausedText => '회사가 중지했습니다. 이유는 전화로 확인하세요.';
+
+  @override
+  String get hsOnline => '요청 받는 중';
+
+  @override
+  String get hsOffline => '꺼짐';
+
+  @override
+  String get hsNoneNear => '지금 가까운 요청이 없습니다';
+
+  @override
+  String get hsNoneNearText => '다음 요청이 오면 알려 드립니다.';
+
+  @override
+  String get hsYouAreOff => '요청을 받지 않는 중';
+
+  @override
+  String get hsYouAreOffText => '위에서 켜면 가까운 요청이 여기에 표시됩니다.';
+
+  @override
+  String get hsWorkArea => '작업 지역';
+
+  @override
+  String get hsMoveMapWork => '지도를 출발 지점으로 옮기세요';
+
+  @override
+  String get hsChooseOnMap => '지도에서 선택';
+
+  @override
+  String get hsOnMap => '지도에서 선택됨';
+
+  @override
+  String get hsMyPage => '내 페이지';
+
+  @override
+  String get hsAskedForYou => '회원님을 지명했습니다';
+
+  @override
+  String get hsSendPrice => '견적 보내기';
+
+  @override
+  String get hsChangePrice => '견적 수정';
+
+  @override
+  String get hsYourPrice => '견적 금액';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return '내 견적: $price';
+  }
+
+  @override
+  String get hsPriceSent => '고객에게 견적을 보냈습니다';
+
+  @override
+  String get hsOfferNote => '고객에게 한마디 (선택)';
+
+  @override
+  String get hsNone => '없음';
+
+  @override
+  String get hsPass => '넘기기';
+
+  @override
+  String get hsWithdraw => '견적 취소';
+
+  @override
+  String get hsGo => '출발합니다';
+
+  @override
+  String get hsIAmThere => '도착했습니다';
+
+  @override
+  String get hsStart => '작업 시작';
+
+  @override
+  String get hsStepDone => '작업 완료';
+
+  @override
+  String get hsFinishSure => '작업이 끝났나요?';
+
+  @override
+  String hsCollect(String price) {
+    return '현금 $price을 받으세요';
+  }
+
+  @override
+  String get hsCollected => '받았습니다, 작업 완료';
+
+  @override
+  String get hsGiveBack => '이 일을 할 수 없습니다';
+
+  @override
+  String get hsGiveBackSure => '이 일을 포기할까요? 고객에게 알립니다.';
+
+  @override
+  String get hsDirections => '길찾기';
+
+  @override
+  String get hsStepNew => '신규';
+
+  @override
+  String get hsStepWay => '이동 중';
+
+  @override
+  String get hsStepThere => '도착';
+
+  @override
+  String get hsStepWorking => '작업 중';
+
+  @override
+  String get hsYours => '이 일에서 내 몫';
+
+  @override
+  String get hsNotRated => '고객이 아직 평가하지 않았습니다';
+
+  @override
+  String get hsYourPhoto => '내 사진';
+
+  @override
+  String get hsYourName => '이름';
+
+  @override
+  String get hsWhatYouDo => '어떤 일을 하시나요?';
+
+  @override
+  String get hsPapers => '서류';
+
+  @override
+  String get hsPapersText => '본인 확인을 위해 회사만 봅니다.';
+
+  @override
+  String get hsAboutYou => '소개';
+
+  @override
+  String get hsAboutYouHint => '경력과 가장 잘하는 일 (선택)';
+
+  @override
+  String get hsSendApplication => '지원서 보내기';
+
+  @override
+  String get hsYourWorks => '작업 사진';
+
+  @override
+  String get hsSaid => '고객 후기';
+
+  @override
+  String get hsJobsTitle => '내 일감';
+
+  @override
+  String get hsNoJobs => '예정된 일이 없습니다. 고객이 맡긴 일이 여기에 표시됩니다.';
+
+  @override
+  String get hsPastJobs => '지난 일감';
+
+  @override
+  String get hsEarnings => '수입';
+
+  @override
+  String get hsOwedToYou => '회사에서 받을 금액';
+
+  @override
+  String get hsOwedText => '카드로 결제된 일의 내 몫입니다.';
+
+  @override
+  String get hsYouOwe => '회사에 낼 금액';
+
+  @override
+  String get hsYouOweText => '받은 현금 중 회사 몫입니다.';
+
+  @override
+  String get hsToday => '오늘';
+
+  @override
+  String get hsWeek => '7일';
+
+  @override
+  String get hsMonth => '30일';
+
+  @override
+  String get hsRowJob => '카드로 결제된 일';
+
+  @override
+  String get hsRowShare => '현금 일감의 회사 몫';
+
+  @override
+  String get hsRowPaid => '지급됨';
+
+  @override
+  String get hsRowGiven => '회사에 납부함';
+
+  @override
+  String get hsRowOther => '회사 조정';
 }

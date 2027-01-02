@@ -10,16 +10,29 @@ import '../shared/account/profile_screen.dart';
 import '../shared/shared_routes.dart';
 import 'hs_paths.dart';
 import 'screens/address_screen.dart';
+import 'screens/area_screen.dart';
+import 'screens/earnings_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/job_screen.dart';
+import 'screens/join_screen.dart';
+import 'screens/me_screen.dart';
 import 'screens/messages_screen.dart';
 import 'screens/orders_screen.dart';
 import 'screens/request_screen.dart';
+import 'screens/work_screen.dart';
 
 /// 331 The home services company module (hosted API, tag HomeServices): the
 /// nearest professional in each trade, a request in three taps, its prices,
 /// the professional's way here, and the job's rating and warranty.
 final hsModule = AppModule(
-  tabPaths: {HsPaths.home, HsPaths.orders, Paths.account},
+  tabPaths: {
+    HsPaths.home,
+    HsPaths.orders,
+    HsPaths.work,
+    HsPaths.jobs,
+    HsPaths.earnings,
+    Paths.account,
+  },
   screens: _screens,
   defaultTabs: hsTabs,
   screenLocation: (screen, config) => switch (screen) {
@@ -27,7 +40,7 @@ final hsModule = AppModule(
     BuiltInScreen.services ||
     BuiltInScreen.search => HsPaths.home,
     BuiltInScreen.hsOrders || BuiltInScreen.orders => HsPaths.orders,
-    BuiltInScreen.hsWork => null,
+    BuiltInScreen.hsWork => HsPaths.work,
     BuiltInScreen.messages => config?.chat == null ? null : Paths.chat,
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,
@@ -56,6 +69,30 @@ List<ShellTab> hsTabs(AppConfig? config) => [
   ),
 ];
 
+/// The professionals' app: their work, jobs, money and account only.
+final hsProTabs = [
+  ShellTab(
+    icon: HsIcons.tools,
+    label: (c) => c.l10n.hsTabWork,
+    location: HsPaths.work,
+  ),
+  ShellTab(
+    icon: HsIcons.jobs,
+    label: (c) => c.l10n.hsJobsTitle,
+    location: HsPaths.jobs,
+  ),
+  ShellTab(
+    icon: HsIcons.wallet,
+    label: (c) => c.l10n.hsEarnings,
+    location: HsPaths.earnings,
+  ),
+  ShellTab(
+    icon: AppIcons.account,
+    label: (c) => c.l10n.tabAccount,
+    location: Paths.account,
+  ),
+];
+
 List<TabScreen> _screens() => [
   TabScreen(
     HsPaths.home,
@@ -64,6 +101,9 @@ List<TabScreen> _screens() => [
     ownBar: true,
   ),
   TabScreen(HsPaths.orders, (_) => const HsOrdersScreen()),
+  TabScreen(HsPaths.work, (_) => const HsWorkScreen(), ownBar: true),
+  TabScreen(HsPaths.jobs, (_) => const HsJobsScreen()),
+  TabScreen(HsPaths.earnings, (_) => const HsEarningsScreen()),
   TabScreen(
     Paths.account,
     (_) => const ProfileScreen(),
@@ -95,5 +135,21 @@ List<RouteBase> _pushedRoutes() => [
   _page(
     '/home-service/request/:id/messages',
     (s) => _withId(s, (id) => HsMessagesScreen(id: id)),
+  ),
+  _page(
+    '/home-service/job/:id',
+    (s) => _withId(s, (id) => HsJobScreen(key: ValueKey('hs-job-$id'), id: id)),
+  ),
+  _page(HsPaths.join, (_) => const HsJoinScreen()),
+  _page(HsPaths.me, (_) => const HsMeScreen()),
+  _page(
+    HsPaths.area,
+    (s) => switch (s.extra) {
+      ({HsWorkArea? area}) from => HsAreaScreen(
+        start: from.area,
+        applying: true,
+      ),
+      _ => const HsAreaScreen(),
+    },
   ),
 ];

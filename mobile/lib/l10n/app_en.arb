@@ -17808,5 +17808,319 @@
   "hsOrdersEmpty": "What you ask for will be here, with its warranty.",
   "@hsOrdersEmpty": {
     "description": "331 No requests yet."
+  },
+  "hsWorkWithUs": "Work with us",
+  "@hsWorkWithUs": {
+    "description": "331 At the foot of the home: applying to work with the company."
+  },
+  "hsJoinTitle": "Get work near you",
+  "@hsJoinTitle": {
+    "description": "331 The page for someone who may apply."
+  },
+  "hsJoinText": "People near you ask, you send your price, and you choose how far you go.",
+  "@hsJoinText": {
+    "description": "331 What working with the company is."
+  },
+  "hsJoin": "Apply to work",
+  "@hsJoin": {
+    "description": "331 Applies; the title of the application."
+  },
+  "hsJoinAgain": "Apply again",
+  "@hsJoinAgain": {
+    "description": "331 Applies again after a refusal."
+  },
+  "hsJoinClosed": "We aren't taking anyone new now",
+  "@hsJoinClosed": {
+    "description": "331 The company takes nobody new."
+  },
+  "hsJoinClosedText": "Call the company if you already work with it.",
+  "@hsJoinClosedText": {
+    "description": "331 Under that the company takes nobody new."
+  },
+  "hsWaiting": "We're checking your papers",
+  "@hsWaiting": {
+    "description": "331 The application waits for the company."
+  },
+  "hsWaitingText": "You'll get a notification when you can start.",
+  "@hsWaitingText": {
+    "description": "331 Under that the application waits."
+  },
+  "hsRefused": "Your application wasn't accepted",
+  "@hsRefused": {
+    "description": "331 The application was refused."
+  },
+  "hsRefusedText": "You can change what you sent and apply again.",
+  "@hsRefusedText": {
+    "description": "331 Under a refusal without a reason."
+  },
+  "hsPaused": "Your account is paused",
+  "@hsPaused": {
+    "description": "331 The company paused the professional."
+  },
+  "hsPausedText": "The company paused it. Call to know why.",
+  "@hsPausedText": {
+    "description": "331 Under a paused account."
+  },
+  "hsOnline": "Taking requests",
+  "@hsOnline": {
+    "description": "331 The professional takes requests."
+  },
+  "hsOffline": "Off",
+  "@hsOffline": {
+    "description": "331 The professional takes no requests."
+  },
+  "hsNoneNear": "No requests near you now",
+  "@hsNoneNear": {
+    "description": "331 No requests around the professional."
+  },
+  "hsNoneNearText": "You'll get a notification with the next one.",
+  "@hsNoneNearText": {
+    "description": "331 Under no requests."
+  },
+  "hsYouAreOff": "You're off",
+  "@hsYouAreOff": {
+    "description": "331 The professional turned requests off."
+  },
+  "hsYouAreOffText": "Turn it on above and the requests near you come here.",
+  "@hsYouAreOffText": {
+    "description": "331 Under that they are off."
+  },
+  "hsWorkArea": "Where you work",
+  "@hsWorkArea": {
+    "description": "331 Where a professional works from and how far they go."
+  },
+  "hsMoveMapWork": "Move the map to where you start from",
+  "@hsMoveMapWork": {
+    "description": "331 The work place has no name: move the map."
+  },
+  "hsChooseOnMap": "Choose on the map",
+  "@hsChooseOnMap": {
+    "description": "331 Opens the map to choose the work area."
+  },
+  "hsOnMap": "On the map",
+  "@hsOnMap": {
+    "description": "331 A place without a name, chosen on the map."
+  },
+  "hsMyPage": "Your page",
+  "@hsMyPage": {
+    "description": "331 Opens the professional's own page."
+  },
+  "hsAskedForYou": "Asked for you",
+  "@hsAskedForYou": {
+    "description": "331 The customer asked for this professional by name."
+  },
+  "hsSendPrice": "Send your price",
+  "@hsSendPrice": {
+    "description": "331 Opens, and sends, the professional's price."
+  },
+  "hsChangePrice": "Change your price",
+  "@hsChangePrice": {
+    "description": "331 Sends a changed price."
+  },
+  "hsYourPrice": "Your price",
+  "@hsYourPrice": {
+    "description": "331 The title over the price being written."
+  },
+  "hsYourPriceIs": "Your price: {price}",
+  "@hsYourPriceIs": {
+    "description": "331 The price sent; a tap changes it.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "hsPriceSent": "The customer has your price",
+  "@hsPriceSent": {
+    "description": "331 After a price is sent."
+  },
+  "hsOfferNote": "A word to the customer (optional)",
+  "@hsOfferNote": {
+    "description": "331 Hint: words with a price."
+  },
+  "hsNone": "None",
+  "@hsNone": {
+    "description": "331 No warranty."
+  },
+  "hsPass": "Not for me",
+  "@hsPass": {
+    "description": "331 Passes on a request."
+  },
+  "hsWithdraw": "Take the price back",
+  "@hsWithdraw": {
+    "description": "331 Takes the price back."
+  },
+  "hsGo": "I'm on my way",
+  "@hsGo": {
+    "description": "331 The next step of a job: setting off."
+  },
+  "hsIAmThere": "I'm at the door",
+  "@hsIAmThere": {
+    "description": "331 The next step of a job: at the door."
+  },
+  "hsStart": "Start the work",
+  "@hsStart": {
+    "description": "331 The next step of a job: starting the work."
+  },
+  "hsStepDone": "The work is done",
+  "@hsStepDone": {
+    "description": "331 The next step of a job: finished."
+  },
+  "hsFinishSure": "Is the work finished?",
+  "@hsFinishSure": {
+    "description": "331 Asks before a job is done."
+  },
+  "hsCollect": "Take {price} in cash",
+  "@hsCollect": {
+    "description": "331 Before a cash job is done: take the money.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "hsCollected": "I have it, the work is done",
+  "@hsCollected": {
+    "description": "331 The cash was taken, the job is done."
+  },
+  "hsGiveBack": "I can't do this job",
+  "@hsGiveBack": {
+    "description": "331 Gives a job back."
+  },
+  "hsGiveBackSure": "Give this job back? The customer is told.",
+  "@hsGiveBackSure": {
+    "description": "331 Asks before giving a job back."
+  },
+  "hsDirections": "Directions",
+  "@hsDirections": {
+    "description": "331 Opens the phone's maps with the way there."
+  },
+  "hsStepNew": "New",
+  "@hsStepNew": {
+    "description": "331 A job's state in a word: it was just given."
+  },
+  "hsStepWay": "On the way",
+  "@hsStepWay": {
+    "description": "331 A job's state in a word: on the way."
+  },
+  "hsStepThere": "At the door",
+  "@hsStepThere": {
+    "description": "331 A job's state in a word: at the door."
+  },
+  "hsStepWorking": "Working",
+  "@hsStepWorking": {
+    "description": "331 A job's state in a word: working."
+  },
+  "hsYours": "Yours from this job",
+  "@hsYours": {
+    "description": "331 Above what a job left the professional."
+  },
+  "hsNotRated": "The customer hasn't rated it yet",
+  "@hsNotRated": {
+    "description": "331 The customer hasn't rated the job."
+  },
+  "hsYourPhoto": "Your photo",
+  "@hsYourPhoto": {
+    "description": "331 The professional's photo."
+  },
+  "hsYourName": "Your name",
+  "@hsYourName": {
+    "description": "331 Hint: the professional's name."
+  },
+  "hsWhatYouDo": "What do you do?",
+  "@hsWhatYouDo": {
+    "description": "331 The trades a professional does."
+  },
+  "hsPapers": "Your papers",
+  "@hsPapers": {
+    "description": "331 The documents asked for."
+  },
+  "hsPapersText": "Only the company sees them, to check who you are.",
+  "@hsPapersText": {
+    "description": "331 Who sees the documents."
+  },
+  "hsAboutYou": "About you",
+  "@hsAboutYou": {
+    "description": "331 A few words of the professional."
+  },
+  "hsAboutYouHint": "Your years of work and what you do best (optional)",
+  "@hsAboutYouHint": {
+    "description": "331 Hint: what to say about oneself."
+  },
+  "hsSendApplication": "Send application",
+  "@hsSendApplication": {
+    "description": "331 Sends the application."
+  },
+  "hsYourWorks": "Your work in photos",
+  "@hsYourWorks": {
+    "description": "331 The photos of a professional's earlier work."
+  },
+  "hsSaid": "What people said",
+  "@hsSaid": {
+    "description": "331 What customers said."
+  },
+  "hsJobsTitle": "My jobs",
+  "@hsJobsTitle": {
+    "description": "331 The professional's jobs: the tab and the page."
+  },
+  "hsNoJobs": "Nothing is planned. The jobs customers give you will be here.",
+  "@hsNoJobs": {
+    "description": "331 No job is under way or planned."
+  },
+  "hsPastJobs": "Before",
+  "@hsPastJobs": {
+    "description": "331 The jobs that are over."
+  },
+  "hsEarnings": "Earnings",
+  "@hsEarnings": {
+    "description": "331 The professional's money: the tab and the page."
+  },
+  "hsOwedToYou": "The company owes you",
+  "@hsOwedToYou": {
+    "description": "331 Above what the company owes the professional."
+  },
+  "hsOwedText": "Your part of the jobs paid by card.",
+  "@hsOwedText": {
+    "description": "331 Under what the company owes."
+  },
+  "hsYouOwe": "You owe the company",
+  "@hsYouOwe": {
+    "description": "331 Above what the professional owes the company."
+  },
+  "hsYouOweText": "Its share of the cash you took.",
+  "@hsYouOweText": {
+    "description": "331 Under what the professional owes."
+  },
+  "hsToday": "Today",
+  "@hsToday": {
+    "description": "331 Earned today."
+  },
+  "hsWeek": "7 days",
+  "@hsWeek": {
+    "description": "331 Earned in the last seven days."
+  },
+  "hsMonth": "30 days",
+  "@hsMonth": {
+    "description": "331 Earned in the last thirty days."
+  },
+  "hsRowJob": "A job paid by card",
+  "@hsRowJob": {
+    "description": "331 A money row: their part of a card job."
+  },
+  "hsRowShare": "The company's share of a cash job",
+  "@hsRowShare": {
+    "description": "331 A money row: the company's share of a cash job."
+  },
+  "hsRowPaid": "Paid to you",
+  "@hsRowPaid": {
+    "description": "331 A money row: the company paid them."
+  },
+  "hsRowGiven": "You paid the company",
+  "@hsRowGiven": {
+    "description": "331 A money row: they paid the company."
+  },
+  "hsRowOther": "Changed by the company",
+  "@hsRowOther": {
+    "description": "331 A money row: a correction by the company."
   }
 }

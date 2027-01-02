@@ -15856,4 +15856,243 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => 'Здесь будут ваши заявки и гарантии на них.';
+
+  @override
+  String get hsWorkWithUs => 'Работайте с нами';
+
+  @override
+  String get hsJoinTitle => 'Работа рядом с вами';
+
+  @override
+  String get hsJoinText =>
+      'Люди рядом оставляют заявки, вы отправляете цену и сами решаете, как далеко ездить.';
+
+  @override
+  String get hsJoin => 'Подать заявку на работу';
+
+  @override
+  String get hsJoinAgain => 'Подать заявку снова';
+
+  @override
+  String get hsJoinClosed => 'Сейчас мы никого не набираем';
+
+  @override
+  String get hsJoinClosedText =>
+      'Если вы уже работаете с компанией, позвоните ей.';
+
+  @override
+  String get hsWaiting => 'Проверяем ваши документы';
+
+  @override
+  String get hsWaitingText => 'Мы сообщим, когда можно начинать.';
+
+  @override
+  String get hsRefused => 'Ваша заявка не принята';
+
+  @override
+  String get hsRefusedText => 'Можно исправить данные и подать заявку снова.';
+
+  @override
+  String get hsPaused => 'Ваш аккаунт приостановлен';
+
+  @override
+  String get hsPausedText =>
+      'Его приостановила компания. Позвоните, чтобы узнать причину.';
+
+  @override
+  String get hsOnline => 'Принимаю заявки';
+
+  @override
+  String get hsOffline => 'Выключено';
+
+  @override
+  String get hsNoneNear => 'Сейчас рядом нет заявок';
+
+  @override
+  String get hsNoneNearText => 'Мы сообщим о следующей.';
+
+  @override
+  String get hsYouAreOff => 'Вы не принимаете заявки';
+
+  @override
+  String get hsYouAreOffText =>
+      'Включите вверху, и заявки рядом появятся здесь.';
+
+  @override
+  String get hsWorkArea => 'Где вы работаете';
+
+  @override
+  String get hsMoveMapWork => 'Передвиньте карту к месту, откуда выезжаете';
+
+  @override
+  String get hsChooseOnMap => 'Выбрать на карте';
+
+  @override
+  String get hsOnMap => 'На карте';
+
+  @override
+  String get hsMyPage => 'Ваша страница';
+
+  @override
+  String get hsAskedForYou => 'Хотят именно вас';
+
+  @override
+  String get hsSendPrice => 'Отправить цену';
+
+  @override
+  String get hsChangePrice => 'Изменить цену';
+
+  @override
+  String get hsYourPrice => 'Ваша цена';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return 'Ваша цена: $price';
+  }
+
+  @override
+  String get hsPriceSent => 'Клиент получил вашу цену';
+
+  @override
+  String get hsOfferNote => 'Пара слов клиенту (необязательно)';
+
+  @override
+  String get hsNone => 'Нет';
+
+  @override
+  String get hsPass => 'Не для меня';
+
+  @override
+  String get hsWithdraw => 'Отозвать цену';
+
+  @override
+  String get hsGo => 'Я в пути';
+
+  @override
+  String get hsIAmThere => 'Я у двери';
+
+  @override
+  String get hsStart => 'Начать работу';
+
+  @override
+  String get hsStepDone => 'Работа готова';
+
+  @override
+  String get hsFinishSure => 'Работа закончена?';
+
+  @override
+  String hsCollect(String price) {
+    return 'Получите $price наличными';
+  }
+
+  @override
+  String get hsCollected => 'Получено, работа готова';
+
+  @override
+  String get hsGiveBack => 'Не могу выполнить';
+
+  @override
+  String get hsGiveBackSure => 'Отказаться от работы? Клиенту сообщат.';
+
+  @override
+  String get hsDirections => 'Маршрут';
+
+  @override
+  String get hsStepNew => 'Новая';
+
+  @override
+  String get hsStepWay => 'В пути';
+
+  @override
+  String get hsStepThere => 'На месте';
+
+  @override
+  String get hsStepWorking => 'В работе';
+
+  @override
+  String get hsYours => 'Ваша доля за эту работу';
+
+  @override
+  String get hsNotRated => 'Клиент ещё не поставил оценку';
+
+  @override
+  String get hsYourPhoto => 'Ваше фото';
+
+  @override
+  String get hsYourName => 'Ваше имя';
+
+  @override
+  String get hsWhatYouDo => 'Что вы делаете?';
+
+  @override
+  String get hsPapers => 'Ваши документы';
+
+  @override
+  String get hsPapersText =>
+      'Их видит только компания, чтобы проверить вашу личность.';
+
+  @override
+  String get hsAboutYou => 'О вас';
+
+  @override
+  String get hsAboutYouHint =>
+      'Сколько лет работаете и что умеете лучше всего (необязательно)';
+
+  @override
+  String get hsSendApplication => 'Отправить заявку';
+
+  @override
+  String get hsYourWorks => 'Ваши работы на фото';
+
+  @override
+  String get hsSaid => 'Что говорят люди';
+
+  @override
+  String get hsJobsTitle => 'Мои заказы';
+
+  @override
+  String get hsNoJobs =>
+      'Ничего не запланировано. Здесь будут заказы клиентов.';
+
+  @override
+  String get hsPastJobs => 'Раньше';
+
+  @override
+  String get hsEarnings => 'Заработок';
+
+  @override
+  String get hsOwedToYou => 'Компания должна вам';
+
+  @override
+  String get hsOwedText => 'Ваша доля за работы, оплаченные картой.';
+
+  @override
+  String get hsYouOwe => 'Вы должны компании';
+
+  @override
+  String get hsYouOweText => 'Её доля из полученных вами наличных.';
+
+  @override
+  String get hsToday => 'Сегодня';
+
+  @override
+  String get hsWeek => '7 дней';
+
+  @override
+  String get hsMonth => '30 дней';
+
+  @override
+  String get hsRowJob => 'Работа, оплаченная картой';
+
+  @override
+  String get hsRowShare => 'Доля компании за работу за наличные';
+
+  @override
+  String get hsRowPaid => 'Выплачено вам';
+
+  @override
+  String get hsRowGiven => 'Вы заплатили компании';
+
+  @override
+  String get hsRowOther => 'Корректировка компании';
 }

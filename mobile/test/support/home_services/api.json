@@ -1120,7 +1120,7 @@
     ],
     "offers": [
      {
-      "id": 33,
+      "id": 35,
       "price": {
        "amount": "220.00",
        "formatted": "‏220 ‎E£‎‏"
@@ -1153,7 +1153,7 @@
       }
      },
      {
-      "id": 34,
+      "id": 36,
       "price": {
        "amount": "250.00",
        "formatted": "‏250 ‎E£‎‏"
@@ -1185,7 +1185,7 @@
       }
      },
      {
-      "id": 35,
+      "id": 37,
       "price": {
        "amount": "190.00",
        "formatted": "‏190 ‎E£‎‏"
@@ -1673,6 +1673,679 @@
     "warranty_of": null,
     "complaint": null,
     "last_message_id": null
+   }
+  },
+  "pro": {
+   "jobs": {
+    "open": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    "priced": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": {
+      "price": {
+       "amount": "250.00",
+       "formatted": "‏250 ‎E£‎‏"
+      },
+      "minutes": 30,
+      "warranty_days": 30,
+      "note": null
+     },
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    "chosen": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "chosen",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "منى أحمد",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "شارع النصر",
+      "details": "الدور الثالث",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "‏250 ‎E£‎‏"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "‏225 ‎E£‎‏"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "on_the_way": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "on_the_way",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "منى أحمد",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "شارع النصر",
+      "details": "الدور الثالث",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "‏250 ‎E£‎‏"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "‏225 ‎E£‎‏"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "arrived": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "arrived",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "منى أحمد",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "شارع النصر",
+      "details": "الدور الثالث",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "‏250 ‎E£‎‏"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "‏225 ‎E£‎‏"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "working": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "working",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "منى أحمد",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "شارع النصر",
+      "details": "الدور الثالث",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "‏250 ‎E£‎‏"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "‏225 ‎E£‎‏"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      },
+      {
+       "status": "working",
+       "at": "2027-03-01T08:31:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "done": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "done",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "منى أحمد",
+      "phone": null
+     },
+     "place": {
+      "address": "شارع النصر",
+      "details": "الدور الثالث",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "‏250 ‎E£‎‏"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "‏225 ‎E£‎‏"
+     },
+     "payment": "cash",
+     "paid": true,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      },
+      {
+       "status": "working",
+       "at": "2027-03-01T08:31:00.000Z"
+      },
+      {
+       "status": "done",
+       "at": "2027-03-01T08:46:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    }
+   },
+   "me": {
+    "pro": {
+     "id": 11,
+     "name": "حسن عبد الله",
+     "photo_url": "https://demo.yallapp.test/home-services-photos/pro-2.webp",
+     "service_ids": [
+      1,
+      4
+     ],
+     "rating": {
+      "average": 4.9,
+      "count": 212
+     },
+     "jobs": 240,
+     "position": {
+      "lat": 60.166,
+      "lng": 24.924
+     },
+     "online": true,
+     "distance_km": null,
+     "minutes": null,
+     "by_road": false,
+     "status": "active",
+     "reason": null,
+     "phone": "+447700900102",
+     "bio": null,
+     "works": [
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-pipes.webp"
+      },
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-bath2.webp"
+      },
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-tap.webp"
+      }
+     ],
+     "documents": [],
+     "base": {
+      "lat": 60.16531182177506,
+      "lng": 24.92443401106022,
+      "address": null
+     },
+     "radius_km": 15,
+     "commission_percent": 10
+    },
+    "can_join": false
+   },
+   "near": [
+    {
+     "id": 34,
+     "reference": "H-2034",
+     "status": "open",
+     "service": {
+      "id": 4,
+      "name": "أجهزة",
+      "job": "فنّي أجهزة",
+      "image_url": "https://demo.yallapp.test/home-services-photos/appliances.webp",
+      "problems": [
+       "لا تعمل",
+       "لا تعصر",
+       "تسرّب ماء",
+       "صوت مرتفع"
+      ]
+     },
+     "problem": "لا تعصر",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.52,
+     "minutes": 4,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.166,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    {
+     "id": 33,
+     "reference": "H-2033",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "انسداد",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.56,
+     "minutes": 4,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.172,
+      "lng": 24.942
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "سباكة",
+      "job": "سبّاك",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "تسريب ماء",
+       "انسداد",
+       "تركيب خلّاط",
+       "سخّان"
+      ]
+     },
+     "problem": "تسريب ماء",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    }
+   ],
+   "earnings": {
+    "today": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "‏425 ‎E£‎‏"
+     }
+    },
+    "week": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "‏425 ‎E£‎‏"
+     }
+    },
+    "month": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "‏425 ‎E£‎‏"
+     }
+    },
+    "balance": {
+     "amount": "-25.00",
+     "formatted": "‏‎-25 ‎E£‎‏"
+    },
+    "owes": true,
+    "rows": [
+     {
+      "id": 38,
+      "kind": "job",
+      "amount": {
+       "amount": "-25.00",
+       "formatted": "‏‎-25 ‎E£‎‏"
+      },
+      "order_id": 32,
+      "note": null,
+      "at": "2027-03-01T08:46:00.000Z"
+     }
+    ]
    }
   }
  },
@@ -2797,7 +3470,7 @@
     ],
     "offers": [
      {
-      "id": 33,
+      "id": 35,
       "price": {
        "amount": "220.00",
        "formatted": "E£220"
@@ -2830,7 +3503,7 @@
       }
      },
      {
-      "id": 34,
+      "id": 36,
       "price": {
        "amount": "250.00",
        "formatted": "E£250"
@@ -2862,7 +3535,7 @@
       }
      },
      {
-      "id": 35,
+      "id": 37,
       "price": {
        "amount": "190.00",
        "formatted": "E£190"
@@ -3350,6 +4023,679 @@
     "warranty_of": null,
     "complaint": null,
     "last_message_id": null
+   }
+  },
+  "pro": {
+   "jobs": {
+    "open": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    "priced": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": {
+      "price": {
+       "amount": "250.00",
+       "formatted": "E£250"
+      },
+      "minutes": 30,
+      "warranty_days": 30,
+      "note": null
+     },
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    "chosen": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "chosen",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "Mona Ahmed",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "Al Nasr Street",
+      "details": "Third floor",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "E£250"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "E£225"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "on_the_way": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "on_the_way",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "Mona Ahmed",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "Al Nasr Street",
+      "details": "Third floor",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "E£250"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "E£225"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "arrived": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "arrived",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "Mona Ahmed",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "Al Nasr Street",
+      "details": "Third floor",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "E£250"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "E£225"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "working": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "working",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "Mona Ahmed",
+      "phone": "+447700900101"
+     },
+     "place": {
+      "address": "Al Nasr Street",
+      "details": "Third floor",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "E£250"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "E£225"
+     },
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      },
+      {
+       "status": "working",
+       "at": "2027-03-01T08:31:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    },
+    "done": {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "done",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": null,
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": {
+      "name": "Mona Ahmed",
+      "phone": null
+     },
+     "place": {
+      "address": "Al Nasr Street",
+      "details": "Third floor",
+      "lat": 60.17003,
+      "lng": 24.94674
+     },
+     "offer": null,
+     "price": {
+      "amount": "250.00",
+      "formatted": "E£250"
+     },
+     "yours": {
+      "amount": "225.00",
+      "formatted": "E£225"
+     },
+     "payment": "cash",
+     "paid": true,
+     "warranty_days": 30,
+     "warranty_of": null,
+     "steps": [
+      {
+       "status": "open",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "chosen",
+       "at": "2027-03-01T08:00:00.000Z"
+      },
+      {
+       "status": "on_the_way",
+       "at": "2027-03-01T08:01:00.000Z"
+      },
+      {
+       "status": "arrived",
+       "at": "2027-03-01T08:16:00.000Z"
+      },
+      {
+       "status": "working",
+       "at": "2027-03-01T08:31:00.000Z"
+      },
+      {
+       "status": "done",
+       "at": "2027-03-01T08:46:00.000Z"
+      }
+     ],
+     "rating": null,
+     "last_message_id": null
+    }
+   },
+   "me": {
+    "pro": {
+     "id": 11,
+     "name": "Hassan Abdullah",
+     "photo_url": "https://demo.yallapp.test/home-services-photos/pro-2.webp",
+     "service_ids": [
+      1,
+      4
+     ],
+     "rating": {
+      "average": 4.9,
+      "count": 212
+     },
+     "jobs": 240,
+     "position": {
+      "lat": 60.166,
+      "lng": 24.924
+     },
+     "online": true,
+     "distance_km": null,
+     "minutes": null,
+     "by_road": false,
+     "status": "active",
+     "reason": null,
+     "phone": "+447700900102",
+     "bio": null,
+     "works": [
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-pipes.webp"
+      },
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-bath2.webp"
+      },
+      {
+       "url": "https://demo.yallapp.test/home-services-photos/work-tap.webp"
+      }
+     ],
+     "documents": [],
+     "base": {
+      "lat": 60.16531182177506,
+      "lng": 24.92443401106022,
+      "address": null
+     },
+     "radius_km": 15,
+     "commission_percent": 10
+    },
+    "can_join": false
+   },
+   "near": [
+    {
+     "id": 34,
+     "reference": "H-2034",
+     "status": "open",
+     "service": {
+      "id": 4,
+      "name": "Appliances",
+      "job": "Appliance technician",
+      "image_url": "https://demo.yallapp.test/home-services-photos/appliances.webp",
+      "problems": [
+       "It won't start",
+       "It doesn't spin",
+       "It leaks",
+       "It's loud"
+      ]
+     },
+     "problem": "It doesn't spin",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.52,
+     "minutes": 4,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.166,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    {
+     "id": 33,
+     "reference": "H-2033",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A blocked drain",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.56,
+     "minutes": 4,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.172,
+      "lng": 24.942
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    },
+    {
+     "id": 32,
+     "reference": "H-2032",
+     "status": "open",
+     "service": {
+      "id": 1,
+      "name": "Plumbing",
+      "job": "Plumber",
+      "image_url": "https://demo.yallapp.test/home-services-photos/plumbing.webp",
+      "problems": [
+       "A leak",
+       "A blocked drain",
+       "Fit a mixer tap",
+       "Water heater"
+      ]
+     },
+     "problem": "A leak",
+     "note": null,
+     "photos": [],
+     "at": null,
+     "created_at": "2027-03-01T08:00:00.000Z",
+     "expires_at": "2027-03-01T08:30:00.000Z",
+     "distance_km": 1.74,
+     "minutes": 5,
+     "by_road": false,
+     "asked_for_you": false,
+     "customer": null,
+     "place": {
+      "address": null,
+      "details": null,
+      "lat": 60.17,
+      "lng": 24.946
+     },
+     "offer": null,
+     "price": null,
+     "yours": null,
+     "payment": "cash",
+     "paid": false,
+     "warranty_days": 0,
+     "warranty_of": null,
+     "steps": [],
+     "rating": null,
+     "last_message_id": null
+    }
+   ],
+   "earnings": {
+    "today": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "E£425"
+     }
+    },
+    "week": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "E£425"
+     }
+    },
+    "month": {
+     "jobs": 2,
+     "earned": {
+      "amount": "425.00",
+      "formatted": "E£425"
+     }
+    },
+    "balance": {
+     "amount": "-25.00",
+     "formatted": "-E£25"
+    },
+    "owes": true,
+    "rows": [
+     {
+      "id": 38,
+      "kind": "job",
+      "amount": {
+       "amount": "-25.00",
+       "formatted": "-E£25"
+      },
+      "order_id": 32,
+      "note": null,
+      "at": "2027-03-01T08:46:00.000Z"
+     }
+    ]
    }
   }
  }

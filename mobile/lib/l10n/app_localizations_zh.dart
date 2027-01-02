@@ -14998,4 +14998,236 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => '您的请求及其保修会显示在这里。';
+
+  @override
+  String get hsWorkWithUs => '加入我们';
+
+  @override
+  String get hsJoinTitle => '获取附近的工作';
+
+  @override
+  String get hsJoinText => '附近的人提出需求，您发送报价，并自行决定服务范围。';
+
+  @override
+  String get hsJoin => '申请加入';
+
+  @override
+  String get hsJoinAgain => '重新申请';
+
+  @override
+  String get hsJoinClosed => '目前不招收新人';
+
+  @override
+  String get hsJoinClosedText => '如果您已在本公司工作，请致电公司。';
+
+  @override
+  String get hsWaiting => '正在审核您的资料';
+
+  @override
+  String get hsWaitingText => '可以开始时会通知您。';
+
+  @override
+  String get hsRefused => '您的申请未通过';
+
+  @override
+  String get hsRefusedText => '您可以修改资料后重新申请。';
+
+  @override
+  String get hsPaused => '您的账户已暂停';
+
+  @override
+  String get hsPausedText => '公司已暂停您的账户，请致电了解原因。';
+
+  @override
+  String get hsOnline => '正在接单';
+
+  @override
+  String get hsOffline => '已停止接单';
+
+  @override
+  String get hsNoneNear => '附近暂无请求';
+
+  @override
+  String get hsNoneNearText => '有新请求时会通知您。';
+
+  @override
+  String get hsYouAreOff => '您已停止接单';
+
+  @override
+  String get hsYouAreOffText => '在上方开启后，附近的请求会显示在这里。';
+
+  @override
+  String get hsWorkArea => '您的工作区域';
+
+  @override
+  String get hsMoveMapWork => '将地图移到您的出发地点';
+
+  @override
+  String get hsChooseOnMap => '在地图上选择';
+
+  @override
+  String get hsOnMap => '地图上的位置';
+
+  @override
+  String get hsMyPage => '您的主页';
+
+  @override
+  String get hsAskedForYou => '指定请您上门';
+
+  @override
+  String get hsSendPrice => '发送报价';
+
+  @override
+  String get hsChangePrice => '修改报价';
+
+  @override
+  String get hsYourPrice => '您的报价';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return '您的报价：$price';
+  }
+
+  @override
+  String get hsPriceSent => '客户已收到您的报价';
+
+  @override
+  String get hsOfferNote => '给客户留言（可选）';
+
+  @override
+  String get hsNone => '无';
+
+  @override
+  String get hsPass => '不接';
+
+  @override
+  String get hsWithdraw => '撤回报价';
+
+  @override
+  String get hsGo => '我出发了';
+
+  @override
+  String get hsIAmThere => '我到了';
+
+  @override
+  String get hsStart => '开始工作';
+
+  @override
+  String get hsStepDone => '工作完成';
+
+  @override
+  String get hsFinishSure => '工作完成了吗？';
+
+  @override
+  String hsCollect(String price) {
+    return '收取现金 $price';
+  }
+
+  @override
+  String get hsCollected => '已收款，工作完成';
+
+  @override
+  String get hsGiveBack => '我无法完成这项工作';
+
+  @override
+  String get hsGiveBackSure => '放弃这项工作？客户会收到通知。';
+
+  @override
+  String get hsDirections => '导航';
+
+  @override
+  String get hsStepNew => '新工作';
+
+  @override
+  String get hsStepWay => '途中';
+
+  @override
+  String get hsStepThere => '已到达';
+
+  @override
+  String get hsStepWorking => '进行中';
+
+  @override
+  String get hsYours => '本次工作您的收入';
+
+  @override
+  String get hsNotRated => '客户尚未评价';
+
+  @override
+  String get hsYourPhoto => '您的照片';
+
+  @override
+  String get hsYourName => '您的姓名';
+
+  @override
+  String get hsWhatYouDo => '您提供哪些服务？';
+
+  @override
+  String get hsPapers => '您的证件';
+
+  @override
+  String get hsPapersText => '仅公司可见，用于核实您的身份。';
+
+  @override
+  String get hsAboutYou => '关于您';
+
+  @override
+  String get hsAboutYouHint => '从业年限和擅长的工作（可选）';
+
+  @override
+  String get hsSendApplication => '提交申请';
+
+  @override
+  String get hsYourWorks => '您的作品照片';
+
+  @override
+  String get hsSaid => '客户评价';
+
+  @override
+  String get hsJobsTitle => '我的工作';
+
+  @override
+  String get hsNoJobs => '暂无安排。客户交给您的工作会显示在这里。';
+
+  @override
+  String get hsPastJobs => '以往';
+
+  @override
+  String get hsEarnings => '收入';
+
+  @override
+  String get hsOwedToYou => '公司应付给您';
+
+  @override
+  String get hsOwedText => '刷卡支付的工作中您的部分。';
+
+  @override
+  String get hsYouOwe => '您应付给公司';
+
+  @override
+  String get hsYouOweText => '您收取的现金中公司的部分。';
+
+  @override
+  String get hsToday => '今天';
+
+  @override
+  String get hsWeek => '7 天';
+
+  @override
+  String get hsMonth => '30 天';
+
+  @override
+  String get hsRowJob => '刷卡支付的工作';
+
+  @override
+  String get hsRowShare => '现金工作的公司分成';
+
+  @override
+  String get hsRowPaid => '已付给您';
+
+  @override
+  String get hsRowGiven => '您已付给公司';
+
+  @override
+  String get hsRowOther => '公司调整';
 }

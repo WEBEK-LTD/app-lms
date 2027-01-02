@@ -15513,4 +15513,242 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hsOrdersEmpty =>
       'What you ask for will be here, with its warranty.';
+
+  @override
+  String get hsWorkWithUs => 'Work with us';
+
+  @override
+  String get hsJoinTitle => 'Get work near you';
+
+  @override
+  String get hsJoinText =>
+      'People near you ask, you send your price, and you choose how far you go.';
+
+  @override
+  String get hsJoin => 'Apply to work';
+
+  @override
+  String get hsJoinAgain => 'Apply again';
+
+  @override
+  String get hsJoinClosed => 'We aren\'t taking anyone new now';
+
+  @override
+  String get hsJoinClosedText =>
+      'Call the company if you already work with it.';
+
+  @override
+  String get hsWaiting => 'We\'re checking your papers';
+
+  @override
+  String get hsWaitingText => 'You\'ll get a notification when you can start.';
+
+  @override
+  String get hsRefused => 'Your application wasn\'t accepted';
+
+  @override
+  String get hsRefusedText => 'You can change what you sent and apply again.';
+
+  @override
+  String get hsPaused => 'Your account is paused';
+
+  @override
+  String get hsPausedText => 'The company paused it. Call to know why.';
+
+  @override
+  String get hsOnline => 'Taking requests';
+
+  @override
+  String get hsOffline => 'Off';
+
+  @override
+  String get hsNoneNear => 'No requests near you now';
+
+  @override
+  String get hsNoneNearText => 'You\'ll get a notification with the next one.';
+
+  @override
+  String get hsYouAreOff => 'You\'re off';
+
+  @override
+  String get hsYouAreOffText =>
+      'Turn it on above and the requests near you come here.';
+
+  @override
+  String get hsWorkArea => 'Where you work';
+
+  @override
+  String get hsMoveMapWork => 'Move the map to where you start from';
+
+  @override
+  String get hsChooseOnMap => 'Choose on the map';
+
+  @override
+  String get hsOnMap => 'On the map';
+
+  @override
+  String get hsMyPage => 'Your page';
+
+  @override
+  String get hsAskedForYou => 'Asked for you';
+
+  @override
+  String get hsSendPrice => 'Send your price';
+
+  @override
+  String get hsChangePrice => 'Change your price';
+
+  @override
+  String get hsYourPrice => 'Your price';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return 'Your price: $price';
+  }
+
+  @override
+  String get hsPriceSent => 'The customer has your price';
+
+  @override
+  String get hsOfferNote => 'A word to the customer (optional)';
+
+  @override
+  String get hsNone => 'None';
+
+  @override
+  String get hsPass => 'Not for me';
+
+  @override
+  String get hsWithdraw => 'Take the price back';
+
+  @override
+  String get hsGo => 'I\'m on my way';
+
+  @override
+  String get hsIAmThere => 'I\'m at the door';
+
+  @override
+  String get hsStart => 'Start the work';
+
+  @override
+  String get hsStepDone => 'The work is done';
+
+  @override
+  String get hsFinishSure => 'Is the work finished?';
+
+  @override
+  String hsCollect(String price) {
+    return 'Take $price in cash';
+  }
+
+  @override
+  String get hsCollected => 'I have it, the work is done';
+
+  @override
+  String get hsGiveBack => 'I can\'t do this job';
+
+  @override
+  String get hsGiveBackSure => 'Give this job back? The customer is told.';
+
+  @override
+  String get hsDirections => 'Directions';
+
+  @override
+  String get hsStepNew => 'New';
+
+  @override
+  String get hsStepWay => 'On the way';
+
+  @override
+  String get hsStepThere => 'At the door';
+
+  @override
+  String get hsStepWorking => 'Working';
+
+  @override
+  String get hsYours => 'Yours from this job';
+
+  @override
+  String get hsNotRated => 'The customer hasn\'t rated it yet';
+
+  @override
+  String get hsYourPhoto => 'Your photo';
+
+  @override
+  String get hsYourName => 'Your name';
+
+  @override
+  String get hsWhatYouDo => 'What do you do?';
+
+  @override
+  String get hsPapers => 'Your papers';
+
+  @override
+  String get hsPapersText =>
+      'Only the company sees them, to check who you are.';
+
+  @override
+  String get hsAboutYou => 'About you';
+
+  @override
+  String get hsAboutYouHint =>
+      'Your years of work and what you do best (optional)';
+
+  @override
+  String get hsSendApplication => 'Send application';
+
+  @override
+  String get hsYourWorks => 'Your work in photos';
+
+  @override
+  String get hsSaid => 'What people said';
+
+  @override
+  String get hsJobsTitle => 'My jobs';
+
+  @override
+  String get hsNoJobs =>
+      'Nothing is planned. The jobs customers give you will be here.';
+
+  @override
+  String get hsPastJobs => 'Before';
+
+  @override
+  String get hsEarnings => 'Earnings';
+
+  @override
+  String get hsOwedToYou => 'The company owes you';
+
+  @override
+  String get hsOwedText => 'Your part of the jobs paid by card.';
+
+  @override
+  String get hsYouOwe => 'You owe the company';
+
+  @override
+  String get hsYouOweText => 'Its share of the cash you took.';
+
+  @override
+  String get hsToday => 'Today';
+
+  @override
+  String get hsWeek => '7 days';
+
+  @override
+  String get hsMonth => '30 days';
+
+  @override
+  String get hsRowJob => 'A job paid by card';
+
+  @override
+  String get hsRowShare => 'The company\'s share of a cash job';
+
+  @override
+  String get hsRowPaid => 'Paid to you';
+
+  @override
+  String get hsRowGiven => 'You paid the company';
+
+  @override
+  String get hsRowOther => 'Changed by the company';
 }

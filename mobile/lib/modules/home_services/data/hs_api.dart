@@ -138,6 +138,108 @@ class HsApi {
   Future<String> pay(int id) async =>
       reqString(await _send('POST', '/me/home-services/orders/$id/pay'), 'url');
 
+  // The professional.
+
+  Future<HsMeAnswer> me() async =>
+      HsMeAnswer.fromJson(await _send('GET', '/me/home-services/pro'));
+
+  /// Applies to work with the company.
+  Future<HsMeAnswer> join({
+    required String name,
+    required List<int> services,
+    required HsPoint base,
+    String? address,
+    required double radiusKm,
+    String? bio,
+    String? photo,
+    List<({String name, String id})> documents = const [],
+  }) async => HsMeAnswer.fromJson(
+    await _send(
+      'POST',
+      '/me/home-services/pro',
+      body: {
+        'name': name,
+        'service_ids': services,
+        'base': {..._at(base), 'address': ?address},
+        'radius_km': radiusKm,
+        'bio': ?bio,
+        'photo_id': ?photo,
+        'documents': [
+          for (final d in documents) {'name': d.name, 'id': d.id},
+        ],
+      },
+    ),
+  );
+
+  Future<HsMeAnswer> changeMe({
+    bool? online,
+    List<int>? services,
+    HsPoint? base,
+    String? address,
+    double? radiusKm,
+    String? bio,
+    String? photo,
+    List<String>? works,
+  }) async => HsMeAnswer.fromJson(
+    await _send(
+      'PATCH',
+      '/me/home-services/pro',
+      body: {
+        'online': ?online,
+        'service_ids': ?services,
+        if (base != null) 'base': {..._at(base), 'address': ?address},
+        'radius_km': ?radiusKm,
+        'bio': ?bio,
+        'photo_id': ?photo,
+        'work_ids': ?works,
+      },
+    ),
+  );
+
+  Future<void> position(HsPoint at) =>
+      _send('PUT', '/me/home-services/pro/position', body: _at(at));
+
+  Future<HsJobs> jobs() async =>
+      HsJobs.fromJson(await _send('GET', '/me/home-services/pro/orders'));
+  Future<HsJob> job(int id) async =>
+      HsJob.fromJson(await _send('GET', '/me/home-services/pro/orders/$id'));
+
+  Future<HsJob> offer(
+    int id, {
+    required String price,
+    required int minutes,
+    required int warrantyDays,
+    String? note,
+  }) async => HsJob.fromJson(
+    await _send(
+      'PUT',
+      '/me/home-services/pro/orders/$id/offer',
+      body: {
+        'price': price,
+        'minutes': minutes,
+        'warranty_days': warrantyDays,
+        'note': ?note,
+      },
+    ),
+  );
+  Future<void> withdraw(int id) =>
+      _send('DELETE', '/me/home-services/pro/orders/$id/offer');
+  Future<void> pass(int id) =>
+      _send('POST', '/me/home-services/pro/orders/$id/pass');
+
+  /// The job's next step; [HsStatus.cancelled] gives it back.
+  Future<HsJob> move(int id, HsStatus to) async => HsJob.fromJson(
+    await _send(
+      'POST',
+      '/me/home-services/pro/orders/$id/status',
+      body: {'status': snake(to)},
+    ),
+  );
+
+  Future<HsEarnings> earnings() async => HsEarnings.fromJson(
+    await _send('GET', '/me/home-services/pro/earnings'),
+  );
+
   Future<({bool pro, bool open, List<HsMessage> items})> messages(
     int id, {
     int? after,

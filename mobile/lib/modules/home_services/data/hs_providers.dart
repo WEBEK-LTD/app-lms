@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/config/build_config_data.dart';
 import '../../../core/data/paged_controller.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/language.dart';
@@ -171,4 +172,53 @@ final hsLiveProvider = FutureProvider.autoDispose<HsOrder?>((ref) async {
   ref.watch(appLanguageProvider);
   final live = await ref.watch(hsApiProvider).orders(live: true);
   return live.items.firstOrNull;
+});
+
+// The professional.
+
+/// Who the signed-in person is in the company's work; null signed out.
+final hsMeProvider = FutureProvider<HsMeAnswer?>((ref) async {
+  if (!ref.watch(_signedInProvider)) return null;
+  ref.watch(appLanguageProvider);
+  return ref.watch(hsApiProvider).me();
+});
+
+/// The requests near them, their jobs and what they did.
+final hsJobsProvider = FutureProvider.autoDispose<HsJobs>((ref) {
+  ref
+    ..watch(appLanguageProvider)
+    // Further, or off: other requests.
+    ..watch(
+      hsMeProvider.select((me) {
+        final it = me.value?.me;
+        return (it?.pro.online, it?.radiusKm, it?.base);
+      }),
+    );
+  return ref.watch(hsApiProvider).jobs();
+});
+
+final hsJobProvider = FutureProvider.autoDispose.family<HsJob, int>((ref, id) {
+  ref.watch(appLanguageProvider);
+  return ref.watch(hsApiProvider).job(id);
+});
+
+final hsEarningsProvider = FutureProvider.autoDispose<HsEarnings>((ref) {
+  ref.watch(appLanguageProvider);
+  return ref.watch(hsApiProvider).earnings();
+});
+
+/// Papers only the company sees. Replaced in tests.
+final hsPapersProvider = Provider<ChunkedUploads>(
+  (ref) => HsUploads(
+    ref.watch(yallappApiProvider),
+    MediaGate.standalone(),
+    private: true,
+  ),
+);
+
+/// 331 This build is the company's app for its professionals: their work,
+/// their jobs, their money and their account only.
+final hsProAppProvider = Provider<bool>((ref) {
+  final build = ref.watch(appEnvironmentProvider).build;
+  return build.appType == AppType.homeServices && build.role == AppRole.driver;
 });

@@ -21,7 +21,9 @@ import '../../modules/school/data/school_providers.dart';
 import '../../modules/school/school_routes.dart';
 import '../../modules/news/news_routes.dart';
 import '../../modules/real_estate/real_estate_routes.dart';
+import '../../modules/home_services/data/hs_providers.dart';
 import '../../modules/home_services/home_services_routes.dart';
+import '../../modules/home_services/hs_paths.dart';
 import '../../modules/realty/realty_routes.dart';
 import '../../modules/rides/data/rides_providers.dart';
 import '../../modules/rides/rides_routes.dart';
@@ -124,6 +126,8 @@ final shellTabsProvider = Provider<List<ShellTab>>((ref) {
   if (ref.watch(courierAppProvider)) return courierAppTabs;
   // 105.2 The drivers' app: the driver's screen and the account.
   if (ref.watch(driverAppProvider)) return driverAppTabs;
+  // 331 The professionals' app of a home services company.
+  if (ref.watch(hsProAppProvider)) return hsProTabs;
   // 115 The marketplace's vendor app: the vendor's orders, stock and the
   // account.
   if (ref.watch(vendorAppProvider)) return vendorAppTabs;
@@ -423,6 +427,8 @@ String _startAt(Ref ref) => ref.read(courierAppProvider)
     ? Paths.courier
     : ref.read(driverAppProvider)
     ? Paths.driver
+    : ref.read(hsProAppProvider)
+    ? HsPaths.work
     // 115 The vendor app opens on the vendor's orders.
     : ref.read(vendorAppProvider)
     ? Paths.vendorDesk

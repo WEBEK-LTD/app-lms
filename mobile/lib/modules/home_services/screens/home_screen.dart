@@ -221,6 +221,7 @@ class _Front extends ConsumerWidget {
               const SizedBox(height: 26),
               _Quiet(l10n.hsNobodyNear),
             ],
+            const _WorkWithUs(),
           ],
         ),
         PositionedDirectional(
@@ -242,6 +243,26 @@ class _Front extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The way to the work for someone who does it here, or may apply.
+class _WorkWithUs extends ConsumerWidget {
+  const _WorkWithUs();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final works = ref.watch(hsMeProvider).value?.me != null;
+    final joining = ref.watch(hsConfigProvider.select((c) => c.joining));
+    if (!works && !joining) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 22),
+      child: HsChoice(
+        label: works ? l10n.hsTabWork : l10n.hsWorkWithUs,
+        onTap: () => context.push(HsPaths.work),
+      ),
     );
   }
 }

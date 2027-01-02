@@ -15364,4 +15364,243 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hsOrdersEmpty => 'Talepleriniz garantisiyle burada olacak.';
+
+  @override
+  String get hsWorkWithUs => 'Bizimle çalışın';
+
+  @override
+  String get hsJoinTitle => 'Yakınınızda iş';
+
+  @override
+  String get hsJoinText =>
+      'Yakınınızdakiler ister, siz fiyatınızı gönderirsiniz ve ne kadar uzağa gideceğinizi seçersiniz.';
+
+  @override
+  String get hsJoin => 'İş başvurusu yap';
+
+  @override
+  String get hsJoinAgain => 'Tekrar başvur';
+
+  @override
+  String get hsJoinClosed => 'Şu anda yeni kimse almıyoruz';
+
+  @override
+  String get hsJoinClosedText => 'Zaten bizimle çalışıyorsanız şirketi arayın.';
+
+  @override
+  String get hsWaiting => 'Belgelerinizi inceliyoruz';
+
+  @override
+  String get hsWaitingText => 'Başlayabileceğiniz zaman bildirim alacaksınız.';
+
+  @override
+  String get hsRefused => 'Başvurunuz kabul edilmedi';
+
+  @override
+  String get hsRefusedText =>
+      'Gönderdiklerinizi değiştirip tekrar başvurabilirsiniz.';
+
+  @override
+  String get hsPaused => 'Hesabınız duraklatıldı';
+
+  @override
+  String get hsPausedText =>
+      'Şirket duraklattı. Nedenini öğrenmek için arayın.';
+
+  @override
+  String get hsOnline => 'Talep alıyorum';
+
+  @override
+  String get hsOffline => 'Kapalı';
+
+  @override
+  String get hsNoneNear => 'Şu an yakınınızda talep yok';
+
+  @override
+  String get hsNoneNearText => 'Bir sonrakinde bildirim alacaksınız.';
+
+  @override
+  String get hsYouAreOff => 'Kapalısınız';
+
+  @override
+  String get hsYouAreOffText =>
+      'Yukarıdan açın, yakınınızdaki talepler buraya gelsin.';
+
+  @override
+  String get hsWorkArea => 'Çalıştığınız yer';
+
+  @override
+  String get hsMoveMapWork => 'Haritayı çıkış noktanıza getirin';
+
+  @override
+  String get hsChooseOnMap => 'Haritadan seçin';
+
+  @override
+  String get hsOnMap => 'Haritada';
+
+  @override
+  String get hsMyPage => 'Sayfanız';
+
+  @override
+  String get hsAskedForYou => 'Sizi istedi';
+
+  @override
+  String get hsSendPrice => 'Fiyatınızı gönderin';
+
+  @override
+  String get hsChangePrice => 'Fiyatı değiştir';
+
+  @override
+  String get hsYourPrice => 'Fiyatınız';
+
+  @override
+  String hsYourPriceIs(String price) {
+    return 'Fiyatınız: $price';
+  }
+
+  @override
+  String get hsPriceSent => 'Fiyatınız müşteriye ulaştı';
+
+  @override
+  String get hsOfferNote => 'Müşteriye bir not (isteğe bağlı)';
+
+  @override
+  String get hsNone => 'Yok';
+
+  @override
+  String get hsPass => 'Bana uygun değil';
+
+  @override
+  String get hsWithdraw => 'Fiyatı geri çek';
+
+  @override
+  String get hsGo => 'Yoldayım';
+
+  @override
+  String get hsIAmThere => 'Kapıdayım';
+
+  @override
+  String get hsStart => 'İşe başla';
+
+  @override
+  String get hsStepDone => 'İş bitti';
+
+  @override
+  String get hsFinishSure => 'İş bitti mi?';
+
+  @override
+  String hsCollect(String price) {
+    return '$price nakit alın';
+  }
+
+  @override
+  String get hsCollected => 'Aldım, iş bitti';
+
+  @override
+  String get hsGiveBack => 'Bu işi yapamam';
+
+  @override
+  String get hsGiveBackSure => 'Bu iş bırakılsın mı? Müşteriye haber verilir.';
+
+  @override
+  String get hsDirections => 'Yol tarifi';
+
+  @override
+  String get hsStepNew => 'Yeni';
+
+  @override
+  String get hsStepWay => 'Yolda';
+
+  @override
+  String get hsStepThere => 'Kapıda';
+
+  @override
+  String get hsStepWorking => 'Çalışılıyor';
+
+  @override
+  String get hsYours => 'Bu işten payınız';
+
+  @override
+  String get hsNotRated => 'Müşteri henüz puanlamadı';
+
+  @override
+  String get hsYourPhoto => 'Fotoğrafınız';
+
+  @override
+  String get hsYourName => 'Adınız';
+
+  @override
+  String get hsWhatYouDo => 'Ne iş yaparsınız?';
+
+  @override
+  String get hsPapers => 'Belgeleriniz';
+
+  @override
+  String get hsPapersText =>
+      'Kimliğinizi doğrulamak için yalnızca şirket görür.';
+
+  @override
+  String get hsAboutYou => 'Hakkınızda';
+
+  @override
+  String get hsAboutYouHint =>
+      'Kaç yıldır çalıştığınız ve en iyi yaptığınız iş (isteğe bağlı)';
+
+  @override
+  String get hsSendApplication => 'Başvuruyu gönder';
+
+  @override
+  String get hsYourWorks => 'Fotoğraflarla işleriniz';
+
+  @override
+  String get hsSaid => 'İnsanlar ne dedi';
+
+  @override
+  String get hsJobsTitle => 'İşlerim';
+
+  @override
+  String get hsNoJobs =>
+      'Planlanan bir şey yok. Müşterilerin size verdiği işler burada olacak.';
+
+  @override
+  String get hsPastJobs => 'Öncekiler';
+
+  @override
+  String get hsEarnings => 'Kazanç';
+
+  @override
+  String get hsOwedToYou => 'Şirketin size borcu';
+
+  @override
+  String get hsOwedText => 'Kartla ödenen işlerden payınız.';
+
+  @override
+  String get hsYouOwe => 'Şirkete borcunuz';
+
+  @override
+  String get hsYouOweText => 'Aldığınız nakitten şirketin payı.';
+
+  @override
+  String get hsToday => 'Bugün';
+
+  @override
+  String get hsWeek => '7 gün';
+
+  @override
+  String get hsMonth => '30 gün';
+
+  @override
+  String get hsRowJob => 'Kartla ödenen iş';
+
+  @override
+  String get hsRowShare => 'Nakit işten şirket payı';
+
+  @override
+  String get hsRowPaid => 'Size ödendi';
+
+  @override
+  String get hsRowGiven => 'Şirkete ödediniz';
+
+  @override
+  String get hsRowOther => 'Şirket düzeltmesi';
 }

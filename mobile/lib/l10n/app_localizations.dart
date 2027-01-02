@@ -24993,6 +24993,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you ask for will be here, with its warranty.'**
   String get hsOrdersEmpty;
+
+  /// 331 At the foot of the home: applying to work with the company.
+  ///
+  /// In en, this message translates to:
+  /// **'Work with us'**
+  String get hsWorkWithUs;
+
+  /// 331 The page for someone who may apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Get work near you'**
+  String get hsJoinTitle;
+
+  /// 331 What working with the company is.
+  ///
+  /// In en, this message translates to:
+  /// **'People near you ask, you send your price, and you choose how far you go.'**
+  String get hsJoinText;
+
+  /// 331 Applies; the title of the application.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to work'**
+  String get hsJoin;
+
+  /// 331 Applies again after a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply again'**
+  String get hsJoinAgain;
+
+  /// 331 The company takes nobody new.
+  ///
+  /// In en, this message translates to:
+  /// **'We aren\'t taking anyone new now'**
+  String get hsJoinClosed;
+
+  /// 331 Under that the company takes nobody new.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the company if you already work with it.'**
+  String get hsJoinClosedText;
+
+  /// 331 The application waits for the company.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re checking your papers'**
+  String get hsWaiting;
+
+  /// 331 Under that the application waits.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a notification when you can start.'**
+  String get hsWaitingText;
+
+  /// 331 The application was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application wasn\'t accepted'**
+  String get hsRefused;
+
+  /// 331 Under a refusal without a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change what you sent and apply again.'**
+  String get hsRefusedText;
+
+  /// 331 The company paused the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is paused'**
+  String get hsPaused;
+
+  /// 331 Under a paused account.
+  ///
+  /// In en, this message translates to:
+  /// **'The company paused it. Call to know why.'**
+  String get hsPausedText;
+
+  /// 331 The professional takes requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking requests'**
+  String get hsOnline;
+
+  /// 331 The professional takes no requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get hsOffline;
+
+  /// 331 No requests around the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests near you now'**
+  String get hsNoneNear;
+
+  /// 331 Under no requests.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a notification with the next one.'**
+  String get hsNoneNearText;
+
+  /// 331 The professional turned requests off.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re off'**
+  String get hsYouAreOff;
+
+  /// 331 Under that they are off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on above and the requests near you come here.'**
+  String get hsYouAreOffText;
+
+  /// 331 Where a professional works from and how far they go.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you work'**
+  String get hsWorkArea;
+
+  /// 331 The work place has no name: move the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to where you start from'**
+  String get hsMoveMapWork;
+
+  /// 331 Opens the map to choose the work area.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose on the map'**
+  String get hsChooseOnMap;
+
+  /// 331 A place without a name, chosen on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'On the map'**
+  String get hsOnMap;
+
+  /// 331 Opens the professional's own page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your page'**
+  String get hsMyPage;
+
+  /// 331 The customer asked for this professional by name.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for you'**
+  String get hsAskedForYou;
+
+  /// 331 Opens, and sends, the professional's price.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your price'**
+  String get hsSendPrice;
+
+  /// 331 Sends a changed price.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your price'**
+  String get hsChangePrice;
+
+  /// 331 The title over the price being written.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price'**
+  String get hsYourPrice;
+
+  /// 331 The price sent; a tap changes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price: {price}'**
+  String hsYourPriceIs(String price);
+
+  /// 331 After a price is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer has your price'**
+  String get hsPriceSent;
+
+  /// 331 Hint: words with a price.
+  ///
+  /// In en, this message translates to:
+  /// **'A word to the customer (optional)'**
+  String get hsOfferNote;
+
+  /// 331 No warranty.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get hsNone;
+
+  /// 331 Passes on a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for me'**
+  String get hsPass;
+
+  /// 331 Takes the price back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the price back'**
+  String get hsWithdraw;
+
+  /// 331 The next step of a job: setting off.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m on my way'**
+  String get hsGo;
+
+  /// 331 The next step of a job: at the door.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at the door'**
+  String get hsIAmThere;
+
+  /// 331 The next step of a job: starting the work.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the work'**
+  String get hsStart;
+
+  /// 331 The next step of a job: finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The work is done'**
+  String get hsStepDone;
+
+  /// 331 Asks before a job is done.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the work finished?'**
+  String get hsFinishSure;
+
+  /// 331 Before a cash job is done: take the money.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {price} in cash'**
+  String hsCollect(String price);
+
+  /// 331 The cash was taken, the job is done.
+  ///
+  /// In en, this message translates to:
+  /// **'I have it, the work is done'**
+  String get hsCollected;
+
+  /// 331 Gives a job back.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t do this job'**
+  String get hsGiveBack;
+
+  /// 331 Asks before giving a job back.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this job back? The customer is told.'**
+  String get hsGiveBackSure;
+
+  /// 331 Opens the phone's maps with the way there.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get hsDirections;
+
+  /// 331 A job's state in a word: it was just given.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get hsStepNew;
+
+  /// 331 A job's state in a word: on the way.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get hsStepWay;
+
+  /// 331 A job's state in a word: at the door.
+  ///
+  /// In en, this message translates to:
+  /// **'At the door'**
+  String get hsStepThere;
+
+  /// 331 A job's state in a word: working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get hsStepWorking;
+
+  /// 331 Above what a job left the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours from this job'**
+  String get hsYours;
+
+  /// 331 The customer hasn't rated the job.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer hasn\'t rated it yet'**
+  String get hsNotRated;
+
+  /// 331 The professional's photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get hsYourPhoto;
+
+  /// 331 Hint: the professional's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get hsYourName;
+
+  /// 331 The trades a professional does.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get hsWhatYouDo;
+
+  /// 331 The documents asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your papers'**
+  String get hsPapers;
+
+  /// 331 Who sees the documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the company sees them, to check who you are.'**
+  String get hsPapersText;
+
+  /// 331 A few words of the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get hsAboutYou;
+
+  /// 331 Hint: what to say about oneself.
+  ///
+  /// In en, this message translates to:
+  /// **'Your years of work and what you do best (optional)'**
+  String get hsAboutYouHint;
+
+  /// 331 Sends the application.
+  ///
+  /// In en, this message translates to:
+  /// **'Send application'**
+  String get hsSendApplication;
+
+  /// 331 The photos of a professional's earlier work.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work in photos'**
+  String get hsYourWorks;
+
+  /// 331 What customers said.
+  ///
+  /// In en, this message translates to:
+  /// **'What people said'**
+  String get hsSaid;
+
+  /// 331 The professional's jobs: the tab and the page.
+  ///
+  /// In en, this message translates to:
+  /// **'My jobs'**
+  String get hsJobsTitle;
+
+  /// 331 No job is under way or planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned. The jobs customers give you will be here.'**
+  String get hsNoJobs;
+
+  /// 331 The jobs that are over.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get hsPastJobs;
+
+  /// 331 The professional's money: the tab and the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get hsEarnings;
+
+  /// 331 Above what the company owes the professional.
+  ///
+  /// In en, this message translates to:
+  /// **'The company owes you'**
+  String get hsOwedToYou;
+
+  /// 331 Under what the company owes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your part of the jobs paid by card.'**
+  String get hsOwedText;
+
+  /// 331 Above what the professional owes the company.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe the company'**
+  String get hsYouOwe;
+
+  /// 331 Under what the professional owes.
+  ///
+  /// In en, this message translates to:
+  /// **'Its share of the cash you took.'**
+  String get hsYouOweText;
+
+  /// 331 Earned today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get hsToday;
+
+  /// 331 Earned in the last seven days.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get hsWeek;
+
+  /// 331 Earned in the last thirty days.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get hsMonth;
+
+  /// 331 A money row: their part of a card job.
+  ///
+  /// In en, this message translates to:
+  /// **'A job paid by card'**
+  String get hsRowJob;
+
+  /// 331 A money row: the company's share of a cash job.
+  ///
+  /// In en, this message translates to:
+  /// **'The company\'s share of a cash job'**
+  String get hsRowShare;
+
+  /// 331 A money row: the company paid them.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to you'**
+  String get hsRowPaid;
+
+  /// 331 A money row: they paid the company.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid the company'**
+  String get hsRowGiven;
+
+  /// 331 A money row: a correction by the company.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by the company'**
+  String get hsRowOther;
 }
 
 class _AppLocalizationsDelegate
