@@ -6643,6 +6643,7 @@ The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
 | [ ] | 322.7 Google Search Console connected in Admin › SEO › Settings (the owner; with 269.7): the only source of our real places on Google | on the live site |
 | [x] | 322.8 Pages of ours that said two different things, found while writing the articles: an iPhone courier's app (the customers' app has no courier's screens since 112.3), and a discount code on a connected platform (Shopify's checkout opens with it; on the others the customer enters it there) | read against `connectors/shopify.ts`, `connectors/common.ts` |
 | [x] | 322.9 The blog's first page describes itself and its articles to search engines, as each article does (the live check of 31 December: the three pages without it) | `phase322-blog.test.ts` |
+| [x] | 322.10 The run of 2 January: an article on choosing the platform for a store's app, in Arabic above all (searches 11, 23 and 29 had no page that answers them), what comes before paying and where our own answer is no; `/ar/sitemap.xml` and `/tr/sitemap.xml`, which Google's crawler asked for and didn't find, lead to the site's one sitemap | `phase322-blog.test.ts`, `public.spec.ts` |
 
 ## Phase 323: new customers see Yallapp Studio only
 

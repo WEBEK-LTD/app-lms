@@ -140,6 +140,8 @@ const nextConfig: NextConfig = {
       { source: "/guides/:slug", destination: "/docs", permanent: true },
       // 262.7 `/get` alone is no app's page: Yallapp's home.
       { source: "/get", destination: "/", permanent: true },
+      // 322.10 The site has one sitemap for its three languages; crawlers also ask for one in each language's folder.
+      { source: "/:lang(ar|tr)/sitemap.xml", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };
