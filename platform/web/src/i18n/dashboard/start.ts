@@ -82,6 +82,7 @@ export const en = {
     car_showroom: { name: "Car showroom", line: "Cars for sale and rent, test drives and a deposit in the app" },
     // 310.8 Nasma.
     realty: { name: "Real estate company", line: "Projects, units, instalments, visits and a CRM" },
+    home_services: { name: "Home services", line: "Requests, prices from nearby professionals, tracking, wallets and reports" },
     flowers: { name: "Flower shop", line: "Bouquets, delivery days and a gift checkout" },
     clothes: { name: "Clothes shop", line: "Sizes and colours, the category menu and complete the look" },
     // 209 Cosmetics
@@ -317,6 +318,7 @@ export const ar: Messages = {
     car_showroom: { name: "معرض عربيات", line: "عربيات للبيع والإيجار وتجربة قيادة وعربون في التطبيق" },
     // 310.8 Nasma.
     realty: { name: "شركة عقارات", line: "مشاريع ووحدات وأقساط ومعاينات ونظام متابعة العملاء" },
+    home_services: { name: "خدمات منزلية", line: "طلبات وأسعار من أقرب الفنيين وتتبع ومحافظ وتقارير" },
     flowers: { name: "محل ورد", line: "بوكيهات ومواعيد توصيل ودفع كهدية" },
     clothes: { name: "محل هدوم", line: "مقاسات وألوان، وقايمة الأقسام، وكمّل الإطلالة" },
     // 209 Cosmetics
@@ -547,6 +549,7 @@ export const tr: Messages = {
     car_showroom: { name: "Oto galerisi", line: "Satılık ve kiralık araçlar, test sürüşü ve uygulamada kapora" },
     // 310.8 Nasma.
     realty: { name: "Gayrimenkul şirketi", line: "Projeler, daireler, taksitler, ziyaretler ve CRM" },
+    home_services: { name: "Ev hizmetleri", line: "Talepler, yakındaki ustalardan fiyatlar, takip, cüzdanlar ve raporlar" },
     flowers: { name: "Çiçekçi", line: "Buketler, teslimat günleri ve hediye ödemesi" },
     clothes: { name: "Giyim mağazası", line: "Beden ve renkler, kategori menüsü ve görünümü tamamla" },
     // 209 Cosmetics

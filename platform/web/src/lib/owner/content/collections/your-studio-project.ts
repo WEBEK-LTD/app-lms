@@ -5,8 +5,7 @@ import { acceptLiabilityAction } from "@/app/actions/studio-projects";
 import type { DashKey } from "@/i18n/dashboard";
 import { customAppOf } from "../../../custom-apps";
 import { editorDefaults, editorFields, editorOf, effectiveValues, localized, TEXT_LANGS, type EditorField } from "../../../custom-apps/editor";
-import { demoIdOf } from "../../../demo/constants";
-import { demoItems } from "../../../demo/picker";
+import { demoItems, mainItems } from "../../../demo/picker";
 import { FIRST_STEPS, firstStepsView, startedFromName } from "../../../demo/start";
 import { effectivePlans } from "../../../entitlements";
 import { hasReviewSignIn } from "../../../publishing/review-account";
@@ -30,7 +29,7 @@ const at = (collection: string | null | undefined): { to?: To } => (collection ?
 async function steps(c: Content, card: Awaited<ReturnType<typeof studioProjectCard>>, delivery: Awaited<ReturnType<typeof deliveryOverview>> | null): Promise<{ done: boolean; label: string; to?: To }[]> {
   const { t } = c;
   const { app } = c;
-  const items = !delivery && canHaveSamples(app) ? (app.appType === "realty" ? ({ list: "realty_projects", noun: "projects" } as const) : demoItems(demoIdOf(app))) : null;
+  const items = !delivery && canHaveSamples(app) ? mainItems(app) : null;
   const own = items ? (await countList(c.store, app, items.list)).own : 0;
   return [
     { done: card.home !== null, label: t("studio.checkDesign"), ...at("studio-pages") },

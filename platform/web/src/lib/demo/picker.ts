@@ -14,7 +14,7 @@ import { mainLookOf, signatureDesign, signatureLooksOf } from "../studio/demo-de
 import type { SignatureLook } from "../studio/demo-designs/signature";
 import { REALTY_SAMPLE_PROJECTS, REALTY_SAMPLE_PROPERTIES } from "../realty/samples";
 import { REALTY_TEMPLATE_ID } from "../studio/realty-template";
-import { DEMO_SLUGS, DEMO_TYPES, demoKind, demoTypeOfSlug, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, REALTY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
+import { DEMO_SLUGS, DEMO_TYPES, demoIdOf, demoKind, demoTypeOfSlug, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, REALTY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
 import { CLINIC_SERVICES, DEMO_ARTICLES, DEMO_BRANDS, DEMO_CAMPAIGNS, DEMO_DELIVERY_SERVICES, DEMO_DISHES, DEMO_EVENTS, DEMO_GUIDES, DEMO_LISTINGS, DEMO_PRODUCTS, DEMO_RESTAURANTS, DEMO_SERVICES, FITNESS_SERVICES, RIDES_DEMO_TYPES, TAXI_DEMO_TYPES } from "./content";
 import { demoCourseSeeds } from "./entries";
 import { demoDesign } from "./look";
@@ -225,6 +225,13 @@ const DEMO_ITEMS: Record<DemoId, () => DemoItems> = {
 
 export function demoItems(id: DemoId): DemoItems {
   return DEMO_ITEMS[id]();
+}
+
+/** An app's own main list: a type without a demo app (310, 331) names its own. */
+export function mainItems(app: App): Pick<DemoItems, "list" | "noun"> {
+  if (app.appType === "realty") return { list: "realty_projects", noun: "projects" };
+  if (app.appType === "home_services") return { list: "home_services", noun: "services" };
+  return demoItems(demoIdOf(app));
 }
 
 /**

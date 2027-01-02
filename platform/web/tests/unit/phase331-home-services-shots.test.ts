@@ -104,7 +104,7 @@ describe("331 the home services company's samples and template", () => {
       // One request, looked at after every step.
       const steps: Body = {};
       const worker = await person("+447700900102", hassan.name);
-      await hs.updatePro(app.id, hassan.id, { userId: worker.id, phone: worker.phone }, NOW);
+      await hs.updatePro(app.id, hassan.id, { userId: worker.id, phone: worker.phone });
       const asked = await call("POST", "/me/home-services/orders", mona, { service_id: home.services[0].id, problem: home.services[0].problems[0], place: { address: lang === "ar" ? "شارع النصر" : "Al Nasr Street", details: lang === "ar" ? "الدور الثالث" : "Third floor", ...HOME } });
       // And as the professional sees it, beside two others near him.
       const pro: Body = { jobs: {} };

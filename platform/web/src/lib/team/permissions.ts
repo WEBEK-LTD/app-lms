@@ -186,6 +186,13 @@ export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/realty/projects", "catalog"],
   ["/dashboard/realty/properties", "catalog"],
   ["/dashboard/realty", "settings"],
+  // 331 A home services company's requests are its orders; its services, its professionals and where they are its catalog; complaints its messages; the money and the rest its settings.
+  ["/dashboard/home-services/requests", "orders"],
+  ["/dashboard/home-services/services", "catalog"],
+  ["/dashboard/home-services/professionals", "catalog"],
+  ["/dashboard/home-services/map", "catalog"],
+  ["/dashboard/home-services/complaints", "messages"],
+  ["/dashboard/home-services", "settings"],
   ["/dashboard/notifications", "notifications"],
   // 113.12 A school's salaries: only those given them (the owner and managers have every area).
   ["/dashboard/school/salaries", "salaries"],

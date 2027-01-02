@@ -54,6 +54,9 @@ const KM = 1 / 111.32;
 
 const words = (text: Tri, lang: SampleLang): HsText => ({ text: text[lang], in: text });
 
+/** The middle of a town to start a map from, before the company has anyone. */
+export const townOf = (lang: string) => TOWN[lang === "ar" || lang === "tr" ? lang : "en"];
+
 export interface HsSampleOptions {
   hs: HomeServicesStore;
   app: Pick<App, "id" | "catalogSettings">;

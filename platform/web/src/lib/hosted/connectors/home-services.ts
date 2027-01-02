@@ -6,6 +6,7 @@ import { mapConfigJson } from "../../delivery/service";
 import { askFor, askWarranty, cancel, choose, mayOffer, moveOn, offerFor, passOn, PRO_STEPS, type HsDeps } from "../../home-services/flow";
 import { nearest, nearestPerService, reaches, working, type Near } from "../../home-services/near";
 import { priceText, tellCustomer, tellPro } from "../../home-services/notify";
+import { localDayStart } from "../../home-services/report";
 import { hsPayLink } from "../../home-services/payment";
 import type { HomeServicesStore } from "../../home-services/store";
 import { HS_BUSY, HS_LIMITS, HS_LIVE, type HsOrder, type HsOrderStatus, type HsPicture, type HsPro, type HsService, type HsSettings } from "../../home-services/types";
@@ -722,12 +723,6 @@ type Mine = ConnectorRequest & { user: HostedUser };
 const byStars = (pros: HsPro[]) => [...pros].sort((a, b) => b.starsSum / Math.max(1, b.starsCount) - a.starsSum / Math.max(1, a.starsCount) || b.starsCount - a.starsCount || a.id - b.id);
 const unplaced = (pro: HsPro): Near => ({ pro, km: 0, minutes: 0, byRoad: false });
 const inArea = (a: { lat: number; lng: number; radiusKm: number }, at: Point) => reaches(a, at);
-
-function localDayStart(now: Date, timeZone: string): Date {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(now);
-  const of = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-  return new Date(now.getTime() - (of("hour") * 3600 + of("minute") * 60 + of("second")) * 1000 - now.getMilliseconds());
-}
 
 const EMPTY_PRO: HsPro = {
   id: 0,

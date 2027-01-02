@@ -1,0 +1,314 @@
+/*
+ * 331 The home services company's pages, as its apps look: white, black and
+ * one blue, faces, and few words that are large. Over the calm parts of
+ * ../realty/realty.css, in these colours.
+ */
+.hs .rl {
+  --rl: #0071e3;
+  --rl-on: #ffffff;
+  --rl-soft: #e8f1fc;
+  --rl-ink: #0071e3;
+  --rl-late: #c4391d;
+  --rl-sold: #c4391d;
+  --rl-ground: #f2f2f7;
+  --hs-strong: #000000;
+  --hs-strong-on: #ffffff;
+}
+:root[data-theme="dark"]:has([data-site-theme]) .hs .rl {
+  --rl: #0a84ff;
+  --rl-on: #ffffff;
+  --rl-soft: #10263f;
+  --rl-ink: #6db6ff;
+  --rl-late: #ff8a73;
+  --rl-sold: #ff8a73;
+  --rl-ground: rgb(255 255 255 / 0.06);
+  --hs-strong: #ffffff;
+  --hs-strong-on: #000000;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-site-theme]) .hs .rl {
+    --rl: #0a84ff;
+    --rl-on: #ffffff;
+    --rl-soft: #10263f;
+    --rl-ink: #6db6ff;
+    --rl-late: #ff8a73;
+    --rl-sold: #ff8a73;
+    --rl-ground: rgb(255 255 255 / 0.06);
+    --hs-strong: #ffffff;
+    --hs-strong-on: #000000;
+  }
+}
+.hs .rl-card {
+  border-radius: 28px;
+}
+.hs .rl-chip[aria-pressed="true"],
+.hs .rl-chip[aria-current="page"] {
+  background: var(--hs-strong);
+  border-color: var(--hs-strong);
+  color: var(--hs-strong-on);
+}
+.hs-face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--rl-ground);
+  color: var(--sp-ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07);
+}
+.hs-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hs-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 14px 0;
+  color: var(--sp-ink);
+  text-decoration: none;
+}
+.hs-row:hover b {
+  color: var(--rl-ink);
+}
+.hs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-list > li + li {
+  border-top: 1px solid var(--sp-line);
+}
+.hs-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hs-state::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--sp-line);
+}
+.hs-state[data-s="open"]::before {
+  background: #ff9500;
+}
+.hs-state[data-s="live"]::before {
+  background: var(--rl);
+}
+.hs-state[data-s="done"]::before {
+  background: #34c759;
+}
+.hs-state[data-s="bad"]::before {
+  background: var(--rl-late);
+}
+.hs-two {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1000px) {
+  .hs-two {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.hs-days {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.4%, 4px);
+  height: 160px;
+}
+.hs-days i {
+  flex: 1;
+  min-width: 1px;
+  min-height: 3px;
+  border-radius: min(5px, 30%);
+  background: var(--rl);
+}
+.hs-days i[data-none] {
+  background: var(--sp-line);
+}
+.hs-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.hs-shot {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--rl-ground);
+}
+.hs-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hs-shot button {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 18px;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  cursor: pointer;
+}
+label.hs-shot {
+  display: grid;
+  place-items: center;
+  color: var(--rl-ink);
+  cursor: pointer;
+}
+label.hs-shot:focus-within {
+  outline: 2px solid var(--rl);
+  outline-offset: 2px;
+}
+.hs-map {
+  position: relative;
+  height: min(64vh, 560px);
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--sp-line);
+  background: #f4f4f2;
+}
+.hs-map[data-small] {
+  height: 320px;
+  min-height: 0;
+}
+.hs-pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  translate: -50% -50%;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  font: 700 17px/38px inherit;
+  text-align: center;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  transition: scale 0.25s, border-color 0.25s;
+}
+.hs-pin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hs-pin[data-on] {
+  z-index: 3;
+  scale: 1.35;
+  border-color: #0071e3;
+}
+.hs-pin[data-faint] {
+  opacity: 0.55;
+}
+.hs-pin[data-kind="order"] {
+  width: 26px;
+  height: 26px;
+  border-width: 4px;
+  background: #000;
+}
+.hs-pin[data-kind="door"] {
+  width: 28px;
+  height: 28px;
+  border-width: 4px;
+  background: #0071e3;
+}
+.hs-drop {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 52px;
+  height: 52px;
+  margin: -66px 0 0 -26px;
+  border: 4px solid #fff;
+  border-radius: 26px 26px 5px 26px;
+  rotate: 45deg;
+  overflow: hidden;
+  background: #0071e3;
+  box-shadow: 4px 4px 14px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.hs-drop img {
+  width: 142%;
+  height: 142%;
+  margin: -21%;
+  max-width: none;
+  object-fit: cover;
+  rotate: -45deg;
+}
+.hs-ring {
+  position: absolute;
+  translate: -50% -50%;
+  border: 2px solid rgb(0 113 227 / 0.6);
+  border-radius: 50%;
+  background: rgb(0 113 227 / 0.12);
+  pointer-events: none;
+}
+.hs-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  gap: 8px;
+}
+.hs-zoom button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: #000;
+  font: 600 22px/1 inherit;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.16);
+  cursor: pointer;
+}
+.hs-days {
+  justify-content: space-between;
+}
+.hs-days i {
+  max-width: 34px;
+}
+@media (min-width: 900px) {
+  .hs .rl-stats:has(> :nth-child(6)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .hs .rl-stat {
+    padding: 14px 16px 15px;
+  }
+  .hs .rl-stat b {
+    font-size: 23px;
+  }
+  .hs-row.hs-wrap {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .hs-row.hs-wrap > :nth-child(3) {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    justify-self: stretch;
+    gap: 2px 14px;
+    text-align: start;
+  }
+}

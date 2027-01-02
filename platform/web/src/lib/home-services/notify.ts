@@ -16,7 +16,7 @@ import { orderReference } from "./views";
  * professional on the way, arrived and done; a new request near the
  * professional, the job given to them, and what the other wrote.
  */
-export type HsCustomerNews = "offer" | "on_the_way" | "arrived" | "done" | "left" | "company_cancelled" | "expired" | "message" | "reply";
+export type HsCustomerNews = "given" | "offer" | "on_the_way" | "arrived" | "done" | "left" | "company_cancelled" | "expired" | "message" | "reply";
 export type HsProNews = "request" | "asked" | "chosen" | "cancelled" | "warranty" | "message" | "approved" | "refused";
 
 type Say = (who: string, what: string) => Words;
@@ -26,6 +26,12 @@ const CUSTOMER: Record<HsCustomerNews, Record<CustomerLang, Say>> = everyLangIn<
     ar: (who, what) => ({ title: "وصلك عرض جديد", body: `${who}: ${what}` }),
     tr: (who, what) => ({ title: "Yeni bir teklif", body: `${who}: ${what}` }),
     fr: (who, what) => ({ title: "Un nouveau prix", body: `${who} : ${what}` }),
+  },
+  given: {
+    en: (who, what) => ({ title: `${who} has your job`, body: `The price agreed: ${what}` }),
+    ar: (who, what) => ({ title: `${who} سيتولى طلبك`, body: `السعر المتفق عليه: ${what}` }),
+    tr: (who, what) => ({ title: `İşinizi ${who} yapacak`, body: `Anlaşılan fiyat: ${what}` }),
+    fr: (who, what) => ({ title: `${who} s'occupe de votre demande`, body: `Le prix convenu : ${what}` }),
   },
   on_the_way: {
     en: (who) => ({ title: `${who} is on the way`, body: "Follow them on the map." }),
